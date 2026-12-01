@@ -37,7 +37,7 @@ export interface CarDetail {
   tagline: string;
   images?: string[];
   imageLabels?: string[];
-  galleryPhotos?: { src: string; label: string; portrait?: boolean }[];
+  galleryPhotos?: { src: string; label: string; bottomCropRatio?: string }[];
   colors?: ColorOption[];
 }
 
@@ -140,8 +140,8 @@ export const cars: Car[] = [
       images: ["jimny", "jimny-side", "jimny-int"],
       imageLabels: ["城市行駛外觀", "車側外觀細節", "駕駛座與中控台"],
       galleryPhotos: [
-        { src: "/personal/dealer-jimny-motor-show.jpg", label: "鈺漣與 Jimny 的車展合照", portrait: true },
-        { src: "/personal/dealer-jimny-outdoor-front.jpg", label: "鈺漣與 Jimny 的戶外車頭合照", portrait: true },
+        { src: "/personal/dealer-jimny-motor-show.jpg", label: "鈺漣與 Jimny 的車展合照", bottomCropRatio: "1000 / 820" },
+        { src: "/personal/dealer-jimny-outdoor-front.jpg", label: "鈺漣與 Jimny 的戶外車頭合照", bottomCropRatio: "1000 / 760" },
         { src: "/images/jimny.jpg", label: "城市行駛外觀（官方照片）" },
       ],
       colors: [

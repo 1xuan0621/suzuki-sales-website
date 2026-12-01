@@ -93,27 +93,33 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
   };
 
   function photo(fullscreen: boolean) {
+    const bottomCropRatio = fullscreen ? undefined : photos?.[index]?.bottomCropRatio;
     return failed ? (
       <p role="status" className="absolute inset-0 flex items-center justify-center px-12 text-center text-sm">
         照片暫時無法載入，請切換其他照片或查看官方車款介紹。
       </p>
     ) : (
       <>
-      {!loadedImages.includes(`${currentImage}-${fullscreen}`) && (
-        <span role="status" className="absolute inset-0 flex items-center justify-center text-sm">照片載入中…</span>
-      )}
-      <Image
-        key={`${currentImage}-${fullscreen}`}
-        src={currentImage}
-        alt={`${car.name} ${label}`}
-        fill
-        sizes={fullscreen ? (zoomed ? "200vw" : "100vw") : "(max-width: 544px) calc(100vw - 32px), 512px"}
-        loading="eager"
-        draggable={false}
-        className="select-none object-contain"
-        onLoad={() => setLoadedImages((previous) => previous.includes(`${currentImage}-${fullscreen}`) ? previous : [...previous, `${currentImage}-${fullscreen}`])}
-        onError={() => setFailedImages((previous) => [...previous, currentImage])}
-      />
+        {!loadedImages.includes(`${currentImage}-${fullscreen}`) && (
+          <span role="status" className="absolute inset-0 flex items-center justify-center text-sm">照片載入中…</span>
+        )}
+        <span
+          className={bottomCropRatio ? "relative mx-auto block h-full max-w-full overflow-hidden" : "absolute inset-0"}
+          style={bottomCropRatio ? { aspectRatio: bottomCropRatio } : undefined}
+        >
+          <Image
+            key={`${currentImage}-${fullscreen}`}
+            src={currentImage}
+            alt={`${car.name} ${label}`}
+            fill
+            sizes={fullscreen ? (zoomed ? "200vw" : "100vw") : "(max-width: 544px) calc(100vw - 32px), 512px"}
+            loading="eager"
+            draggable={false}
+            className={bottomCropRatio ? "select-none object-cover object-bottom" : "select-none object-contain"}
+            onLoad={() => setLoadedImages((previous) => previous.includes(`${currentImage}-${fullscreen}`) ? previous : [...previous, `${currentImage}-${fullscreen}`])}
+            onError={() => setFailedImages((previous) => [...previous, currentImage])}
+          />
+        </span>
       </>
     );
   }
@@ -137,7 +143,7 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
 
   return (
     <>
-      <div className={`relative w-full flex-shrink-0 bg-[#f1f1f1] text-[#666] ${photos?.[index]?.portrait ? "aspect-square max-h-[52svh]" : "aspect-video max-h-[36dvh]"}`}>
+      <div className="relative aspect-video max-h-[36dvh] w-full flex-shrink-0 bg-[#f1f1f1] text-[#666]">
         <button
           type="button"
           aria-label={`放大 ${car.name} ${label}`}

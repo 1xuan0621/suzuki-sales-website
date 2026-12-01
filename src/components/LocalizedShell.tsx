@@ -16,7 +16,7 @@ export default function LocalizedShell({ children, hero, label, carId, locale, p
     href: chinese ? `/cars#${carId}` : `/${locale}/cars#${carId}`,
     label: carCatalogNavigation[locale].label,
   } : undefined);
-  return <><SiteFrame locale={locale} carId={carId}>
+  return <><SiteFrame locale={locale}>
       <main className="pb-12">
         {hero}
         <div className={hero ? "px-[14px] pt-5 sm:px-11 sm:pt-[34px]" : compactBodyClassName ? `mx-auto px-4 pt-2 sm:px-11 sm:pt-3 ${compactBodyClassName}` : "px-6 pt-6 sm:px-11 sm:pt-8"}>

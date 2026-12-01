@@ -47,7 +47,9 @@ export default async function LocalizedCarPage({ params }: Props) {
     <div data-car-id={car.id} data-entry="car-page" className="grid items-start gap-x-8 gap-y-6 lg:grid-cols-2">
       <div className="min-w-0">
         <p className="mb-3 text-sm font-bold tracking-wide text-[#b9000e]">{t("{type} · Taiwan model", { type: t(content.subtitle) })}</p>
-        <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">{t("SUZUKI")}{" "}{car.name}</h1>
+        <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+          {car.id === "jimny" ? <span className="whitespace-nowrap">{car.name}</span> : `${t("SUZUKI")} ${car.name}`}
+        </h1>
         <p className="mt-5 text-[15px] leading-8 text-[#555]">{t(detail.introduction)}</p>
         <div className="mb-5 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
           <p className="text-sm leading-7 text-[#666]">{t("Recommended starting price")}<strong className="block text-3xl font-black text-[#b9000e]">{t("NT$")}{" "}{versions[0].priceTwd.toLocaleString("en-US")}</strong></p>
@@ -61,11 +63,6 @@ export default async function LocalizedCarPage({ params }: Props) {
           <Image src={`/images/${name}.jpg`} alt={t(index === 2 ? "SUZUKI {model} interior" : index === 1 ? "SUZUKI {model} exterior detail" : "SUZUKI {model} exterior", { model: car.name })} fill sizes={index === 0 ? "(min-width: 1024px) 500px, 90vw" : "(min-width: 1024px) 250px, 43vw"} className="object-contain" />
         </div>)}
       </div>
-      <nav aria-label={t("On this page")} className="flex flex-wrap gap-x-6 gap-y-3 border-t border-[#ddd] pt-5 text-sm font-bold text-[#b9000e] lg:col-span-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
-        <a href="#pricing" className="underline underline-offset-4">{t("Prices")}</a>
-        <a href="#specifications" className="underline underline-offset-4">{t("Specifications")}</a>
-        <a href="#test-drive" className="underline underline-offset-4">{t("Test drive")}</a>
-      </nav>
     </div>
 
     <ArticleSection id="pricing" title={t("Taiwan versions and prices")}>

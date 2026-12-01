@@ -5,7 +5,7 @@ import { dealer } from "@/data/site";
 import type { SiteLocale } from "@/data/locales";
 import { translator } from "@/data/translations";
 
-export default function SiteHeader({ carId, locale = "zh-TW" }: { carId?: string; locale?: SiteLocale }) {
+export default function SiteHeader({ locale = "zh-TW" }: { locale?: SiteLocale }) {
   const foreign = locale !== "zh-TW";
   const t = translator(locale);
   const prefix = foreign ? `/${locale}` : "";
@@ -17,7 +17,7 @@ export default function SiteHeader({ carId, locale = "zh-TW" }: { carId?: string
       <Link href={home} aria-label={`${foreign ? t("Home") : "回首頁"} — ${advisorTitle} ${dealer.fullName}`} className="mr-auto inline-flex min-h-11 items-center text-sm font-bold text-[#b9000e] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-lg">
         <span className="sm:hidden">{foreign ? "SUZUKI" : advisorTitle}</span><span className="hidden sm:inline">{advisorTitle}</span>&nbsp;{dealer.fullName}
       </Link>
-      <SiteNavLinks carId={carId} locale={locale} />
+      <SiteNavLinks locale={locale} />
       <LanguageSwitcher />
     </nav>
   </header>;

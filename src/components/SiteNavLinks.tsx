@@ -7,12 +7,11 @@ import { carCatalogNavigation, type SiteLocale } from "@/data/locales";
 import { useTranslate } from "./MessagesProvider";
 import styles from "./SiteNavLinks.module.css";
 
-export default function SiteNavLinks({ carId, locale = "zh-TW" }: { carId?: string; locale?: SiteLocale }) {
+export default function SiteNavLinks({ locale = "zh-TW" }: { locale?: SiteLocale }) {
   const pathname = usePathname() || "/";
   const foreign = locale !== "zh-TW";
   const t = useTranslate();
   const prefix = foreign ? `/${locale}` : "";
-  const home = prefix || "/";
   const menuLabel = { "zh-TW": "導覽選單", en: "Navigation menu", ja: "ナビゲーションメニュー", ko: "탐색 메뉴" }[locale];
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -32,7 +31,6 @@ export default function SiteNavLinks({ carId, locale = "zh-TW" }: { carId?: stri
   const visitHref = `${prefix}/visit/beitou`;
   const guidesHref = "/guides";
   const faqHref = `${prefix}/faq`;
-  const contactHref = carId ? `${home}?car=${carId}#contact` : `${home}#contact`;
 
   const isCarsExact = pathname === carsHref;
   const isCarsActive = isCarsExact || pathname.startsWith(`${carsHref}/`);
@@ -71,11 +69,10 @@ export default function SiteNavLinks({ carId, locale = "zh-TW" }: { carId?: stri
         </Link>
         <Link
           href={visitHref}
-          aria-label={foreign ? t("Visit & test drive") : "台北到店試乘"}
           aria-current={isVisitActive ? "page" : undefined}
           className={linkClass(isVisitActive)}
         >
-          {foreign ? t("Visit & test drive") : <><span className="hidden sm:inline">台北</span>到店試乘</>}
+          {foreign ? t("Visit & test drive") : "台北試乘"}
         </Link>
         {!foreign && (
           <Link href={guidesHref} aria-current={isGuidesExact ? "page" : isGuidesActive ? "true" : undefined} className={linkClass(isGuidesActive)}>
@@ -84,9 +81,6 @@ export default function SiteNavLinks({ carId, locale = "zh-TW" }: { carId?: stri
         )}
         <Link href={faqHref} aria-current={isFaqActive ? "page" : undefined} className={linkClass(isFaqActive)}>
           {foreign ? t("FAQs") : "常見 QA"}
-        </Link>
-        <Link data-entry="content" data-car-id={carId} href={contactHref} className={linkClass(false)}>
-          {foreign ? t("Contact") : "購車諮詢"}
         </Link>
       </div>
     </div>

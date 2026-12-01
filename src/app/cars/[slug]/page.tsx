@@ -18,7 +18,6 @@ import { ownerExperiences } from "@/data/owner-experiences";
 import ReferenceDetails from "@/components/ReferenceDetails";
 import CarCompareButton from "@/components/CarCompareButton";
 import CarColorReference from "@/components/CarColorReference";
-import CarSectionNav from "./CarSectionNav";
 import styles from "./CarSummary.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -42,11 +41,14 @@ export default async function CarPage({ params }: Props) {
   const relatedGuides = content.relatedGuides.map(getGuide).filter((guide) => guide !== undefined);
   return <ContentShell label={`SUZUKI ${car.name}`} carId={car.id}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(carSchema(car)) }} />
-    <div data-car-id={car.id} data-entry="car-page" className={`${styles.summary} ${car.detail.galleryPhotos?.[0]?.portrait ? styles.portrait : ""}`}>
+    <div data-car-id={car.id} data-entry="car-page" className={styles.summary}>
       <div className={styles.intro}>
         <p className="mb-3 text-sm font-bold tracking-widest text-[#b9000e]">{car.subtitle} · 台灣車款資訊</p>
-        <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">SUZUKI {car.name}{focus && <span className="mt-3 block text-xl leading-8 tracking-normal text-[#555] sm:text-2xl">{focus.heading}</span>}</h1>
-        {!focus && <p className="mt-3 text-xl font-bold text-[#555]">{car.detail.tagline}</p>}
+        <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+          {car.id === "jimny" ? <span className="whitespace-nowrap">{car.name}</span> : `SUZUKI ${car.name}`}
+        </h1>
+        {focus ? <p className="mt-3 text-xl font-black leading-8 text-[#555] sm:text-2xl">{focus.heading}</p>
+          : <p className="mt-3 text-xl font-bold text-[#555]">{car.detail.tagline}</p>}
         <p className="mt-5 text-[15px] leading-8 text-[#555]">{content.introduction}</p>
       </div>
       {!!car.detail.colors?.length && <div className={styles.colors}>
@@ -62,19 +64,6 @@ export default async function CarPage({ params }: Props) {
         </div>
         <ContactLinks carId={car.id} entry="car-page" compact />
       </div>
-      <CarSectionNav>
-        <a href="#pricing" aria-label="價格與報價">報價</a>
-        {!!car.detail.colors?.length && <a href={`#${car.id}-3d`} aria-label="3D 賞車，查看車款外觀">3D 賞車</a>}
-        {focus && (car.id === "jimny"
-          ? <a href={`#${focus.faqIds[0]}`} aria-label="2026 改款差異">2026 改款</a>
-          : <a href={`#${focus.faqIds[0]}`} aria-label="輕油電與選購重點">輕油電</a>)}
-        <a href="#specifications" aria-label="主要規格">規格</a>
-        <a href="#test-drive" aria-label="試乘準備">試乘</a>
-        {usage && <a href="#daily-use">{usage.label}</a>}
-        {ownerExperience && <a href="#owner-experience">車主心得</a>}
-        <a href="#faq" aria-label="車型常見問答">常見問答</a>
-        <Link href="/visit/beitou" aria-label="北投交通與預約">北投交通</Link>
-      </CarSectionNav>
     </div>
     {!!car.detail.colors?.length &&
       <Car3DViewer carId={car.id} carName={car.name} colors={car.detail.colors} sourceUrl={car.detail.sourceUrl} />}
