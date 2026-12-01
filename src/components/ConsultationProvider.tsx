@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { cars } from "@/data/site";
 import { trackLead } from "@/lib/analytics";
 import { localeForPath } from "@/data/locales";
-import { translator } from "@/data/translations";
 
 type Form = { name: string; contact: string; car: string; usage: string; budget: string };
 type SubmissionError = { message: string; englishMessage: string };
@@ -29,7 +28,8 @@ function useConsultationState() {
   const draft = useRef(form);
   const [submitted, setSubmitted] = useState(false);
   const [submissionError, setSubmissionError] = useState<SubmissionError | null>(null);
-  const formError = submissionError ? (locale === "zh-TW" ? submissionError.message : translator(locale)(submissionError.englishMessage)) : "";
+  // Foreign forms translate the English message with their page dictionary.
+  const formError = submissionError ? (locale === "zh-TW" ? submissionError.message : submissionError.englishMessage) : "";
   const [website, setWebsite] = useState("");
   const requestId = useRef("");
   const sendingRef = useRef(false);

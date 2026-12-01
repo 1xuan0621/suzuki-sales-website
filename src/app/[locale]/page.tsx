@@ -8,7 +8,7 @@ import CarCards from "@/components/CarCards";
 import { carCatalogContent } from "@/data/car-catalog";
 import LocalizedConsultation from "@/components/LocalizedConsultation";
 import ConsultationPrefill from "@/components/ConsultationPrefill";
-import { ContactIcon } from "@/components/ContactLinks";
+import ContactIcon from "@/components/ContactIcon";
 import { homeCars, dealer } from "@/data/site";
 import { englishFaqs } from "@/data/english";
 import { pageMetadata, serializeJsonLd } from "@/data/seo";
@@ -92,7 +92,7 @@ export default async function LocalizedPage({ params }: Props) {
       </ol>
       <Link href={`/${locale}/visit/beitou`} className="mt-5 inline-block py-2 text-sm font-bold text-[#b9000e] underline underline-offset-4">{t("Address, hours & visit information →")}</Link>
     </section>
-    <LocalizedConsultation locale={locale} />
+    <LocalizedConsultation />
     <section id="faq" aria-labelledby="questions-heading" className="mt-10 scroll-mt-6">
       <h2 id="questions-heading" className="text-2xl font-bold">{t("Before you get in touch")}</h2>
       <div className="mt-5 space-y-3">{englishFaqs.slice(0, 3).map((faq) => <details key={faq.id} className="rounded-xl border border-[#ddd] bg-white p-5"><summary className="cursor-pointer font-bold leading-7">{t(faq.question)}</summary><p className="mt-3 text-sm leading-7 text-[#555]">{t(faq.answer)}</p></details>)}</div>

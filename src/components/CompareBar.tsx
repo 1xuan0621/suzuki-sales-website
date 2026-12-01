@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { useCompare } from "./CarCompareProvider";
 import { cars as allCars, dealer } from "@/data/site";
 import type { SiteLocale } from "@/data/locales";
-import { translator } from "@/data/translations";
-import { ContactIcon } from "./ContactLinks";
+import { useTranslate } from "./MessagesProvider";
+import ContactIcon from "./ContactIcon";
 import CarComparisonModal from "./CarComparisonModal";
 import { comparisonLabels } from "@/data/comparison-labels";
 
@@ -31,7 +31,7 @@ export default function CompareBar({ locale = "zh-TW", showContactActions = true
   const canCompare = selected.length >= 2;
   const remainingCars = allCars.filter((car) => !selected.some((item) => item.id === car.id));
   const copy = comparisonLabels[locale];
-  const t = translator(locale);
+  const t = useTranslate();
   const chinese = locale === "zh-TW";
 
   useEffect(() => {

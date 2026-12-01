@@ -5,8 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useConsultation } from "./ConsultationProvider";
 import ConsultationPrefill from "./ConsultationPrefill";
-import PrivacyNotice from "./PrivacyNotice";
-import SiteFrame from "./SiteFrame";
+import SiteFrameShell from "./SiteFrameShell";
 import { cars, usageOptions, budgetRanges, dealer } from "@/data/site";
 import { R } from "@/data/constants";
 import CompareBar from "@/components/CompareBar";
@@ -16,7 +15,7 @@ import DeliveryCarousel from "@/components/DeliveryCarousel";
 type HomeTopic = { href: string; title: string; description: string };
 type HomePhoto = { src: string; alt: string; width: number; height: number };
 
-export default function HomePageClient({ introduction, mobileIntroduction, jimnyTopics, jimnyPhoto, serviceReviews, carCards }: { introduction: string; mobileIntroduction: string; jimnyTopics: HomeTopic[]; jimnyPhoto: HomePhoto; serviceReviews: ReactNode; carCards: ReactNode }) {
+export default function HomePageClient({ introduction, mobileIntroduction, jimnyTopics, jimnyPhoto, serviceReviews, carCards, header, privacyNotice }: { introduction: string; mobileIntroduction: string; jimnyTopics: HomeTopic[]; jimnyPhoto: HomePhoto; serviceReviews: ReactNode; carCards: ReactNode; header: ReactNode; privacyNotice: ReactNode }) {
   const { form, update, submitted, formError, website, setWebsite, sending, handleSubmit } = useConsultation();
 
 
@@ -27,7 +26,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
   return (
     <>
       <Suspense fallback={null}><ConsultationPrefill /></Suspense>
-      <SiteFrame>
+      <SiteFrameShell header={header}>
         <main>
           {/* ═══════ HERO — 大頭照 + 資訊 ═══════ */}
           <section
@@ -391,11 +390,11 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           </section>
 
           <footer className="py-[26px] px-6 text-[#666] text-center text-sm">
-            <PrivacyNotice />
+            {privacyNotice}
             © 2026 Suzuki 汽車顧問 {dealer.fullName}｜凱騰鈴木北投所
           </footer>
         </main>
-      </SiteFrame>
+      </SiteFrameShell>
 
       <CompareBar />
     </>
