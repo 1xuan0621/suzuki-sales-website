@@ -15,17 +15,21 @@ import "./car-shapes.css";
 export default function CarCards({ compact = false, locale = "zh-TW" }: { compact?: boolean; locale?: SiteLocale }) {
   const chinese = locale === "zh-TW";
   if (compact && chinese) {
-    return <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
-      {homeCars.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group flex min-w-0 cursor-pointer flex-col items-center rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 py-3.5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] sm:p-4">
+    return <div className="grid gap-2.5 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+      {homeCars.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group grid min-w-0 cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5 rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 py-3.5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] min-[360px]:flex min-[360px]:flex-col sm:p-4">
         <div aria-hidden="true" className="flex h-24 w-full items-center justify-center sm:h-32">
           <div className="flex h-32 w-56 shrink-0 scale-[0.58] items-center justify-center sm:scale-100">
             <div className={`car-shape ${car.id} shrink-0`} />
           </div>
         </div>
-        <h3 className="mt-2 text-lg font-bold leading-6 text-[#202020] sm:text-[26px] sm:leading-8">{car.name}</h3>
-        <p className="mt-0.5 text-xs font-bold leading-5 text-[#666] sm:text-[13px]">{car.subtitle}</p>
-        <p className="mt-0.5 text-balance text-xs leading-5 text-[#555] sm:text-sm sm:leading-6">{car.description}</p>
-        <p className="mt-auto pt-2.5 text-lg font-extrabold leading-7 text-[#e60012]">{car.price}</p>
+        <div className="min-w-0 min-[360px]:mt-2">
+          <div className="flex items-baseline justify-center gap-1 whitespace-nowrap min-[420px]:gap-2 sm:gap-3">
+            <h3 className="text-sm font-bold leading-6 text-[#202020] min-[384px]:text-base min-[420px]:text-lg sm:text-[26px] sm:leading-8">{car.name}</h3>
+            <p className="text-xs font-extrabold text-[#b9000e] min-[384px]:text-[13px] min-[420px]:text-sm sm:text-lg">{car.price}</p>
+          </div>
+          <p className="mt-0.5 text-xs font-bold leading-5 text-[#666] sm:text-[13px]">{car.subtitle}</p>
+          <p className="mt-0.5 text-balance text-xs leading-5 text-[#555] sm:text-sm sm:leading-6">{car.description}</p>
+        </div>
       </CarPreview>)}
     </div>;
   }
