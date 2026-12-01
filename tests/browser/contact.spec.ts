@@ -10,8 +10,8 @@ test("car contact links and language switches preserve the consultation draft an
   await page.getByRole("textbox", { name: "聯絡方式", exact: true }).fill("0900000000");
   await page.getByRole("combobox", { name: "購車用途", exact: true }).selectOption("家庭出遊");
   await page.getByRole("combobox", { name: "預算區間", exact: true }).selectOption("70-90 萬");
-  await page.getByRole("button", { name: "預覽 SWIFT 車款資訊", exact: true }).click();
-  await page.getByRole("link", { name: "查看 SWIFT 完整介紹", exact: true }).click();
+  await page.getByRole("button", { name: "預覽 Swift 車款資訊", exact: true }).click();
+  await page.getByRole("link", { name: "查看 Swift 完整介紹", exact: true }).click();
   await expect(page).toHaveURL(/\/cars\/swift$/);
   const contacts = page.locator("[data-contact-actions]");
   await expect(contacts.getByRole("link", { name: "LINE 諮詢", exact: true })).toHaveAttribute("href", /^https:\/\/line\.me\//);
@@ -19,8 +19,8 @@ test("car contact links and language switches preserve the consultation draft an
   await page.getByRole("navigation", { name: "麵包屑" }).getByRole("link", { name: "首頁", exact: true }).click();
   await expect(page.getByRole("textbox", { name: "姓名", exact: true })).toHaveValue("本機保留輸入測試");
   await expect(page.getByRole("textbox", { name: "聯絡方式", exact: true })).toHaveValue("0900000000");
-  await page.getByRole("button", { name: "預覽 SWIFT 車款資訊", exact: true }).click();
-  await page.getByRole("link", { name: "查看 SWIFT 完整介紹", exact: true }).click();
+  await page.getByRole("button", { name: "預覽 Swift 車款資訊", exact: true }).click();
+  await page.getByRole("link", { name: "查看 Swift 完整介紹", exact: true }).click();
   await expect(page).toHaveURL(/\/cars\/swift$/);
   await page.getByRole("button", { name: "切換語言", exact: true }).click();
   await page.getByRole("link", { name: "English", exact: true }).click();
@@ -45,7 +45,7 @@ test("car contact links and language switches preserve the consultation draft an
   await expect(page.getByRole("combobox", { name: "気になる車種", exact: true })).toHaveValue("CARRY");
   await expect(page.getByRole("combobox", { name: "主な用途", exact: true })).toHaveValue("家庭出遊");
   await expect(page.getByRole("combobox", { name: "ご予算", exact: true })).toHaveValue("70-90 萬");
-  await page.getByRole("link", { name: "CARRYを詳しく見る", exact: true }).click();
+  await page.getByRole("link", { name: "Carryを詳しく見る", exact: true }).click();
   await expect(page).toHaveURL(/\/ja\/cars\/carry$/);
   await expect(page.getByRole("link", { name: "CARRYについて相談する →", exact: true })).toHaveAttribute("href", "/ja?car=carry#contact");
   await page.getByRole("button", { name: "言語を切り替える", exact: true }).click();

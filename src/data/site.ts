@@ -44,6 +44,7 @@ export interface CarDetail {
 export interface Car {
   id: CarId;
   name: string;
+  cardName: string;
   subtitle: string;
   description: string;
   price: string;
@@ -61,6 +62,7 @@ export const cars: Car[] = [
   {
     id: "e-vitara",
     name: "e VITARA",
+    cardName: "eVitara",
     subtitle: "純電休旅",
     description: "純電休旅，前驅／四驅雙版本",
     price: `${eVitaraVersions[0].priceTwd / 10000} 萬起`,
@@ -96,6 +98,7 @@ export const cars: Car[] = [
   {
     id: "swift",
     name: "SWIFT",
+    cardName: "Swift",
     subtitle: "靈活小車",
     description: "日本進口，輕油電小車",
     price: "73 萬起",
@@ -127,6 +130,7 @@ export const cars: Car[] = [
   {
     id: "jimny",
     name: "Jimny 2026",
+    cardName: "Jimny",
     subtitle: "硬派越野",
     description: "經典越野，升級主動安全",
     price: "84.9 萬起",
@@ -159,6 +163,7 @@ export const cars: Car[] = [
   {
     id: "vitara",
     name: "VITARA",
+    cardName: "Vitara",
     subtitle: "都會休旅",
     description: "ALLGRIP 四驅，渦輪動力",
     price: "104 萬起",
@@ -191,6 +196,7 @@ export const cars: Car[] = [
   {
     id: "s-cross",
     name: "S-CROSS",
+    cardName: "S-Cross",
     subtitle: "跨界休旅",
     description: "48V 輕油電，寬敞行李廂",
     price: "98 萬起",
@@ -220,6 +226,7 @@ export const cars: Car[] = [
   {
     id: "carry",
     name: "CARRY",
+    cardName: "Carry",
     subtitle: "商用貨車",
     description: "頭家首選，載重 915kg",
     price: "49.9 萬起",

@@ -28,15 +28,15 @@ function PreviewDialog({ car, specifications, onClose }: { car: Car; specificati
   >
     <div className={styles.card}>
       <header className={styles.heading}>
-        <h2 id={`preview-title-${car.id}`}>{car.name}</h2>
+        <h2 id={`preview-title-${car.id}`}>{car.cardName}</h2>
         <div className={styles.priceRow}>
           <p>{car.subtitle}</p>
           <p className={styles.price}><span>建議起價</span> {car.price}</p>
         </div>
-        <button data-dialog-initial-focus type="button" onClick={onClose} aria-label={`關閉 ${car.name} 概覽`} className={styles.close}>✕</button>
+        <button data-dialog-initial-focus type="button" onClick={onClose} aria-label={`關閉 ${car.cardName} 概覽`} className={styles.close}>✕</button>
       </header>
       <div className={styles.overview}>
-        <Image src={`/images/${car.id}.jpg`} alt={`${car.name} ${car.detail.imageLabels?.[0] ?? "外觀"}`} width={1200} height={car.id === "jimny" ? 537 : 675} sizes="(min-width: 720px) 328px, (min-width: 520px) 456px, calc(100vw - 48px)" className={styles.photo} />
+        <Image src={`/images/${car.id}.jpg`} alt={`${car.cardName} ${car.detail.imageLabels?.[0] ?? "外觀"}`} width={1200} height={car.id === "jimny" ? 537 : 675} sizes="(min-width: 720px) 328px, (min-width: 520px) 456px, calc(100vw - 48px)" className={styles.photo} />
         <dl className={styles.specifications}>
           {specifications.map(({ label, value }) => <div key={label}>
             <dt>{label}</dt>
@@ -47,7 +47,7 @@ function PreviewDialog({ car, specifications, onClose }: { car: Car; specificati
       <p className={styles.audience}><strong>適合誰：</strong>{car.detail.whoFor}</p>
       <div className={styles.actions}>
         <Link href={`/cars/${car.id}#${car.id}-3d`} replace className={styles.modelLink}>看 3D 外觀</Link>
-        <Link href={`/cars/${car.id}`} replace className={styles.detailLink}>查看 {car.name} 完整介紹 <span aria-hidden="true">→</span></Link>
+        <Link href={`/cars/${car.id}`} replace className={styles.detailLink}>查看 {car.cardName} 完整介紹 <span aria-hidden="true">→</span></Link>
       </div>
     </div>
   </dialog>;
@@ -102,7 +102,7 @@ export default function CarPreview({ car, specifications, children, className }:
   }
 
   return <>
-    <button ref={trigger} type="button" aria-haspopup="dialog" aria-label={`預覽 ${car.name} 車款資訊`} onClick={openPreview} className={className}>{children}</button>
+    <button ref={trigger} type="button" aria-haspopup="dialog" aria-label={`預覽 ${car.cardName} 車款資訊`} onClick={openPreview} className={className}>{children}</button>
     {open && <PreviewDialog car={car} specifications={specifications} onClose={closePreview} />}
   </>;
 }
