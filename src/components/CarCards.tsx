@@ -16,7 +16,7 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
   const chinese = locale === "zh-TW";
   if (compact && chinese) {
     return <div className="grid gap-2.5 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-      {homeCars.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group grid min-w-0 cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5 rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 pt-2.5 pb-3.5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] min-[360px]:flex min-[360px]:flex-col sm:px-4 sm:pt-3 sm:pb-4">
+      {homeCars.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group grid min-w-0 cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5 rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 pt-1.5 pb-3.5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] min-[360px]:flex min-[360px]:flex-col sm:px-4 sm:pt-2 sm:pb-4">
         <div aria-hidden="true" className="flex h-24 w-full items-center justify-center sm:h-32">
           <div className="flex h-32 w-56 shrink-0 scale-[0.58] items-center justify-center sm:scale-100">
             <div className={`car-shape ${car.id} shrink-0`} />
