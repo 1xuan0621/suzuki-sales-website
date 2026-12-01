@@ -1,5 +1,5 @@
 import { getCarSpecifications } from "./specifications";
-import { novemberCampaign, swiftNovemberCampaign, type Promotion } from "./promotions";
+import { decemberCampaign, type Promotion } from "./promotions";
 
 export const contentReviewedAt = "2026-09-07";
 
@@ -75,11 +75,10 @@ export const cars: Car[] = [
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/eVITARA",
       specUrl: "https://www.taiwansuzuki.com.tw/uploads/car_list/178453449654.pdf",
       promotion: {
-        ...novemberCampaign,
-        sourceUrl: "https://www.taiwansuzuki.com.tw/news/669",
-        // Shoe redemption starts conflict between news/669 and news/671; omit until confirmed.
-        summary: "100 萬 84 期・年利率 3.50%（須審核）。",
-        terms: "須於活動期間內完成領牌，貸款須經經銷商及和潤企業審核，不得與其他優惠專案併用；詳細適用條件依官方活動辦法。",
+        ...decemberCampaign,
+        sourceUrl: "https://www.taiwansuzuki.com.tw/news/710",
+        summary: "100 萬 84 期・年利率 3.50%（須審核）；完成領牌另贈 ALLGRIP × MIZUNO 鞋款乙雙（數量及尺寸有限）。",
+        terms: "須於活動期間內完成領牌，貸款須經經銷商及和潤企業審核，不得與其他優惠專案併用。贈鞋限 2026/10/31–2026/12/31 購買並完成領牌者，數量及尺寸有限，送完為止，不得更換或折抵現金；不適用租賃、營業、政府機關及專案批／標購車輛。詳細適用條件依官方活動辦法。",
       },
       images: ["e-vitara", "e-vitara-side", "e-vitara-int"],
       imageLabels: ["戶外行駛外觀", "車側與車尾外觀", "駕駛座與中控台"],
@@ -108,9 +107,10 @@ export const cars: Car[] = [
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/swift",
       specUrl: "https://www.taiwansuzuki.com.tw/uploads/car_list/178781313014.pdf",
       promotion: {
-        ...swiftNovemberCampaign,
-        summary: "完成 SWIFT 試乘贈「TAIWAN SUZUKI 胖才可愛兜風趣」LINE 貼圖；活動期間完成領牌另贈丙式車體險（須審核）。",
-        terms: "試乘贈貼圖須於活動期間內至展間完成 SWIFT 試乘並填寫完整客戶資料，贈品數量有限，送完為止。領牌贈丙式車體險須於 2026/11/30 前完成領牌，經銷商及配合保險公司保有審核權利；不適用租賃、營業、政府機關及專案批／標購車輛。詳細資格依官方活動辦法。",
+        ...decemberCampaign,
+        sourceUrl: "https://www.taiwansuzuki.com.tw/news/707",
+        summary: "完成 SWIFT 試乘贈「POYA 寶雅好禮即享券」150 元及「TAIWAN SUZUKI 胖才可愛兜風趣」LINE 貼圖；活動期間完成領牌另贈丙式車體險（須審核）。",
+        terms: "試乘禮須於活動期間內至展間完成 SWIFT 試乘並填寫完整客戶資料，贈品數量有限，送完為止；寶雅即享券限指定通路使用，不得折換現金或與其他優惠併用。領牌贈丙式車體險須於 2026/12/31 前完成領牌，經銷商及配合保險公司保有審核權利；不適用租賃、營業、政府機關及專案批／標購車輛。詳細資格依官方活動辦法。",
       },
       images: ["swift", "swift-rear", "swift-int"],
       imageLabels: ["城市行駛外觀", "後側行駛外觀", "駕駛座與中控台"],
@@ -170,8 +170,8 @@ export const cars: Car[] = [
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/vitara",
       specUrl: "https://www.taiwansuzuki.com.tw/uploads/car_list/178418897488.pdf",
       promotion: {
-        ...novemberCampaign,
-        sourceUrl: "https://www.taiwansuzuki.com.tw/news/668",
+        ...decemberCampaign,
+        sourceUrl: "https://www.taiwansuzuki.com.tw/news/709",
         summary: "90 萬 84 期・年利率 3.50%（須審核）。",
         terms: "須於活動期間內完成領牌，貸款須經經銷商及和潤企業審核，不得與其他優惠專案併用；詳細適用條件依官方活動辦法。",
       },
@@ -202,8 +202,8 @@ export const cars: Car[] = [
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/s-cross",
       specUrl: "https://www.taiwansuzuki.com.tw/uploads/car_list/178453550663.pdf",
       promotion: {
-        ...novemberCampaign,
-        sourceUrl: "https://www.taiwansuzuki.com.tw/news/667",
+        ...decemberCampaign,
+        sourceUrl: "https://www.taiwansuzuki.com.tw/news/708",
         summary: "90 萬 84 期・年利率 3.50%（須審核）。",
         terms: "須於活動期間內完成領牌，貸款須經經銷商及和潤企業審核，不得與其他優惠專案併用；詳細適用條件依官方活動辦法。",
       },
@@ -231,11 +231,10 @@ export const cars: Car[] = [
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/carry",
       specUrl: "https://www.taiwansuzuki.com.tw/uploads/car_list/169336257999.pdf",
       promotion: {
-        ...novemberCampaign,
-        sourceUrl: "https://www.taiwansuzuki.com.tw/news/670",
-        periodLabel: "貸款期間：2026/10/31–2026/11/30",
+        ...decemberCampaign,
+        sourceUrl: "https://www.taiwansuzuki.com.tw/news/711",
         summary: "40 萬 48 期・年利率 3.19%（須審核），月付 8,888 元；另有指定車款最高 10,000 元購車金。",
-        terms: "貸款須於貸款活動期間內完成領牌，並經經銷商及和潤企業審核，不得與其他優惠專案併用。購車金自 2026/10/30 公告日起至 2026/11/30，限指定車款於期間內完成領牌並當車當次購買抵用，上限 10,000 元，實際交易價格依買賣雙方議定；購車金不適用租賃、營業、政府機關及專案批／標購車輛。詳細適用條件依官方活動辦法。",
+        terms: "貸款須於貸款活動期間內完成領牌，並經經銷商及和潤企業審核，不得與其他優惠專案併用。購車金限指定車款於活動期間內完成領牌並當車當次購買抵用，上限 10,000 元，實際交易價格依買賣雙方議定；購車金不適用租賃、營業、政府機關及專案批／標購車輛。詳細適用條件依官方活動辦法。",
       },
       images: ["carry", "carry-side", "carry-int"],
       imageLabels: ["載貨情境外觀", "三邊開啟貨台", "可滑動駕駛座椅"],
