@@ -12,11 +12,13 @@ import { carPosters } from "./car3d/posters";
 import styles from "./CarCards.module.css";
 import "./car-shapes.css";
 
+const homepageCards = homeCars.map((car) => car.id === "jimny" ? { ...car, name: "Jimny" } : car);
+
 export default function CarCards({ compact = false, locale = "zh-TW" }: { compact?: boolean; locale?: SiteLocale }) {
   const chinese = locale === "zh-TW";
   if (compact && chinese) {
     return <div className="grid gap-2.5 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-      {homeCars.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group grid min-w-0 cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5 rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 py-3.5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] min-[360px]:flex min-[360px]:flex-col sm:p-4">
+      {homepageCards.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group grid min-w-0 cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5 rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 pt-2.5 pb-3.5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] min-[360px]:flex min-[360px]:flex-col sm:px-4 sm:pt-3 sm:pb-4">
         <div aria-hidden="true" className="flex h-24 w-full items-center justify-center sm:h-32">
           <div className="flex h-32 w-56 shrink-0 scale-[0.58] items-center justify-center sm:scale-100">
             <div className={`car-shape ${car.id} shrink-0`} />
@@ -37,7 +39,7 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
   const t = translator(locale);
   if (compact) {
     return <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-      {homeCars.map(car => <article key={car.id} data-car-id={car.id} className="flex min-w-0 flex-col rounded-2xl border border-[#ddd] bg-white">
+      {homepageCards.map(car => <article key={car.id} data-car-id={car.id} className="flex min-w-0 flex-col rounded-2xl border border-[#ddd] bg-white">
         <Link href={`${prefix}/cars/${car.id}`} aria-label={t("Explore {model}", { model: car.name })} className="group flex flex-1 flex-col overflow-hidden rounded-2xl text-left text-[#252525] no-underline hover:bg-[#fff8f6]">
           <Image src={`/images/${car.id}.jpg`} alt={`SUZUKI ${car.name}`} width={800} height={450} sizes="(min-width: 1180px) 348px, (min-width: 1024px) 30vw, 48vw" className="aspect-[16/10] w-full object-cover" />
           <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
