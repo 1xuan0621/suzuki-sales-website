@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "tsx --test tests/*.test.ts tests/*.test.mjs",
-    "test:browser": "playwright test"
+    "test": "node scripts/run-tests.mjs unit",
+    "test:browser": "node scripts/run-tests.mjs browser"
   },
   "dependencies": {
     "@vercel/blob": "^2.8.0",
