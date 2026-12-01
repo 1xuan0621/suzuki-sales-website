@@ -46,7 +46,7 @@ export default async function LocalizedCarPage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(carSchema(car, locale)) }} />
     <div data-car-id={car.id} data-entry="car-page" className="grid items-start gap-x-8 gap-y-6 lg:grid-cols-2">
       <div className="min-w-0">
-        <p className="mb-3 text-sm font-bold tracking-wide text-[#b9000e]">{t("{type} · Taiwan model", { type: t(content.subtitle) })}</p>
+        <p className="mb-2 text-xs font-bold tracking-wide text-[#b9000e]">{t("{type} · Taiwan model", { type: t(content.subtitle) })}</p>
         <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
           {car.id === "jimny" ? <span className="whitespace-nowrap">{car.name}</span> : `${t("SUZUKI")} ${car.name}`}
         </h1>

@@ -43,7 +43,7 @@ export default async function CarPage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(carSchema(car)) }} />
     <div data-car-id={car.id} data-entry="car-page" className={styles.summary}>
       <div className={styles.intro}>
-        <p className="mb-3 text-sm font-bold tracking-widest text-[#b9000e]">{car.subtitle} · 台灣車款資訊</p>
+        <p className="mb-2 text-xs font-bold tracking-wide text-[#b9000e]">{car.subtitle} · 台灣車款資訊</p>
         <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">
           {car.id === "jimny" ? <span className="whitespace-nowrap">{car.name}</span> : `SUZUKI ${car.name}`}
         </h1>
