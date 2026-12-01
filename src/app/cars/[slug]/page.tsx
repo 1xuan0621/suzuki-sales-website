@@ -39,7 +39,7 @@ export default async function CarPage({ params }: Props) {
   const relatedGuides = content.relatedGuides.map(getGuide).filter((guide) => guide !== undefined);
   return <ContentShell label={`SUZUKI ${car.name}`} carId={car.id}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(carSchema(car)) }} />
-    <div data-car-id={car.id} data-entry="car-page" className="grid items-start gap-6 lg:grid-cols-2 lg:gap-x-10">
+    <div data-car-id={car.id} data-entry="car-page" className={`grid items-start gap-6 lg:gap-x-10 ${car.detail.galleryPhotos?.[0]?.portrait ? "md:grid-cols-[minmax(0,1fr)_minmax(0,42%)] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]" : "lg:grid-cols-2"}`}>
       <div className="min-w-0">
         <p className="mb-3 text-sm font-bold tracking-widest text-[#b9000e]">{car.subtitle} · 台灣車款資訊</p>
         <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">SUZUKI {car.name}{focus && <span className="mt-3 block text-xl leading-8 tracking-normal text-[#555] sm:text-2xl">{focus.heading}</span>}</h1>
@@ -69,7 +69,7 @@ export default async function CarPage({ params }: Props) {
           <ContactLinks carId={car.id} entry="car-page" compact />
         </div>
       </div>
-      <nav aria-label="車款選購重點" className="flex flex-wrap gap-1.5 border-t border-[#ddd] pt-4 text-[13px] font-bold text-[#9b000b] lg:col-span-2 [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:rounded-lg [&_a]:bg-white [&_a]:px-3 [&_a]:py-1.5 [&_a]:ring-1 [&_a]:ring-[#e5e1dd] [&_a:hover]:bg-[#fff1f1] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2">
+      <nav aria-label="車款選購重點" className="flex flex-wrap gap-1.5 border-t border-[#ddd] pt-4 text-[13px] font-bold text-[#9b000b] col-span-full [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:rounded-lg [&_a]:bg-white [&_a]:px-3 [&_a]:py-1.5 [&_a]:ring-1 [&_a]:ring-[#e5e1dd] [&_a:hover]:bg-[#fff1f1] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2">
         <a href="#pricing">價格與報價</a>
         {car.id === "jimny" && <a href="#jimny-3d">3D 線上賞車</a>}
         {focus && <a href={`#${focus.faqIds[0]}`}>{car.id === "jimny" ? "2026 改款差異" : "輕油電與選購重點"}</a>}

@@ -8,9 +8,15 @@
 }
 
 html {
+  --site-header-height: 3.75rem;
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  scroll-padding-top: var(--site-header-height);
   background-color: #2f2f2f;
+}
+
+@media (min-width: 48rem) {
+  html { --site-header-height: 4.5rem; }
 }
 
 html:lang(ja) {

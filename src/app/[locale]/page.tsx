@@ -65,7 +65,7 @@ export default async function LocalizedPage({ params }: Props) {
         </div>
       </article>
       <article className={`${contactCard} border-l-[#e60012] sm:col-span-2 lg:col-span-1`}>
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e60012] text-white"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg></div>
+        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e60012] text-white"><ContactIcon type="location" /></div>
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold leading-5 text-[#666]">{t("Visit by appointment")}</p>
           <h2 className="my-1 text-lg font-semibold leading-7 text-[#e60012]">{t("Beitou showroom")}</h2>

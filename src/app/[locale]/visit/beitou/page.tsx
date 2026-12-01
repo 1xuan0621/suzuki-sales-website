@@ -29,7 +29,7 @@ export default async function LocalizedPage({ params }: Props) {
     <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">{t("See your next SUZUKI in Beitou")}</h1>
     <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">{t("Meet the advisor at the Beitou showroom for car viewing and test drives. You can also discuss your purchase by LINE from anywhere in Taiwan.")}</p>
     <div className="mt-6"><ContactLinks entry="visit" locale={locale} /></div>
-    <div className="grid gap-x-6 lg:grid-cols-2">
+    <div className="grid items-start gap-x-6 lg:grid-cols-2">
       <ArticleSection title={t("SUZUKI Beitou showroom")}>
         <p lang="zh-Hant" className="font-bold">{showroom.name}</p>
         <address className="not-italic">{t("No. 337, Section 6, Chengde Road, Beitou District, Taipei City, Taiwan")}<span lang="zh-Hant" className="mt-1 block text-sm">{showroom.address}</span></address>
@@ -40,7 +40,7 @@ export default async function LocalizedPage({ params }: Props) {
       <ArticleSection title={t("Contact your sales advisor")}>
         <p><strong>{t("Advisor:")}</strong> <span lang="zh-Hant">{dealer.fullName}</span></p>
         <p><strong>{t("Mobile:")}</strong> <a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
-        <p><strong>{t("LINE ID:")}</strong> {dealer.line}</p>
+        <p><strong>{t("LINE ID:")}</strong> <a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{dealer.line}</a></p>
         <Link href={`/${locale}#contact`} className="font-bold text-[#b9000e] underline underline-offset-4">{t("Send a visit enquiry →")}</Link>
       </ArticleSection>
     </div>

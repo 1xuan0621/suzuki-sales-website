@@ -244,7 +244,7 @@ function materials() {
   const spareLogo = new THREE.MeshStandardMaterial({
     name: "spare cover jimny logo",
     color: 0xffffff,
-    map: spareCoverMap ?? undefined,
+    map: spareCoverMap,
     roughness: 0.44,
     metalness: 0.26,
   });

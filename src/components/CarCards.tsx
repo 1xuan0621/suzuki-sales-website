@@ -32,7 +32,7 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
   const Heading = compact ? "h3" : "h2";
 
   return <div className={compact ? "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
-    {homeCars.map((car) => {
+    {homeCars.map((car, index) => {
       const cardClassName = `group rounded-2xl text-left text-[#252525] no-underline transition-colors hover:bg-[#fff8f6] ${compact ? "flex flex-1 flex-col" : "grid grid-cols-[104px_minmax(0,1fr)] items-start gap-3 p-4 sm:block sm:p-0"}`;
       const cardContent = <>
         <div className={`overflow-hidden ${!compact && car.id === "jimny" ? "bg-[#f3f5f1]" : "bg-[#eee]"} ${compact ? "rounded-t-2xl" : "rounded-lg sm:rounded-none sm:rounded-t-2xl"}`}>
@@ -42,6 +42,7 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
               alt={`SUZUKI ${car.name}`}
               width={960}
               height={600}
+              loading={index === 0 ? "eager" : "lazy"}
               sizes="(min-width: 1180px) 348px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 104px"
               className="aspect-[16/9] w-full object-contain p-1.5"
             />
