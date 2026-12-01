@@ -8,6 +8,7 @@ import { translator } from "@/data/translations";
 import { getCarPreviewSpecifications } from "@/data/specifications";
 import CarCompareButton from "./CarCompareButton";
 import CarPreview from "./CarPreview";
+import { carPosters } from "./car3d/posters";
 import "./car-shapes.css";
 
 export default function CarCards({ compact = false, locale = "zh-TW" }: { compact?: boolean; locale?: SiteLocale }) {
@@ -35,8 +36,19 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
     {homeCars.map((car) => {
       const cardClassName = `group rounded-2xl text-left text-[#252525] no-underline transition-colors hover:bg-[#fff8f6] ${compact ? "flex flex-1 flex-col" : "grid grid-cols-[104px_minmax(0,1fr)] items-start gap-3 p-4 sm:block sm:p-0"}`;
       const cardContent = <>
-        <div className={`overflow-hidden bg-[#eee] ${compact ? "rounded-t-2xl" : "rounded-lg sm:rounded-none sm:rounded-t-2xl"}`}>
-          <Image src={`/images/${car.id}.jpg`} alt={`SUZUKI ${car.name}`} width={800} height={450} sizes={compact ? "(min-width: 1180px) 348px, (min-width: 1024px) 30vw, 48vw" : "(min-width: 1180px) 348px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 104px"} className={`w-full object-cover ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`} />
+        <div className={`overflow-hidden ${!compact ? "bg-[#f4f5f2]" : "bg-[#eee]"} ${compact ? "rounded-t-2xl" : "rounded-lg sm:rounded-none sm:rounded-t-2xl"}`}>
+          {!compact ? (
+            <Image
+              src={carPosters[car.id]}
+              alt={`SUZUKI ${car.name}`}
+              width={960}
+              height={540}
+              sizes="(min-width: 1180px) 348px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 104px"
+              className="aspect-[16/9] w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <Image src={`/images/${car.id}.jpg`} alt={`SUZUKI ${car.name}`} width={800} height={450} sizes="(min-width: 1180px) 348px, (min-width: 1024px) 30vw, 48vw" className="aspect-[16/10] w-full object-cover" />
+          )}
         </div>
         <div className={`flex min-w-0 flex-1 flex-col ${compact ? "p-3 sm:p-4" : "sm:p-5"}`}>
           <Heading className={compact ? "text-lg font-bold leading-6 sm:text-2xl sm:leading-8" : "text-xl font-bold leading-7 sm:text-2xl sm:leading-8"}>{car.name}</Heading>
@@ -55,7 +67,12 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
       <Link href={`${prefix}/cars/${car.id}`} aria-label={chinese ? `查看 ${car.name} 完整介紹` : t("Explore {model}", { model: car.name })} className={cardClassName}>{cardContent}</Link>
       {!compact && <>
         <p className="flex-1 px-4 pb-4 text-sm leading-7 text-[#555] sm:px-5">{chinese ? car.detail.whoFor : t(englishCarDetails[car.id].introduction)}</p>
-        <div className="px-4 pb-4 sm:px-5 sm:pb-5"><CarCompareButton car={car} locale={locale} /></div>
+        <div className={`grid gap-2 px-4 pb-4 sm:px-5 sm:pb-5 ${chinese ? "grid-cols-2" : ""}`}>
+          {chinese && <Link href={`/cars/${car.id}#${car.id}-3d`} aria-label={`${car.name} 3D 賞車`} className="inline-flex min-h-9 items-center justify-center rounded-[10px] bg-[#29332f] px-2 text-[13px] font-bold text-white hover:bg-[#19241e]">
+            3D 賞車
+          </Link>}
+          <CarCompareButton car={car} locale={locale} />
+        </div>
       </>}
     </article>;
     })}

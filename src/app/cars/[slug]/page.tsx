@@ -16,6 +16,8 @@ import OwnerExperienceSection from "@/components/OwnerExperienceSection";
 import { ownerExperiences } from "@/data/owner-experiences";
 import ReferenceDetails from "@/components/ReferenceDetails";
 import CarCompareButton from "@/components/CarCompareButton";
+import Car3DViewer from "@/components/jimny3d/JimnyViewer";
+import CarColorReference from "@/components/CarColorReference";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -44,19 +46,9 @@ export default async function CarPage({ params }: Props) {
         <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">SUZUKI {car.name}{focus && <span className="mt-3 block text-xl leading-8 tracking-normal text-[#555] sm:text-2xl">{focus.heading}</span>}</h1>
         {!focus && <p className="mt-3 text-xl font-bold text-[#555]">{car.detail.tagline}</p>}
         <p className="mt-5 text-[15px] leading-8 text-[#555]">{content.introduction}</p>
-        {car.detail.colors && car.detail.colors.length > 0 && <section aria-label="車色參考" className="mt-4">
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] leading-6 text-[#555]">
-            <strong className="text-[#333]">車色參考</strong>
-            {car.detail.colors.map((color) => <span key={color.name} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              {color.name}
-              <span
-                aria-hidden="true"
-                className="h-3.5 w-3.5 shrink-0 rounded-[3px] border border-black/20"
-                style={{ background: color.secondaryHex ? `linear-gradient(135deg, ${color.hex} 50%, ${color.secondaryHex} 50%)` : color.hex }}
-              />
-            </span>)}
-          </p>
-        </section>}
+        {!!car.detail.colors?.length && <div className="mt-4">
+          <CarColorReference carId={car.id} colors={car.detail.colors} />
+        </div>}
       </div>
       <div className="min-w-0">
         <CarPageGallery car={car} />
@@ -68,6 +60,7 @@ export default async function CarPage({ params }: Props) {
       </div>
       <nav aria-label="車款選購重點" className="flex flex-wrap gap-2 border-t border-[#ddd] pt-5 text-sm font-bold text-[#9b000b] lg:col-span-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded-lg [&_a]:bg-white [&_a]:px-3 [&_a]:py-2 [&_a]:ring-1 [&_a]:ring-[#e5e1dd] [&_a:hover]:bg-[#fff1f1] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2">
         <a href="#pricing">價格與報價</a>
+        {!!car.detail.colors?.length && <a href={`#${car.id}-3d`}>3D 線上賞車</a>}
         {focus && <a href={`#${focus.faqIds[0]}`}>{car.id === "jimny" ? "2026 改款差異" : "輕油電與選購重點"}</a>}
         <a href="#specifications">主要規格</a>
         <a href="#test-drive">試乘準備</a>
@@ -77,6 +70,8 @@ export default async function CarPage({ params }: Props) {
         <Link href="/visit/beitou">北投交通與預約</Link>
       </nav>
     </div>
+    {!!car.detail.colors?.length &&
+      <Car3DViewer carId={car.id} carName={car.name} colors={car.detail.colors} sourceUrl={car.detail.sourceUrl} />}
     <ArticleSection id="pricing" title={focus ? `${car.name} 台灣價格與報價確認` : "台灣版本與建議售價"}>
       <div className="overflow-x-auto"><table className="w-full text-left"><caption className="sr-only">{car.name} 台灣版本價格</caption><thead><tr className="border-b border-[#ddd]"><th scope="col" className="py-3 pr-4">版本</th><th scope="col" className="py-3">建議售價</th></tr></thead><tbody>
         {carVersions(car.id).map((version) => <tr key={version.name} className="border-b border-[#eee]"><th scope="row" className="py-3 pr-4 font-medium">{version.name}</th><td className="py-3 font-bold text-[#b9000e]">NT$ {version.priceTwd.toLocaleString("en-US")} 起</td></tr>)}

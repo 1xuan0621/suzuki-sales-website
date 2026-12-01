@@ -1,5 +1,26 @@
 # 圖片素材紀錄
 
+## 全車系 3D 外觀與預覽
+
+中文六款車頁提供 Three.js 互動賞車。Jimny 保留三門車體、客製粉色、愛心輪框與舉升等改裝。另五款各有獨立模型，色票取自 `src/data/site.ts`。車漆與配件為螢幕模擬，建模參考台灣 Suzuki 公開外觀照片、車型尺寸與輪圈資料。2026-12-01 核對 [SWIFT](https://www.taiwansuzuki.com.tw/cars/swift)、[e VITARA](https://www.taiwansuzuki.com.tw/cars/eVITARA)、[VITARA](https://www.taiwansuzuki.com.tw/cars/vitara)、[S-CROSS](https://www.taiwansuzuki.com.tw/cars/s-cross) 與 [CARRY](https://www.taiwansuzuki.com.tw/cars/carry)。
+
+2026-12-01 以台灣型錄與影片比對 Jimny 的備胎硬殼、輪圈與燈具。八種官方車色於 2026-11-30 核對，雙色車使用黑頂。舉升配件將車身升高 0.0508 m，輪胎保持接地。[台灣 Suzuki Jimny](https://www.taiwansuzuki.com.tw/cars/jimny)、[型錄](https://www.taiwansuzuki.com.tw/uploads/car_list/178393344534.pdf)、[官方影片](https://www.taiwansuzuki.com.tw/uploads/car_list/178287999166.mp4)
+
+SWIFT 以台灣現售第四代五門 1.2 輕油電為基準。依 2026.08 台灣規配表核對 2,450 mm 軸距、前後輪距及 185/55R16 胎規，並對照 2026.12 台灣官網六個車色與 360° 外觀。[現行規配表](https://www.taiwansuzuki.com.tw/uploads/car_list/178781313014.pdf)、[2026.12 台灣 Suzuki](https://www.taiwansuzuki.com.tw/news/707)
+
+用不同車色與角度核對 SWIFT 的蚌殼引擎蓋、前保桿下緣、五組切削輪輻、後門把手及 C 形尾燈。照片取自 CARNEWS 橘色與 8891 黃灰雙色實車，影片對照台灣原廠廣告與本地媒體道路試駕。資料僅供建模比對。[CARNEWS 試駕](https://www.carnews.com/testdrive/374843)、[8891 試駕](https://c.8891.com.tw/trialrun/suzuki/swift/2314)、[台灣 Suzuki 影片](https://www.youtube.com/watch?v=nDbKPPQql5o)、[U-CAR 試駕影片](https://www.youtube.com/watch?v=igzUAzgwe8U)、[BuyCar 試駕影片](https://www.youtube.com/watch?v=abLsK5dnFOk)
+
+其餘車款以官方影片核對輪拱、尾燈、貨台等外觀細節。[e VITARA](https://www.taiwansuzuki.com.tw/uploads/car_list/video-176708771766.mp4)、[VITARA](https://www.globalsuzuki.com/automobile/lineup/vitara/mp4/movie.mp4)、[S-CROSS](https://www.taiwansuzuki.com.tw/uploads/car_list/174739363551.mp4)、[CARRY](https://www.taiwansuzuki.com.tw/uploads/car_list/175758337647.mp4)
+
+3D 場景使用 Poly Haven 的 CC0 全景實拍，縮為 1536 × 768 WebP，放在 `public/images/showroom/`。都會廣場採用 [Modern Buildings 2](https://polyhaven.com/a/modern_buildings_2)，林蔭小徑採用 [Tree Lined Driveway](https://polyhaven.com/a/tree_lined_driveway)，Jimny 山路採用 [Dam Road](https://polyhaven.com/a/dam_road)，作業場區採用 [Overcast Industrial Courtyard](https://polyhaven.com/a/overcast_industrial_courtyard)，砂石場採用 [Quarry 01](https://polyhaven.com/a/quarry_01)。全景地點作為展示背景。[素材授權](https://polyhaven.com/license)
+
+車款總覽與賞車載入畫面共用 `public/images/<車款 ID>-3d.webp`。預覽圖是從實際模型輸出的 960 × 540 WebP，保留各車款預設場景和接地陰影。啟動本機網站後，使用專案的 Playwright Chromium 重新產生有變動的車型。以下指令只更新 SWIFT 與 e VITARA。
+
+```sh
+node scripts/render-car-previews.mjs http://localhost:3000 swift e-vitara
+```
+
+
 ## 2026-10-13：網站購車評論與北投門面
 
 依業主本輪指示，首頁在交車照片後、諮詢表單前新增三則提到張鈺漣的北投所 Google 公開評論。使用瀏覽器開啟個別評論、核對五星及全文並截圖，只裁切星星／評論文字區塊（含原畫面的相對時間），沒有地圖、帳號頭像、名片或顧客照片；沒有重繪或改寫圖片中的文字。HTML 卡片提供作者、短節錄、個別原評價連結，截圖收合顯示、可另頁放大。未使用據點總分作為顧問評分，也未新增 Review／AggregateRating 結構化資料。
