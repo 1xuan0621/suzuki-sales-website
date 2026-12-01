@@ -27,8 +27,8 @@ export default async function GuidePage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(guideSchema(guide)) }} />
     <article data-entry="guide" className="mx-auto max-w-5xl">
       <header className="mx-auto max-w-3xl">
-        <p className="text-xs font-bold tracking-widest text-[#777]">{guide.audience}</p>
-        <h1 className="mt-3 text-balance text-3xl font-black leading-snug sm:text-4xl">{guide.title}</h1>
+        <p className="mb-2 text-xs font-bold tracking-wide text-[#777]">{guide.audience}</p>
+        <h1 className="text-balance text-3xl font-black leading-snug sm:text-4xl">{guide.title}</h1>
         {guide.emergency ? <section id="accident-summary" tabIndex={-1} aria-labelledby="accident-summary-heading" className="mt-6 scroll-mt-6 rounded-2xl border border-[#e6c5c5] bg-[#fff5f3] p-4 sm:p-6">
           <h2 id="accident-summary-heading" className="text-xl font-bold text-[#9c0011]">現場速查｜人身安全優先</h2>
           <p className="mt-2 text-sm leading-7 text-[#5c4242]">{guide.introduction}</p>

@@ -26,7 +26,7 @@ export default async function LocalizedPage({ params }: Props) {
   const t = translator(locale);
   return <LocalizedShell locale={locale} label={t("Visit Beitou")}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", ...breadcrumbSchema(`/${locale}/visit/beitou`, t("Visit Beitou")) }) }} />
-    <p className="mb-3 text-sm font-bold tracking-wide text-[#b9000e]">{t("Visit Beitou, Taipei")}</p>
+    <p className="mb-2 text-xs font-bold tracking-wide text-[#b9000e]">{t("Visit Beitou, Taipei")}</p>
     <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">{t("See your next SUZUKI in Beitou")}</h1>
     <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">{t("Meet the advisor at the Beitou showroom for car viewing and test drives. You can also discuss your purchase by LINE from anywhere in Taiwan.")}</p>
     <div className="mt-6"><ContactLinks entry="visit" locale={locale} /></div>

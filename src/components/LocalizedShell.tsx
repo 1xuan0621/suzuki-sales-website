@@ -17,16 +17,13 @@ export default function LocalizedShell({ children, hero, label, carId, locale, p
     label: carCatalogNavigation[locale].label,
   } : undefined);
   const bodySpacing = hero ? "px-[14px] pt-5 sm:px-11 sm:pt-[34px]"
-    : compactBodyClassName ? `mx-auto px-4 pt-2 sm:px-11 sm:pt-3 ${compactBodyClassName}`
-    : `px-6 sm:px-11 ${carId ? "pt-2 sm:pt-3" : "pt-6 sm:pt-8"}`;
-  const breadcrumbSpacing = carId ? "mb-2 gap-x-1.5 text-xs leading-5"
-    : `gap-x-2 text-sm leading-6 ${compactBodyClassName ? "mb-1" : "mb-7"}`;
-  const crumbLink = `inline-flex items-center underline underline-offset-4 ${carId ? "min-h-8 sm:min-h-7" : compactBodyClassName ? "min-h-7" : "min-h-11"}`;
+    : `pt-2 sm:px-11 sm:pt-3 ${compactBodyClassName ? `mx-auto px-4 ${compactBodyClassName}` : "px-6"}`;
+  const crumbLink = "inline-flex min-h-8 items-center underline underline-offset-4 sm:min-h-7";
   return <><SiteFrame locale={locale}>
       <main className="pb-12">
         {hero}
         <div className={bodySpacing}>
-          {label && <nav aria-label={chinese ? "麵包屑" : t("Breadcrumb")} className={`flex flex-wrap items-center text-[#666] ${breadcrumbSpacing}`}>
+          {label && <nav aria-label={chinese ? "麵包屑" : t("Breadcrumb")} className="mb-2 flex flex-wrap items-center gap-x-1.5 text-xs leading-5 text-[#666]">
             <Link href={chinese ? "/" : `/${locale}`} className={crumbLink}>{chinese ? "首頁" : t("Home")}</Link>
             <span aria-hidden="true">/</span>
             {parent && <><Link href={parent.href} className={crumbLink}>{parent.label}</Link><span aria-hidden="true">/</span></>}

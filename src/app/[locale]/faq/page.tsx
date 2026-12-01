@@ -23,7 +23,7 @@ export default async function LocalizedPage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", ...breadcrumbSchema(`/${locale}/faq`, t("Buying FAQ")) }) }} />
     <div className="mx-auto max-w-3xl">
       <header>
-        <p className="mb-3 text-sm font-bold tracking-wide text-[#b9000e]">{t("From first enquiry to delivery")}</p>
+        <p className="mb-2 text-xs font-bold tracking-wide text-[#b9000e]">{t("From first enquiry to delivery")}</p>
         <h1 className="text-3xl font-black leading-snug sm:text-4xl">{t("Your buying questions, answered")}</h1>
         <div className="mt-5"><ContactLinks entry="content" locale={locale} /></div>
       </header>

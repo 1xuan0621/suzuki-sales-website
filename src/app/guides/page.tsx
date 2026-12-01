@@ -42,8 +42,8 @@ export default function GuidesPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <div data-entry="guide" className="mx-auto max-w-5xl">
       <header>
-        <p className="text-xs font-bold tracking-[0.16em] text-[#b9000e]">跟鈺漣一起準備下一台車</p>
-        <h1 className="mt-3 text-3xl font-black leading-snug sm:text-4xl">Suzuki 購車指南</h1>
+        <p className="mb-2 text-xs font-bold tracking-wide text-[#b9000e]">跟鈺漣一起準備下一台車</p>
+        <h1 className="text-3xl font-black leading-snug sm:text-4xl">Suzuki 購車指南</h1>
         <p className="mt-4 max-w-2xl text-base leading-8 text-[#555]">買車要準備多少錢、油電怎麼選、車險保哪些？從購車預算、車型比較到保養與事故處理，依主題找答案。</p>
         <nav aria-label="購車指南分類" className="mt-6 flex flex-wrap gap-2">
           {guideCategories.map((category) => <a key={category.id} href={`#${category.id}`} className="inline-flex min-h-11 items-center rounded-full border border-[#ded6d0] bg-white px-4 py-2 text-sm font-bold text-[#555] no-underline transition-colors hover:border-[#b9000e] hover:text-[#b9000e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9000e]">{categoryLabels[category.id]}</a>)}

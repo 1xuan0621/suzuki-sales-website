@@ -12,7 +12,7 @@ export const metadata = pageMetadata("/visit/beitou", showroom.title, showroom.d
 export default function VisitPage() {
   return <ContentShell label="台北北投到店資訊">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", ...breadcrumbSchema("/visit/beitou", "台北北投到店資訊") }) }} />
-    <p className="mb-3 text-sm font-bold tracking-widest text-[#b9000e]">台北賞車 · 先預約再出發</p>
+    <p className="mb-2 text-xs font-bold tracking-wide text-[#b9000e]">台北賞車 · 先預約再出發</p>
     <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">SUZUKI 台北到店賞車與試乘</h1>
     <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">在凱騰鈴木北投所賞車與試乘，現場提供免費停車位。外縣市買家也可先透過 LINE 詢價、討論車款與交車安排。</p>
     <div className="mt-6"><ContactLinks entry="visit" /></div>
