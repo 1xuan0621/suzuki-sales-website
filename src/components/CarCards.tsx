@@ -15,17 +15,17 @@ import "./car-shapes.css";
 export default function CarCards({ compact = false, locale = "zh-TW" }: { compact?: boolean; locale?: SiteLocale }) {
   const chinese = locale === "zh-TW";
   if (compact && chinese) {
-    return <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-      {homeCars.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group flex min-w-0 cursor-pointer flex-col items-center rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 py-5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] sm:px-5 sm:py-[26px]">
+    return <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
+      {homeCars.map((car) => <CarPreview key={car.id} car={car} specifications={getCarPreviewSpecifications(car.id)} className="group flex min-w-0 cursor-pointer flex-col items-center rounded-[18px] border border-[#e7e7e7] bg-white px-2.5 py-3.5 text-center shadow-[0_12px_30px_rgba(20,20,20,0.08)] transition-shadow hover:shadow-[0_18px_36px_rgba(20,20,20,0.12)] sm:p-4">
         <div aria-hidden="true" className="flex h-24 w-full items-center justify-center sm:h-32">
           <div className="flex h-32 w-56 shrink-0 scale-[0.58] items-center justify-center sm:scale-100">
             <div className={`car-shape ${car.id} shrink-0`} />
           </div>
         </div>
-        <h3 className="mt-3 text-lg font-bold leading-6 text-[#202020] sm:text-[26px] sm:leading-8">{car.name}</h3>
-        <p className="mt-1 text-xs font-bold leading-5 text-[#666] sm:text-[13px]">{car.subtitle}</p>
-        <p className="mt-1 text-balance text-xs leading-5 text-[#555] sm:text-sm sm:leading-6">{car.description}</p>
-        <p className="mt-auto pt-4 text-lg font-extrabold leading-7 text-[#e60012]">{car.price}</p>
+        <h3 className="mt-2 text-lg font-bold leading-6 text-[#202020] sm:text-[26px] sm:leading-8">{car.name}</h3>
+        <p className="mt-0.5 text-xs font-bold leading-5 text-[#666] sm:text-[13px]">{car.subtitle}</p>
+        <p className="mt-0.5 text-balance text-xs leading-5 text-[#555] sm:text-sm sm:leading-6">{car.description}</p>
+        <p className="mt-auto pt-2.5 text-lg font-extrabold leading-7 text-[#e60012]">{car.price}</p>
       </CarPreview>)}
     </div>;
   }

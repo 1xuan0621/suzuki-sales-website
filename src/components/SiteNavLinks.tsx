@@ -39,13 +39,6 @@ export default function SiteNavLinks({ locale = "zh-TW" }: { locale?: SiteLocale
   const isGuidesActive = !foreign && (isGuidesExact || pathname.startsWith(`${guidesHref}/`));
   const isFaqActive = pathname === faqHref;
 
-  const linkClass = (active: boolean) =>
-    `inline-flex min-h-11 items-center py-1 transition-colors hover:text-[#b9000e] ${
-      active
-        ? "font-bold text-[#b9000e] underline decoration-[#b9000e] decoration-2 underline-offset-8"
-        : ""
-    }`;
-
   return (
     <div ref={container} className="relative shrink-0" onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
@@ -61,25 +54,21 @@ export default function SiteNavLinks({ locale = "zh-TW" }: { locale?: SiteLocale
           <path d={open ? "m6 6 12 12M18 6 6 18" : "M3 6h18M3 12h18M3 18h18"} />
         </svg>
       </button>
-      <div id={menuId} className={`${styles.links} text-sm font-medium text-[#444]`} onClick={(event) => {
+      <div id={menuId} className={styles.links} onClick={(event) => {
         if ((event.target as Element).closest("a")) setOpen(false);
       }}>
-        <Link href={carsHref} aria-current={isCarsExact ? "page" : isCarsActive ? "true" : undefined} className={linkClass(isCarsActive)}>
+        <Link href={carsHref} aria-current={isCarsExact ? "page" : isCarsActive ? "true" : undefined}>
           {carCatalogNavigation[locale].label}
         </Link>
-        <Link
-          href={visitHref}
-          aria-current={isVisitActive ? "page" : undefined}
-          className={linkClass(isVisitActive)}
-        >
+        <Link href={visitHref} aria-current={isVisitActive ? "page" : undefined}>
           {foreign ? t("Visit & test drive") : "台北試乘"}
         </Link>
         {!foreign && (
-          <Link href={guidesHref} aria-current={isGuidesExact ? "page" : isGuidesActive ? "true" : undefined} className={linkClass(isGuidesActive)}>
+          <Link href={guidesHref} aria-current={isGuidesExact ? "page" : isGuidesActive ? "true" : undefined}>
             購車指南
           </Link>
         )}
-        <Link href={faqHref} aria-current={isFaqActive ? "page" : undefined} className={linkClass(isFaqActive)}>
+        <Link href={faqHref} aria-current={isFaqActive ? "page" : undefined}>
           {foreign ? t("FAQs") : "常見 QA"}
         </Link>
       </div>

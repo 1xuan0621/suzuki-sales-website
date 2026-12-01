@@ -124,7 +124,6 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 <ContactIcon type="phone" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="m-0 text-[#666] text-xs font-bold leading-5">電話諮詢</p>
                 <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-[#e60012]">
                   {dealer.phone}
                 </h2>
@@ -142,7 +141,6 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 LINE
               </div>
               <div className="min-w-0 flex-1">
-                <p className="m-0 text-[#666] text-xs font-bold leading-5">LINE 聯絡</p>
                 <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-[#087b3a]">
                   @{dealer.line}
                 </h2>
@@ -162,7 +160,6 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 <ContactIcon type="location" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="m-0 text-[#666] text-xs font-bold leading-5">服務據點</p>
                 <h2 className="my-1 text-lg font-semibold leading-6 text-[#e60012]">
                   凱騰鈴木北投所
                 </h2>
@@ -195,32 +192,24 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             </div>
           </section>
 
-          <section aria-labelledby="jimny-topics-heading" className="w-[calc(100%-88px)] mx-auto mt-[34px] rounded-2xl border border-[#e1d8d2] bg-[#fffaf6] p-6 max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:p-5">
-            <div className="grid gap-x-8 gap-y-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:items-center">
-              <div className="lg:col-start-2 lg:self-end">
-                <p className="text-xs font-bold tracking-widest text-[#b9000e]">JIMNY 專題</p>
-                <h2 id="jimny-topics-heading" className="mt-2 text-2xl font-bold leading-snug">Jimny 歷代車型與改裝指南</h2>
-              </div>
-              <figure className="w-full max-w-[320px] justify-self-center lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:max-w-none">
-                <Image
-                  src={jimnyPhoto.src}
-                  alt={jimnyPhoto.alt}
-                  width={jimnyPhoto.width}
-                  height={jimnyPhoto.height}
-                  sizes="(min-width: 1024px) 280px, (min-width: 390px) 320px, calc(100vw - 70px)"
-                  className="h-auto w-full rounded-xl"
-                />
-              </figure>
-              <div className="min-w-0 lg:col-start-2 lg:self-start">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {jimnyTopics.map((topic) => <Link key={topic.href} href={topic.href} className="rounded-xl border border-[#e1d8d2] bg-white p-5 no-underline transition-colors hover:border-[#b9000e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9000e]">
-                    <h3 className="text-lg font-bold leading-7 text-[#333]">{topic.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-[#666]">{topic.description}</p>
-                    <span className="mt-4 inline-block text-sm font-bold text-[#b9000e]">閱讀專題 <span aria-hidden="true">→</span></span>
-                  </Link>)}
-                </div>
-                <Link href="/cars/jimny#faq" className="mt-5 inline-block text-sm font-bold text-[#b9000e] underline underline-offset-4">想問通勤、四驅或五門？看 Jimny 常見 QA →</Link>
-              </div>
+          <section aria-labelledby="jimny-topics-heading" className="mx-auto mt-5 grid w-[calc(100%-28px)] grid-cols-[min(32vw,8rem)_minmax(0,1fr)] items-center gap-3 rounded-2xl border border-[#e1d8d2] bg-[#fffaf6] p-3 sm:mt-[34px] sm:w-[calc(100%-88px)] sm:p-4 md:grid-cols-[min(26%,17.5rem)_minmax(0,1fr)] md:gap-x-6 md:gap-y-3 lg:p-5">
+            <Image
+              src={jimnyPhoto.src}
+              alt={jimnyPhoto.alt}
+              width={jimnyPhoto.width}
+              height={jimnyPhoto.height}
+              sizes="(min-width: 1180px) 270px, (min-width: 768px) 24vw, (min-width: 400px) 128px, 32vw"
+              className="aspect-[12/11] h-auto w-full rounded-xl object-cover object-bottom md:row-span-2"
+            />
+            <div className="min-w-0 md:flex md:items-center md:justify-between md:gap-3 md:self-end">
+              <h2 id="jimny-topics-heading" className="text-xl font-bold leading-snug lg:text-2xl">Jimny <span className="lg:hidden">專題</span><span className="hidden lg:inline">歷代車型與改裝指南</span></h2>
+              <Link href="/cars/jimny#faq" className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap text-sm font-bold text-[#a9000d] underline underline-offset-4">常見 QA →</Link>
+            </div>
+            <div className="col-span-2 grid grid-cols-2 gap-2 md:col-span-1 md:col-start-2 md:self-start md:gap-3">
+              {jimnyTopics.map((topic) => <Link key={topic.href} href={topic.href} className="min-w-0 rounded-xl border border-[#e1d8d2] bg-white px-2.5 py-3 no-underline transition-colors hover:border-[#b9000e] sm:p-4">
+                <h3 className="flex items-center justify-between gap-1 text-base font-bold leading-6 text-[#333] lg:text-lg">{topic.title}<span aria-hidden="true" className="text-[#a9000d]">→</span></h3>
+                <p className="mt-1 text-xs leading-5 text-[#555] sm:text-sm">{topic.description}</p>
+              </Link>)}
             </div>
           </section>
 

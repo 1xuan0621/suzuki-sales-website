@@ -17,8 +17,8 @@ export const homeContent = {
     { href: "/cars/swift", title: "SWIFT 選購：輕油電、空間與價格", description: `建議售價 ${startingPrice("swift")}。輕油電不用插電，附平面與機械車位尺寸比較。` },
   ],
   jimnyTopics: [
-    { href: "/guides/jimny-history", title: "Jimny 發展史：從 1970 到第四代", description: "四代演進、JB64／JB74、三門與五門，一次看懂車迷常說的名字。" },
-    { href: "/guides/jimny-modifications", title: "Jimny 改裝：輪胎、升高與車頂架", description: "AT 胎適不適合通勤？升高與車頂架有哪些驗車限制？" },
+    { href: "/guides/jimny-history", title: "歷代車型", description: "1970 年起的四代演進" },
+    { href: "/guides/jimny-modifications", title: "改裝指南", description: "輪胎、升高與車頂架" },
   ],
   jimnyPhoto: {
     src: "/personal/dealer-jimny-outdoor-door.jpg",

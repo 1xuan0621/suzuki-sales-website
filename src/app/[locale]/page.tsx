@@ -51,7 +51,6 @@ export default async function LocalizedPage({ params }: Props) {
       <article className={`${contactCard} border-l-[#e60012]`}>
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e60012] text-white"><ContactIcon type="phone" /></div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold leading-5 text-[#666]">{t("Phone enquiries")}</p>
           <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-[#e60012]">{dealer.phone}</h2>
           <a href={`tel:${dealer.phone.replace(/\D/g, "")}`} className={`${contactAction} border-[#e60012] text-[#e60012] hover:bg-[#e60012] hover:text-white`}>{t("Call now")}</a>
         </div>
@@ -59,7 +58,6 @@ export default async function LocalizedPage({ params }: Props) {
       <article className={`${contactCard} border-l-[#06C755]`}>
         <div aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#06C755] text-[11px] font-extrabold text-white">{t("LINE")}</div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold leading-5 text-[#666]">{t("Chat on LINE")}</p>
           <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-[#087b3a]">@{dealer.line}</h2>
           <a href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className={`${contactAction} border-[#087b3a] text-[#087b3a] hover:bg-[#087b3a] hover:text-white`}>{t("Add on LINE")}</a>
         </div>
@@ -67,7 +65,6 @@ export default async function LocalizedPage({ params }: Props) {
       <article className={`${contactCard} border-l-[#e60012] sm:col-span-2 lg:col-span-1`}>
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e60012] text-white"><ContactIcon type="location" /></div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold leading-5 text-[#666]">{t("Visit by appointment")}</p>
           <h2 className="my-1 text-lg font-semibold leading-7 text-[#e60012]">{t("Beitou showroom")}</h2>
           <div className="flex flex-wrap items-center gap-x-3">
             <Link href={`/${locale}/visit/beitou`} className={`${contactAction} border-[#e60012] text-[#e60012] hover:bg-[#e60012] hover:text-white`}>{t("Plan a visit")}</Link>

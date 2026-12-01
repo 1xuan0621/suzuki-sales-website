@@ -11,6 +11,7 @@ import { englishShowroomTransit } from "@/data/english";
 import { localizedRoutes } from "@/data/locales";
 import { cars, dealer } from "@/data/site";
 import { breadcrumbSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
+import styles from "@/app/visit/beitou/VisitInfo.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -29,26 +30,35 @@ export default async function LocalizedPage({ params }: Props) {
     <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">{t("See your next SUZUKI in Beitou")}</h1>
     <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">{t("Meet the advisor at the Beitou showroom for car viewing and test drives. You can also discuss your purchase by LINE from anywhere in Taiwan.")}</p>
     <div className="mt-6"><ContactLinks entry="visit" locale={locale} /></div>
-    <div className="grid items-start gap-x-6 lg:grid-cols-2">
-      <ArticleSection title={t("SUZUKI Beitou showroom")}>
-        <p lang="zh-Hant" className="font-bold">{showroom.name}</p>
-        <address className="not-italic">{t("No. 337, Section 6, Chengde Road, Beitou District, Taipei City, Taiwan")}<span lang="zh-Hant" className="mt-1 block text-sm">{showroom.address}</span></address>
-        <p><strong>{t("Showroom phone:")}</strong> <a data-entry="visit" href={showroom.phoneHref} className="underline underline-offset-4">{showroom.phone}</a></p>
-        <div><p className="font-bold">{t("Opening hours (Taiwan time)")}</p><p>{t("Monday–Friday: 08:30–21:00")}</p><p>{t("Saturday–Sunday: 09:00–21:00")}</p></div>
-        <a data-entry="visit" href={showroom.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl bg-[#e60012] px-5 py-2 font-bold text-white no-underline">{t("Open directions")}</a>
-      </ArticleSection>
-      <ArticleSection title={t("Contact your sales advisor")}>
-        <p><strong>{t("Advisor:")}</strong> <span lang="zh-Hant">{dealer.fullName}</span></p>
-        <p><strong>{t("Mobile:")}</strong> <a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
-        <p><strong>{t("LINE ID:")}</strong> <a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{dealer.line}</a></p>
-        <Link href={`/${locale}#contact`} className="font-bold text-[#b9000e] underline underline-offset-4">{t("Send a visit enquiry →")}</Link>
-      </ArticleSection>
+    <div className={styles.cards}>
+      <section>
+        <div className={styles.heading}>
+          <h2>{t("SUZUKI Beitou showroom")}</h2>
+          <a data-entry="visit" href={showroom.mapsUrl} target="_blank" rel="noopener noreferrer" className={styles.directions}>{t("Open directions")}</a>
+        </div>
+        <div className={styles.details}>
+          <div className={styles.rows}>
+            <p lang="zh-Hant" className="font-bold">{showroom.name}</p>
+            <address className="not-italic">{t("No. 337, Section 6, Chengde Road, Beitou District, Taipei City, Taiwan")}<span lang="zh-Hant" className="block text-sm">{showroom.address}</span></address>
+            <p><strong>{t("Showroom phone:")}</strong> <a data-entry="visit" href={showroom.phoneHref} className="underline underline-offset-4">{showroom.phone}</a></p>
+          </div>
+          <div><p className="font-bold">{t("Opening hours (Taiwan time)")}</p><p>{t("Monday–Friday: 08:30–21:00")}</p><p>{t("Saturday–Sunday: 09:00–21:00")}</p></div>
+        </div>
+      </section>
+      <section>
+        <div className={styles.heading}><h2>{t("Contact your sales advisor")}</h2></div>
+        <div className={styles.rows}>
+          <p><strong>{t("Advisor:")}</strong> <span lang="zh-Hant">{dealer.fullName}</span></p>
+          <p><strong>{t("Mobile:")}</strong> <a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
+          <p><strong>{t("LINE ID:")}</strong> <a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{dealer.line}</a></p>
+          <Link href={`/${locale}#contact`} className="font-bold text-[#b9000e] underline underline-offset-4">{t("Send a visit enquiry →")}</Link>
+        </div>
+      </section>
     </div>
     <ArticleSection title={t("Getting here and parking")}>
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <figure className="overflow-hidden rounded-xl border border-[#e5e5e5] bg-[#f5f5f5]">
           <Image src="/images/beitou-exterior-entrance.jpg" alt={t("Front entrance of the SUZUKI Beitou showroom, with the street number 337 beside the entrance")} width={1200} height={675} sizes="(min-width: 1180px) 500px, (min-width: 1024px) 45vw, 90vw" className="h-auto w-full" />
-          <figcaption className="px-4 py-3 text-xs leading-6 text-[#666]">{t("Look for the")}{" "}<span lang="zh-Hant">凱騰鈴木北投</span>{" "}{t("sign on arrival.")}</figcaption>
         </figure>
         <div className="space-y-4">
           <p>{t("Open directions for a route from your location by car, public transport or on foot.")}</p>

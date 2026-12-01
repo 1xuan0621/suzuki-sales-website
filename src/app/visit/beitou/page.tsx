@@ -6,6 +6,7 @@ import { dealer, cars } from "@/data/site";
 import { pageMetadata, breadcrumbSchema, serializeJsonLd } from "@/data/seo";
 import ContentShell, { ArticleSection } from "@/components/ContentShell";
 import ReferenceDetails from "@/components/ReferenceDetails";
+import styles from "./VisitInfo.module.css";
 
 export const metadata = pageMetadata("/visit/beitou", showroom.title, showroom.description);
 export default function VisitPage() {
@@ -15,18 +16,28 @@ export default function VisitPage() {
     <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">SUZUKI 台北到店賞車與試乘</h1>
     <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">在凱騰鈴木北投所賞車與試乘，現場提供免費停車位。外縣市買家也可先透過 LINE 詢價、討論車款與交車安排。</p>
     <div className="mt-6"><ContactLinks entry="visit" /></div>
-    <div className="grid items-start gap-x-6 lg:grid-cols-2">
-      <ArticleSection title={showroom.name}>
-        <address className="not-italic">{showroom.address}</address>
-        <p><strong>展示間電話：</strong><a data-entry="visit" href={showroom.phoneHref} className="underline underline-offset-4">{showroom.phone}</a></p>
-        <div><p className="font-bold">官方公告營業時間</p>{showroom.hours.map((hours) => <p key={hours}>{hours}</p>)}</div>
-        <a data-entry="visit" href={showroom.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl bg-[#e60012] px-5 py-2 font-bold text-white no-underline">開啟地圖導航</a>
-      </ArticleSection>
-      <ArticleSection title="購車與試乘請聯繫顧問">
-        <p><strong>汽車顧問：</strong>{dealer.fullName}</p>
-        <p><strong>顧問手機：</strong><a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
-        <p><strong>LINE：</strong><a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">@{dealer.line}</a></p>
-      </ArticleSection>
+    <div className={styles.cards}>
+      <section>
+        <div className={styles.heading}>
+          <h2>{showroom.name}</h2>
+          <a data-entry="visit" href={showroom.mapsUrl} target="_blank" rel="noopener noreferrer" className={styles.directions}>地圖導航</a>
+        </div>
+        <div className={styles.details}>
+          <div className={styles.rows}>
+            <address className="not-italic">{showroom.address}</address>
+            <p><strong>展示間電話：</strong><a data-entry="visit" href={showroom.phoneHref} className="underline underline-offset-4">{showroom.phone}</a></p>
+          </div>
+          <div><p className="font-bold">營業時間</p>{showroom.hours.map((hours) => <p key={hours}>{hours}</p>)}</div>
+        </div>
+      </section>
+      <section>
+        <div className={styles.heading}><h2>購車與試乘請聯繫顧問</h2></div>
+        <div className={styles.rows}>
+          <p><strong>汽車顧問：</strong>{dealer.fullName}</p>
+          <p><strong>顧問手機：</strong><a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
+          <p><strong>LINE：</strong><a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">@{dealer.line}</a></p>
+        </div>
+      </section>
     </div>
     <ArticleSection title="交通與停車怎麼安排">
       <div className="grid items-start gap-6 lg:grid-cols-2">
@@ -39,7 +50,6 @@ export default function VisitPage() {
             sizes="(min-width: 1180px) 500px, (min-width: 1024px) 45vw, (min-width: 640px) 85vw, 90vw"
             className="h-auto w-full"
           />
-          <figcaption className="px-4 py-3 text-xs leading-6 text-[#666]">抵達時可辨識「凱騰鈴木北投」招牌。</figcaption>
         </figure>
         <div className="space-y-4">
           <p>導航搜尋「凱騰鈴木北投所」，入口在承德路六段337號。</p>
