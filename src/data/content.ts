@@ -37,7 +37,7 @@ export const showroom = {
   sourceUrl: "https://www.taiwansuzuki.com.tw/jt/locator?type=1",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("凱騰鈴木北投所 台北市北投區承德路六段337號"),
   transit: {
-    reviewedAt: "2026-10-18",
+    reviewedAt: "2026-10-26",
     bus: "搭乘 756 或 757，在「建民里」站下車，再步行前往承德路六段337號。南北向站牌位置不同，請依下車位置開啟步行導航。",
     connections: [
       { title: "從臺北車站出發", description: "在「臺北車站（承德）」站搭 756 往淡江大學，於「建民里」下車。", href: "https://pda5284.gov.taipei/MQS/route.jsp?rid=16504", linkLabel: "756 路線與到站資訊" },

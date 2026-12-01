@@ -7,6 +7,7 @@ import LocalizedShell from "@/components/LocalizedShell";
 import ReferenceDetails from "@/components/ReferenceDetails";
 import { ArticleSection } from "@/components/ContentShell";
 import { showroom } from "@/data/content";
+import { englishShowroomTransit } from "@/data/english";
 import { localizedRoutes } from "@/data/locales";
 import { cars, dealer } from "@/data/site";
 import { breadcrumbSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
@@ -54,6 +55,17 @@ export default async function LocalizedPage({ params }: Props) {
           <p>{t("Parking is free. Ask staff for a space on arrival, and mention any mobility assistance needs when booking.")}</p>
         </div>
       </div>
+    </ArticleSection>
+    <ArticleSection title={t("Bus and MRT connections")}>
+      <p>{t(englishShowroomTransit.bus)}</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {englishShowroomTransit.connections.map((connection, index) => <div key={connection.title} className="rounded-xl border border-[#e5e5e5] bg-[#fafafa] p-5">
+          <h3 className="mb-2 font-bold text-[#222]">{t(connection.title)}</h3>
+          <p>{t(connection.description)}</p>
+          <a href={showroom.transit.connections[index].href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[#b9000e] underline underline-offset-4">{t(connection.linkLabel)} ↗</a>
+        </div>)}
+      </div>
+      <a data-entry="visit" href={showroom.transit.walkingUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl bg-[#e60012] px-5 py-2 font-bold text-white no-underline">{t("Walking directions from your bus stop")}</a>
     </ArticleSection>
     <ArticleSection title={t("How to arrange your visit")}>
       <ol className="list-decimal space-y-3 pl-5">
