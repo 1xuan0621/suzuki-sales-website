@@ -7,17 +7,23 @@ import PrivacyNotice from "./PrivacyNotice";
 import SiteFrame from "./SiteFrame";
 import CompareBar from "./CompareBar";
 
-export default function LocalizedShell({ children, hero, label, carId, locale }: { locale: SiteLocale; children: ReactNode; hero?: ReactNode; label?: string; carId?: string }) {
+export type BreadcrumbLink = { href: string; label: string };
+
+export default function LocalizedShell({ children, hero, label, carId, locale, parentCrumb, compactBodyClassName }: { locale: SiteLocale; children: ReactNode; hero?: ReactNode; label?: string; carId?: string; parentCrumb?: BreadcrumbLink; compactBodyClassName?: string }) {
   const t = translator(locale);
   const chinese = locale === "zh-TW";
+  const parent = parentCrumb ?? (carId ? {
+    href: chinese ? `/cars#${carId}` : `/${locale}/cars#${carId}`,
+    label: carCatalogNavigation[locale].label,
+  } : undefined);
   return <><SiteFrame locale={locale} carId={carId}>
       <main className="pb-12">
         {hero}
-        <div className={hero ? "px-[14px] pt-5 sm:px-11 sm:pt-[34px]" : "px-6 pt-6 sm:px-11 sm:pt-8"}>
-          {label && <nav aria-label={chinese ? "麵包屑" : t("Breadcrumb")} className="mb-7 flex flex-wrap items-center gap-x-2 text-sm leading-6 text-[#666]">
-            <Link href={chinese ? "/" : `/${locale}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{chinese ? "首頁" : t("Home")}</Link>
+        <div className={hero ? "px-[14px] pt-5 sm:px-11 sm:pt-[34px]" : compactBodyClassName ? `mx-auto px-4 pt-2 sm:px-11 sm:pt-3 ${compactBodyClassName}` : "px-6 pt-6 sm:px-11 sm:pt-8"}>
+          {label && <nav aria-label={chinese ? "麵包屑" : t("Breadcrumb")} className={`flex flex-wrap items-center gap-x-2 text-sm leading-6 text-[#666] ${compactBodyClassName ? "mb-1" : "mb-7"}`}>
+            <Link href={chinese ? "/" : `/${locale}`} className={`inline-flex items-center underline underline-offset-4 ${compactBodyClassName ? "min-h-7" : "min-h-11"}`}>{chinese ? "首頁" : t("Home")}</Link>
             <span aria-hidden="true">/</span>
-            {carId && <><Link href={chinese ? `/cars#${carId}` : `/${locale}/cars#${carId}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{carCatalogNavigation[locale].label}</Link><span aria-hidden="true">/</span></>}
+            {parent && <><Link href={parent.href} className="inline-flex min-h-11 items-center underline underline-offset-4">{parent.label}</Link><span aria-hidden="true">/</span></>}
             <span aria-current="page">{label}</span>
           </nav>}
           {children}

@@ -22,7 +22,7 @@ export async function renderCarPreviews(baseUrl = "http://localhost:3000", selec
       );
       await page.waitForFunction((selector) => {
         const element = document.querySelector(selector);
-        return element?.width === 960 && element.height === 540 && element.dataset.environment && element.dataset.environment !== "studio";
+        return element?.width === 960 && element.height === 540 && element.dataset.environment === "urban";
       }, `#${id}-3d canvas`);
 
       const dataUrl = await canvas.evaluate(async (element) => {

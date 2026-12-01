@@ -36,7 +36,7 @@ export default function CarColorReference({ carId, colors }: { carId: CarId; col
   }
 
   return (
-    <section aria-label="車色參考" className="rounded-2xl border border-[#e5e1dd] bg-white px-4 py-3.5">
+    <section aria-label="車色參考" className="flex items-center rounded-2xl border border-[#e5e1dd] bg-white px-4 py-3.5">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[13px] leading-6 text-[#555]">
         <strong className="mr-1 text-[#333]">車色參考</strong>
         {colors.map((color) => {

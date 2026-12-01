@@ -9,6 +9,7 @@ import { getGuide } from "@/data/guides";
 import { carSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
 import ContentShell, { ArticleSection } from "@/components/ContentShell";
 import CarPageGallery from "@/components/CarPageGallery";
+import Car3DViewer from "@/components/jimny3d/JimnyViewer";
 import PromotionNotice from "@/components/PromotionNotice";
 import CarUsageSection from "@/components/CarUsageSection";
 import { carUsage } from "@/data/car-usage";
@@ -16,8 +17,9 @@ import OwnerExperienceSection from "@/components/OwnerExperienceSection";
 import { ownerExperiences } from "@/data/owner-experiences";
 import ReferenceDetails from "@/components/ReferenceDetails";
 import CarCompareButton from "@/components/CarCompareButton";
-import Car3DViewer from "@/components/jimny3d/JimnyViewer";
 import CarColorReference from "@/components/CarColorReference";
+import CarSectionNav from "./CarSectionNav";
+import styles from "./CarSummary.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -40,35 +42,39 @@ export default async function CarPage({ params }: Props) {
   const relatedGuides = content.relatedGuides.map(getGuide).filter((guide) => guide !== undefined);
   return <ContentShell label={`SUZUKI ${car.name}`} carId={car.id}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(carSchema(car)) }} />
-    <div data-car-id={car.id} data-entry="car-page" className="grid items-start gap-6 lg:grid-cols-2 lg:gap-x-10">
-      <div className="min-w-0">
+    <div data-car-id={car.id} data-entry="car-page" className={`${styles.summary} ${car.detail.galleryPhotos?.[0]?.portrait ? styles.portrait : ""}`}>
+      <div className={styles.intro}>
         <p className="mb-3 text-sm font-bold tracking-widest text-[#b9000e]">{car.subtitle} · 台灣車款資訊</p>
         <h1 className="text-4xl font-black leading-tight tracking-tight sm:text-5xl">SUZUKI {car.name}{focus && <span className="mt-3 block text-xl leading-8 tracking-normal text-[#555] sm:text-2xl">{focus.heading}</span>}</h1>
         {!focus && <p className="mt-3 text-xl font-bold text-[#555]">{car.detail.tagline}</p>}
         <p className="mt-5 text-[15px] leading-8 text-[#555]">{content.introduction}</p>
-        {!!car.detail.colors?.length && <div className="mt-4">
-          <CarColorReference carId={car.id} colors={car.detail.colors} />
-        </div>}
       </div>
-      <div className="min-w-0">
+      {!!car.detail.colors?.length && <div className={styles.colors}>
+        <CarColorReference carId={car.id} colors={car.detail.colors} />
+      </div>}
+      <div className={styles.gallery}>
         <CarPageGallery car={car} />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e5e1dd] bg-white p-5 sm:px-6 lg:col-span-2">
-        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-[#666]">建議售價 <strong className="text-3xl font-black text-[#b9000e]">{car.price}</strong></p>
-        <div className="w-fit max-w-full"><CarCompareButton car={car} locale="zh-TW" /></div>
-        <ContactLinks carId={car.id} entry="car-page" />
+      <div className={`${styles.purchase} rounded-2xl border border-[#e5e1dd] bg-white p-3.5`}>
+        <div className="flex flex-wrap items-center justify-between gap-x-2.5 gap-y-1">
+          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-[#666]">建議售價 <strong className="text-2xl font-black text-[#b9000e] sm:text-[26px]">{car.price}</strong></p>
+          <div className="w-fit max-w-full"><CarCompareButton car={car} locale="zh-TW" compact /></div>
+        </div>
+        <ContactLinks carId={car.id} entry="car-page" compact />
       </div>
-      <nav aria-label="車款選購重點" className="flex flex-wrap gap-2 border-t border-[#ddd] pt-5 text-sm font-bold text-[#9b000b] lg:col-span-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded-lg [&_a]:bg-white [&_a]:px-3 [&_a]:py-2 [&_a]:ring-1 [&_a]:ring-[#e5e1dd] [&_a:hover]:bg-[#fff1f1] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2">
-        <a href="#pricing">價格與報價</a>
-        {!!car.detail.colors?.length && <a href={`#${car.id}-3d`}>3D 線上賞車</a>}
-        {focus && <a href={`#${focus.faqIds[0]}`}>{car.id === "jimny" ? "2026 改款差異" : "輕油電與選購重點"}</a>}
-        <a href="#specifications">主要規格</a>
-        <a href="#test-drive">試乘準備</a>
+      <CarSectionNav>
+        <a href="#pricing" aria-label="價格與報價">報價</a>
+        {!!car.detail.colors?.length && <a href={`#${car.id}-3d`} aria-label="3D 賞車，查看車款外觀">3D 賞車</a>}
+        {focus && (car.id === "jimny"
+          ? <a href={`#${focus.faqIds[0]}`} aria-label="2026 改款差異">2026 改款</a>
+          : <a href={`#${focus.faqIds[0]}`} aria-label="輕油電與選購重點">輕油電</a>)}
+        <a href="#specifications" aria-label="主要規格">規格</a>
+        <a href="#test-drive" aria-label="試乘準備">試乘</a>
         {usage && <a href="#daily-use">{usage.label}</a>}
         {ownerExperience && <a href="#owner-experience">車主心得</a>}
-        <a href="#faq">車型 QA</a>
-        <Link href="/visit/beitou">北投交通與預約</Link>
-      </nav>
+        <a href="#faq" aria-label="車型常見問答">常見問答</a>
+        <Link href="/visit/beitou" aria-label="北投交通與預約">北投交通</Link>
+      </CarSectionNav>
     </div>
     {!!car.detail.colors?.length &&
       <Car3DViewer carId={car.id} carName={car.name} colors={car.detail.colors} sourceUrl={car.detail.sourceUrl} />}

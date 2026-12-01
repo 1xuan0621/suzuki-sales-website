@@ -12,14 +12,13 @@ SWIFT 以台灣現售第四代五門 1.2 輕油電為基準。依 2026.08 台灣
 
 其餘車款以官方影片核對輪拱、尾燈、貨台等外觀細節。[e VITARA](https://www.taiwansuzuki.com.tw/uploads/car_list/video-176708771766.mp4)、[VITARA](https://www.globalsuzuki.com/automobile/lineup/vitara/mp4/movie.mp4)、[S-CROSS](https://www.taiwansuzuki.com.tw/uploads/car_list/174739363551.mp4)、[CARRY](https://www.taiwansuzuki.com.tw/uploads/car_list/175758337647.mp4)
 
-3D 場景使用 Poly Haven 的 CC0 全景實拍，縮為 1536 × 768 WebP，放在 `public/images/showroom/`。都會廣場採用 [Modern Buildings 2](https://polyhaven.com/a/modern_buildings_2)，林蔭小徑採用 [Tree Lined Driveway](https://polyhaven.com/a/tree_lined_driveway)，Jimny 山路採用 [Dam Road](https://polyhaven.com/a/dam_road)，作業場區採用 [Overcast Industrial Courtyard](https://polyhaven.com/a/overcast_industrial_courtyard)，砂石場採用 [Quarry 01](https://polyhaven.com/a/quarry_01)。全景地點作為展示背景。[素材授權](https://polyhaven.com/license)
+六款車初次進入賞車時都停在同一條都會道路上。Three.js 在本機繪出瀝青、車道線、人行道、行道樹及遠方街景。各車頁也可切換山路或沙地，以及棚拍。
 
-車款總覽與賞車載入畫面共用 `public/images/<車款 ID>-3d.webp`。預覽圖是從實際模型輸出的 960 × 540 WebP，保留各車款預設場景和接地陰影。啟動本機網站後，使用專案的 Playwright Chromium 重新產生有變動的車型。以下指令只更新 SWIFT 與 e VITARA。
+車款總覽與賞車載入畫面共用 `public/images/<車款 ID>-3d.webp`。預覽圖是從實際模型輸出的 960 × 540 WebP，採用相同的都會道路、各車原廠預設車色與接地陰影。啟動本機網站後，使用專案的 Playwright Chromium 重新產生有變動的車型。以下指令只更新 SWIFT 與 e VITARA。
 
 ```sh
 node scripts/render-car-previews.mjs http://localhost:3000 swift e-vitara
 ```
-
 
 ## 2026-10-13：網站購車評論與北投門面
 
@@ -38,6 +37,24 @@ node scripts/render-car-previews.mjs http://localhost:3000 swift e-vitara
 展示洽談區及顧客休息區暫不發布至網站；官方三張原檔與商家檔案版本繼續保留在本機 `.business-profile-private/2026-10-13/` 素材庫。顧客休息區來源是同址的北投廠，不混稱為北投所接待區。
 
 SWIFT 頁新增一段「車主心得整理」，以 [Mobile01 DeNASTARS 原文](https://www.mobile01.com/topicdetail.php?f=277&t=7065922)（2025-01-02 發布，2026-10-13 核對）摘要 2024 年購入第四代 SWIFT、使用三個月／3,600 公里的體驗；保留噪音與內裝取捨，不冒稱本站親身實測。不轉載論壇照片，其他車款沒有足夠合適資料時不補寫虛構經驗。
+
+## 2026-10-13：Google 商家檔案新增五張照片
+
+業主明確要求挑選工作區照片，並搜尋、保存與上傳 Suzuki 北投所場地照片。本輪上傳到「Suzuki 汽車顧問 張鈺漣」Google 商家一般相簿，不改網站公開圖片、封面或標誌。
+
+| 素材 | 來源／核對 | 上傳狀態 |
+| --- | --- | --- |
+| `public/personal/dealer-jimny-outdoor-door.jpg` | 既有業主提供的 Jimny 車門側面合照；與商家現有照片不重複。 | 已上傳；最後檢查待審標籤已消失，未另驗收未登入公開頁。 |
+| `public/personal/dealer-jimny-outdoor-front.jpg` | 既有業主提供的 Jimny 車頭正面合照；保留原有車牌遮蔽。 | 已上傳；最後檢查待審標籤已消失，未另驗收未登入公開頁。 |
+| `beitou-exterior-entrance-gbp.jpg` | [北投所官方據點頁](https://www.taiwansuzuki.com.tw/jt/locator?type=1)的[門面原圖](https://www.taiwansuzuki.com.tw/uploads/service_base/174799466172.jpg)，招牌明示凱騰鈴木北投、門牌337。 | 已上傳，最後檢查等候審查。1600 × 900，179,329 bytes。 |
+| `beitou-showroom-reception-gbp.jpg` | 同一北投所卡片的[展間與洽談區原圖](https://www.taiwansuzuki.com.tw/uploads/service_base/178269332556.jpg)。 | 已上傳，最後檢查等候審查。1294 × 726，91,740 bytes。 |
+| `beitou-customer-lounge-gbp.jpg` | [北投廠官方據點頁](https://www.taiwansuzuki.com.tw/jt/locator?type=2)的[顧客休息區原圖](https://www.taiwansuzuki.com.tw/uploads/service_base/174600581776.jpg)，地址同為承德路六段337號。 | 已上傳，最後檢查等候審查。1600 × 900，159,758 bytes。 |
+
+官方三張原圖及上傳版保存於工作區 `.business-profile-private/2026-10-13/`，`sources.json` 記錄來源、SHA-256、尺寸及授權確認；資料夾已列入 Git ignore，未放進網站 `public/`。官方頁面未提供公開轉載授權，業主已於本輪確認具有公司授權，可供本商家檔案使用並以一般工具縮圖壓縮。原圖保留；上傳版僅等比例縮至最大寬1600px、不放大、不裁切，以 MozJPEG quality 85 壓縮並移除 EXIF，沒有 AI 生成或改動場景。
+
+Jimny 戶外合照不標為北投據點或現行試乘路線。官方場地照片的拍攝日期未查明，車款陳列以現場為準；門面前方空間不能當成已核實的停車進出動線。未找到可核實的獨立停車動線照，因此未新增此類圖片。北投廠另有一張與所選門面相同的照片，已排除；未採用其他分店、同仁團體照或車牌可見的維修工位照片。
+
+Google 上傳介面兩批均顯示「上傳完成」，最終管理相簿為12張一般照片，另有原封面及標誌。已目視核對新增縮圖、壓縮品質及待審狀態；沒有新增測試、建置或推送網站。
 
 ## 2026-10-07：顧問與 Jimny 真實合照
 

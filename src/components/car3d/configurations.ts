@@ -27,7 +27,6 @@ export interface Car3DEnvironmentOption {
 
 export interface Car3DConfig {
   defaultColorName: string;
-  defaultEnvironment: Car3DEnvironmentId;
   environments: Car3DEnvironmentOption[];
   accessories: Car3DAccessoryOption[];
   accessoriesTitle: string;
@@ -39,10 +38,17 @@ export const jimnyCustomPaint: Car3DPaintOption = {
   defaultAccessoryId: jimnyPaints[0].defaultHeartWheels ? "heartWheels" : undefined,
 };
 
+export const defaultCarEnvironment: Car3DEnvironmentId = "urban";
+
+const roadEnvironments: Car3DEnvironmentOption[] = [
+  { id: "urban", label: "都會道路" },
+  { id: "trail", label: "郊區山路" },
+  { id: "studio", label: "棚拍" },
+];
+
 export const car3DConfigs: Record<CarId, Car3DConfig> = {
   jimny: {
     defaultColorName: "軍綠",
-    defaultEnvironment: "trail",
     environments: jimnyEnvironments,
     accessories: jimnyAccessories,
     accessoriesTitle: "改裝配件",
@@ -50,12 +56,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   swift: {
     defaultColorName: "橘",
-    defaultEnvironment: "urban",
-    environments: [
-      { id: "urban", label: "都會廣場" },
-      { id: "trail", label: "林蔭小徑" },
-      { id: "studio", label: "棚拍" },
-    ],
+    environments: roadEnvironments,
     accessories: [
       { id: "spoiler", label: "運動尾翼", view: "rear" },
       { id: "aeroKit", label: "空力套件", view: "front" },
@@ -68,12 +69,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   "e-vitara": {
     defaultColorName: "ALLGRIP-e 綠（單色）",
-    defaultEnvironment: "trail",
-    environments: [
-      { id: "trail", label: "林蔭小徑" },
-      { id: "urban", label: "都會廣場" },
-      { id: "studio", label: "棚拍" },
-    ],
+    environments: roadEnvironments,
     accessories: [
       { id: "charging", label: "充電情境", view: "front" },
       { id: "roofBox", label: "車頂行李箱", view: "roof" },
@@ -86,12 +82,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   vitara: {
     defaultColorName: "灰藍黑（雙色）",
-    defaultEnvironment: "trail",
-    environments: [
-      { id: "trail", label: "林蔭小徑" },
-      { id: "urban", label: "都會廣場" },
-      { id: "studio", label: "棚拍" },
-    ],
+    environments: roadEnvironments,
     accessories: [
       { id: "roofBox", label: "車頂行李箱", view: "roof", mount: "roofCargo" },
       { id: "roofBasket", label: "露營車頂籃", view: "roof", mount: "roofCargo" },
@@ -104,12 +95,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   "s-cross": {
     defaultColorName: "藍",
-    defaultEnvironment: "urban",
-    environments: [
-      { id: "urban", label: "都會廣場" },
-      { id: "trail", label: "林蔭小徑" },
-      { id: "studio", label: "棚拍" },
-    ],
+    environments: roadEnvironments,
     accessories: [
       { id: "roofBox", label: "車頂箱（含橫桿）", view: "roof" },
       { id: "crossBars", label: "車頂橫桿", view: "roof" },
@@ -122,10 +108,9 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   carry: {
     defaultColorName: "白",
-    defaultEnvironment: "urban",
     environments: [
-      { id: "urban", label: "作業場區" },
-      { id: "sand", label: "工地場域" },
+      { id: "urban", label: "都會道路" },
+      { id: "sand", label: "沙地峽谷" },
       { id: "studio", label: "棚拍" },
     ],
     accessories: [

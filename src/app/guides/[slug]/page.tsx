@@ -23,12 +23,11 @@ export default async function GuidePage({ params }: Props) {
   if (!guide) notFound();
   const relatedGuides = guide.relatedSlugs.map(getGuide).filter((item) => item !== undefined);
   const relatedCars = guide.relatedCars?.map(getCar).filter((car) => car !== undefined) || [];
-  return <ContentShell label={guide.audience}>
+  return <ContentShell label={guide.audience} parentCrumb={{ href: "/guides", label: "購車指南" }}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(guideSchema(guide)) }} />
     <article data-entry="guide" className="mx-auto max-w-5xl">
       <header className="mx-auto max-w-3xl">
-        <Link href="/guides" className="text-sm text-[#b9000e] underline underline-offset-4">← 購車指南總覽</Link>
-        <p className="mt-6 text-xs font-bold tracking-widest text-[#777]">{guide.audience}</p>
+        <p className="text-xs font-bold tracking-widest text-[#777]">{guide.audience}</p>
         <h1 className="mt-3 text-balance text-3xl font-black leading-snug sm:text-4xl">{guide.title}</h1>
         {guide.emergency ? <section id="accident-summary" tabIndex={-1} aria-labelledby="accident-summary-heading" className="mt-6 scroll-mt-6 rounded-2xl border border-[#e6c5c5] bg-[#fff5f3] p-4 sm:p-6">
           <h2 id="accident-summary-heading" className="text-xl font-bold text-[#9c0011]">現場速查｜人身安全優先</h2>

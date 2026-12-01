@@ -1,9 +1,8 @@
 "use client";
 
-import { translator } from "@/data/translations";
-import type { ForeignLocale } from "@/data/locales";
 import { budgetRanges, cars, dealer, usageOptions } from "@/data/site";
 import { useConsultation } from "./ConsultationProvider";
+import { useTranslate } from "./MessagesProvider";
 
 const usageLabels: Record<(typeof usageOptions)[number], string> = {
   "市區通勤代步": "City driving and commuting",
@@ -27,8 +26,8 @@ const budgetLabels: Record<(typeof budgetRanges)[number], string> = {
 const fieldClass = "min-w-0 w-full min-h-12 rounded-lg border border-[#d9d9d9] bg-white px-3 py-3 font-normal text-[#444] outline-none transition-all focus:border-[#e60012] focus:ring-2 focus:ring-[rgba(230,0,18,0.18)]";
 const labelClass = "grid min-w-0 gap-1.5 font-bold";
 
-export default function LocalizedConsultation({ locale }: { locale: ForeignLocale }) {
-  const t = translator(locale);
+export default function LocalizedConsultation() {
+  const t = useTranslate();
   const { form, update, submitted, formError, website, setWebsite, sending, handleSubmit } = useConsultation();
 
   return <section id="contact" aria-labelledby="contact-heading" data-entry="contact" data-car-id={cars.find((car) => car.name === form.car)?.id} className="mt-10 scroll-mt-6 rounded-[18px] border border-[#e7e7e7] bg-white p-5 shadow-[0_12px_30px_rgba(20,20,20,0.06)] sm:p-8">
@@ -79,7 +78,7 @@ export default function LocalizedConsultation({ locale }: { locale: ForeignLocal
           </select>
         </label>
         <p className="text-xs leading-6 text-[#666] sm:col-span-2">{t("Your details are used only for your car enquiry and follow-up. You can ask to correct or delete them through LINE.")}</p>
-        {formError && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm leading-6 text-[#b9000e] sm:col-span-2">{formError}</p>}
+        {formError && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm leading-6 text-[#b9000e] sm:col-span-2">{t(formError)}</p>}
         <button type="submit" disabled={sending} className="min-h-14 w-full rounded-xl bg-[#e60012] px-4 py-3 text-lg font-bold text-white transition-colors hover:bg-[#b9000e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9000e] disabled:opacity-50 sm:col-span-2">{t(sending ? "Sending…" : "Send my request")}</button>
       </fieldset>
     </form>}

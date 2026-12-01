@@ -537,26 +537,17 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       scene.add(floorShadow);
     }
 
-    let firstScene = true;
-    canvas.style.visibility = "hidden";
-    world = createShowroomWorld(groundY, carId, sun, (theme) => {
-      if (disposed || failed) return;
-      canvas.dataset.environment = theme;
-      canvas.style.visibility = "visible";
-      if (renderer) renderer.shadowMap.needsUpdate = true;
-      requestDraw();
-      if (firstScene) {
-        firstScene = false;
-        options.onReady();
-      }
-    }, fail);
+    world = createShowroomWorld(groundY, initialEnvironment);
+    world.setLights(sun, rim, hemi);
     scene.add(world.root);
     world.applyTheme(initialEnvironment, scene);
+    canvas.dataset.environment = initialEnvironment;
 
     host.appendChild(canvas);
     observer = new ResizeObserver(resize);
     observer.observe(host);
     resize();
+    options.onReady();
   } catch {
     fail();
   }
@@ -582,6 +573,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     setEnvironment(envId: Car3DEnvironmentId) {
       if (!world || disposed || failed) return;
       world.applyTheme(envId, scene);
+      canvas.dataset.environment = envId;
       if (renderer) renderer.shadowMap.needsUpdate = true;
       requestDraw();
     },

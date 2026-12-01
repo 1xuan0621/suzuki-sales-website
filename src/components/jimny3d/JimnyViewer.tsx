@@ -10,6 +10,7 @@ import {
 } from "@/components/CarColorReference";
 import {
   car3DConfigs,
+  defaultCarEnvironment,
   jimnyCustomPaint,
   shortColorLabel,
   views,
@@ -48,7 +49,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
   const [paint, setPaint] = useState<Car3DPaintOption>(fallbackOfficialPaint);
   const [parts, setParts] = useState<ReadonlySet<string>>(emptyParts);
   const [showStock, setShowStock] = useState(false);
-  const [environmentId, setEnvironmentId] = useState<Car3DEnvironmentId>(config.defaultEnvironment);
+  const [environmentId, setEnvironmentId] = useState<Car3DEnvironmentId>(defaultCarEnvironment);
   const [view, setView] = useState<Car3DView | null>("front");
   const [zoom, setZoom] = useState(1);
   const [panel, setPanel] = useState<"colors" | "parts">("colors");
@@ -84,7 +85,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
           carId,
           carName,
           createModel,
-          initialEnvironment: config.defaultEnvironment,
+          initialEnvironment: defaultCarEnvironment,
           capturePreview,
           onReady: () => {
             if (!cancelled) setStatus("ready");
@@ -117,7 +118,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
       scene.current?.dispose();
       scene.current = null;
     };
-  }, [attempt, carId, carName, config.defaultEnvironment]);
+  }, [attempt, carId, carName]);
 
   useEffect(() => {
     if (ready) {

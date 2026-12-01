@@ -1,9 +1,8 @@
 import type { ColorOption } from "@/data/site";
 import type { JimnyView } from "./scene";
+import type { Car3DEnvironmentOption } from "../car3d/configurations";
 
 export type JimnyAccessoryId = "rack" | "steps" | "lift" | "lights" | "ladder" | "heartWheels";
-
-export type JimnyEnvironmentId = "trail" | "sand" | "studio";
 
 export interface JimnyPaintOption extends ColorOption {
   custom?: boolean;
@@ -40,8 +39,9 @@ export const views: { id: JimnyView; label: string }[] = [
   { id: "roof", label: "車頂" },
 ];
 
-export const environments: { id: JimnyEnvironmentId; label: string }[] = [
+export const environments: Car3DEnvironmentOption[] = [
+  { id: "urban", label: "都會道路" },
   { id: "trail", label: "越野山路" },
-  { id: "sand", label: "砂石場" },
+  { id: "sand", label: "沙地峽谷" },
   { id: "studio", label: "棚拍" },
 ];

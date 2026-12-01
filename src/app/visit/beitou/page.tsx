@@ -15,7 +15,7 @@ export default function VisitPage() {
     <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">SUZUKI 台北到店賞車與試乘</h1>
     <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">在凱騰鈴木北投所賞車與試乘，現場提供免費停車位。外縣市買家也可先透過 LINE 詢價、討論車款與交車安排。</p>
     <div className="mt-6"><ContactLinks entry="visit" /></div>
-    <div className="grid gap-x-6 lg:grid-cols-2">
+    <div className="grid items-start gap-x-6 lg:grid-cols-2">
       <ArticleSection title={showroom.name}>
         <address className="not-italic">{showroom.address}</address>
         <p><strong>展示間電話：</strong><a data-entry="visit" href={showroom.phoneHref} className="underline underline-offset-4">{showroom.phone}</a></p>
@@ -25,7 +25,7 @@ export default function VisitPage() {
       <ArticleSection title="購車與試乘請聯繫顧問">
         <p><strong>汽車顧問：</strong>{dealer.fullName}</p>
         <p><strong>顧問手機：</strong><a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
-        <p><strong>LINE：</strong>@{dealer.line}</p>
+        <p><strong>LINE：</strong><a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">@{dealer.line}</a></p>
       </ArticleSection>
     </div>
     <ArticleSection title="交通與停車怎麼安排">

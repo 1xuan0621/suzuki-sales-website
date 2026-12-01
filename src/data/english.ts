@@ -125,6 +125,39 @@ export function englishVersionName(id: CarId, versionName: string) {
   return id === "e-vitara" ? versionName : `${getCar(id)!.name} Taiwan specification`;
 }
 
+export const englishBuyingSteps = [
+  {
+    title: "Agree the quotation and order",
+    description: "Ask for an itemised quotation covering the vehicle, accessories and other costs. Confirm the exact version, colour, payment terms and delivery arrangements in the written order before paying a deposit.",
+  },
+  {
+    title: "Confirm the documents and timing",
+    description: "Ask which documents are needed and agree the sequence for inspection, payment, insurance, registration and accessories. Confirm the expected delivery date and what you need to do next.",
+  },
+  {
+    title: "Check the car and handover items",
+    description: "Check the car against the contract and accessory list. Collect the keys and documents, try the main controls, and confirm any outstanding work, first servicing and the after-sales contact.",
+  },
+];
+
+// Matches showroom.transit.connections; links and source dates stay in content.ts.
+export const englishShowroomTransit = {
+  bus: "Take bus 756 or 757 to Jianmin Village (建民里), then walk to No. 337, Section 6, Chengde Road. Stops in opposite directions are in different locations; open walking directions from the stop where you get off.",
+  connections: [
+    {
+      title: "From Taipei Main Station",
+      description: "At Taipei Main Station (Chengde) / 臺北車站（承德）, take bus 756 towards Tamkang University / 淡江大學. Get off at Jianmin Village / 建民里.",
+      linkLabel: "Bus 756 route and live arrivals",
+    },
+    {
+      title: "Transfer at MRT Daqiaotou Station",
+      description: "At the MRT Daqiaotou Station bus stop / 捷運大橋頭站, take bus 757 towards Danhai / 淡海. Get off at Jianmin Village / 建民里.",
+      linkLabel: "Bus 757 route and live arrivals",
+    },
+  ],
+  note: "Use marked pedestrian crossings and follow the signals. Look for the 凱騰鈴木北投 sign and street number 337. Check official live bus information for today's service and diversions, and confirm your showroom or test-drive appointment before setting off.",
+};
+
 export const englishFaqs = [
   {
     id: "total-cost",
@@ -165,5 +198,30 @@ export const englishFaqs = [
     id: "showroom-parking",
     question: "Is parking available at the Beitou showroom?",
     answer: "Yes, parking at the Beitou showroom is free. Staff can show you where to park on arrival. Mention any mobility assistance needs when booking.",
+  },
+  {
+    id: "taiwan-specifications",
+    question: "Are Taiwan models the same as the models sold in other countries?",
+    answer: "The same model name can have different engines, seating, equipment and versions in different markets. Use Taiwan Suzuki information for the car you plan to buy, and confirm the exact version, model year, production date and equipment in your quotation. For operating instructions and warranty terms, check the documents supplied with that vehicle.",
+  },
+  {
+    id: "trade-in-preparation",
+    question: "What should I prepare when discussing a trade-in?",
+    answer: "Share your current car's model, year, mileage, service history and any accident or modification records. Ask how an inspection and valuation can be arranged, how long the valuation remains valid and whether continued use may affect it. Keep the new-car quotation, used-car valuation and any remaining loan balance separate, and confirm the payment and handover dates.",
+  },
+  {
+    id: "delivery-checklist",
+    question: "What should I check when collecting my new car?",
+    answer: "Bring the contract and accessory list, and allow time to check the vehicle identity, colour, bodywork, glass, wheels, interior, mileage and fuel or charge level. Try the lights, windows, air conditioning, phone connection and fitted accessories. Collect the keys and documents, confirm warranty and first-service arrangements, and record any unfinished items with the agreed contact person and completion date.",
+  },
+  {
+    id: "maintenance-after-sales",
+    question: "How should I plan maintenance and after-sales support?",
+    answer: "Use Taiwan Suzuki's official service-location information to find a convenient service centre and ask about appointments. Bring the vehicle's manuals, warranty documents and previous service records so the centre can confirm the schedule for your model and use. Check separately whether included servicing or dealer offers are tied to a particular location, and who handles fitted accessories and their warranty.",
+  },
+  {
+    id: "language-arrangements",
+    question: "How do I arrange communication in my preferred language?",
+    answer: "Tell the advisor your preferred language and whether you would like to communicate by message, phone or in person. Before travelling, confirm which language arrangements are available for your appointment and whether you should bring someone to help with communication. Have the quotation, appointment details and any important questions confirmed in writing.",
   },
 ];

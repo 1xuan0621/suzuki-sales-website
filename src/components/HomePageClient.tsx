@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useConsultation } from "./ConsultationProvider";
 import ConsultationPrefill from "./ConsultationPrefill";
-import PrivacyNotice from "./PrivacyNotice";
-import SiteFrame from "./SiteFrame";
+import SiteFrameShell from "./SiteFrameShell";
+import ContactIcon from "./ContactIcon";
 import { cars, usageOptions, budgetRanges, dealer } from "@/data/site";
 import { R } from "@/data/constants";
 import CompareBar from "@/components/CompareBar";
@@ -16,7 +16,7 @@ import DeliveryCarousel from "@/components/DeliveryCarousel";
 type HomeTopic = { href: string; title: string; description: string };
 type HomePhoto = { src: string; alt: string; width: number; height: number };
 
-export default function HomePageClient({ introduction, mobileIntroduction, jimnyTopics, jimnyPhoto, serviceReviews, carCards }: { introduction: string; mobileIntroduction: string; jimnyTopics: HomeTopic[]; jimnyPhoto: HomePhoto; serviceReviews: ReactNode; carCards: ReactNode }) {
+export default function HomePageClient({ introduction, mobileIntroduction, jimnyTopics, jimnyPhoto, serviceReviews, carCards, header, privacyNotice }: { introduction: string; mobileIntroduction: string; jimnyTopics: HomeTopic[]; jimnyPhoto: HomePhoto; serviceReviews: ReactNode; carCards: ReactNode; header: ReactNode; privacyNotice: ReactNode }) {
   const { form, update, submitted, formError, website, setWebsite, sending, handleSubmit } = useConsultation();
 
 
@@ -27,7 +27,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
   return (
     <>
       <Suspense fallback={null}><ConsultationPrefill /></Suspense>
-      <SiteFrame>
+      <SiteFrameShell header={header}>
         <main>
           {/* ═══════ HERO — 大頭照 + 資訊 ═══════ */}
           <section
@@ -88,9 +88,9 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                   </p>
                 </div>
 
-                <p className="mt-3 max-w-[650px] text-[15px] leading-7 text-white max-sm:hidden">{dealer.biography}</p>
-                <p className="mt-2 max-w-[650px] text-sm leading-7 text-white/95 max-sm:hidden">{introduction}</p>
-                <p className="hidden text-[15px] leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
+                <p className="mt-3 max-w-[700px] text-balance text-[15px] leading-7 text-white max-sm:hidden">{dealer.biography}</p>
+                <p className="mt-2 max-w-[650px] text-balance text-sm leading-7 text-white/95 max-sm:hidden">{introduction}</p>
+                <p className="hidden text-balance text-[15px] leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
 
                 {/* 社群按鈕 — 僅 logo 小圓 */}
                 <div className="flex justify-end max-md:justify-center gap-2 mt-4 md:mt-0 max-sm:col-span-2 max-sm:mt-0 max-sm:justify-end">
@@ -120,8 +120,8 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           {/* ═══════ 聯絡資訊 3 欄 ═══════ */}
           <section aria-label="聯絡資訊" data-entry="hero" className="w-[calc(100%-88px)] mx-auto mt-[34px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:grid-cols-1 max-sm:gap-[14px]">
             <article className="flex min-w-0 items-center gap-3 p-4 bg-white border border-[#e7e7e7] rounded-2xl shadow-[0_6px_18px_rgba(20,20,20,0.05)] border-l-5 border-l-[#e60012]">
-              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-[#e60012] text-white text-2xl font-extrabold">
-                ☎
+              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-[#e60012] text-white">
+                <ContactIcon type="phone" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="m-0 text-[#666] text-xs font-bold leading-5">電話諮詢</p>
@@ -158,8 +158,8 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             </article>
 
             <article className="sm:col-span-2 lg:col-span-1 flex min-w-0 items-center gap-3 p-4 bg-white border border-[#e7e7e7] rounded-2xl shadow-[0_6px_18px_rgba(20,20,20,0.05)] border-l-5 border-l-[#e60012]">
-              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-[#e60012] text-white text-2xl font-extrabold">
-                📍
+              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-[#e60012] text-white">
+                <ContactIcon type="location" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="m-0 text-[#666] text-xs font-bold leading-5">服務據點</p>
@@ -391,11 +391,11 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           </section>
 
           <footer className="py-[26px] px-6 text-[#666] text-center text-sm">
-            <PrivacyNotice />
+            {privacyNotice}
             © 2026 Suzuki 汽車顧問 {dealer.fullName}｜凱騰鈴木北投所
           </footer>
         </main>
-      </SiteFrame>
+      </SiteFrameShell>
 
       <CompareBar />
     </>

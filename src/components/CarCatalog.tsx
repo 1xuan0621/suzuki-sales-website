@@ -5,6 +5,7 @@ import { carCatalogContent } from "@/data/car-catalog";
 import { carCatalogNavigation, type SiteLocale } from "@/data/locales";
 import { breadcrumbSchema, serializeJsonLd } from "@/data/seo";
 import CarCards from "./CarCards";
+import styles from "./CarCards.module.css";
 import LocalizedShell from "./LocalizedShell";
 
 export default function CarCatalog({ locale = "zh-TW" }: { locale?: SiteLocale }) {
@@ -21,14 +22,11 @@ export default function CarCatalog({ locale = "zh-TW" }: { locale?: SiteLocale }
       breadcrumbSchema(path, label),
     ],
   };
-  return <LocalizedShell locale={locale} label={label}>
+  return <LocalizedShell locale={locale} label={label} compactBodyClassName={styles.catalogBody}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
-    <header className="mb-7">
-      <h1 className="text-3xl font-black leading-tight sm:text-4xl">SUZUKI {label}</h1>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
-        <p className="text-base leading-8 text-[#555]">{content.introduction}</p>
-        {chinese && <Link href="/#loan-calculator" className="inline-flex min-h-11 items-center text-sm font-bold text-[#a9000d] underline underline-offset-4">貸款試算 →</Link>}
-      </div>
+    <header className="mb-3 flex items-baseline justify-between gap-2 sm:mb-4">
+      <h1 className="text-[clamp(1.25rem,3.5vw,2rem)] font-black leading-tight">SUZUKI {label}</h1>
+        {chinese && <Link href="/#loan-calculator" className="shrink-0 whitespace-nowrap py-1 text-xs font-bold text-[#a9000d] underline underline-offset-4 sm:text-sm">貸款試算 →</Link>}
     </header>
     <CarCards locale={locale} />
   </LocalizedShell>;

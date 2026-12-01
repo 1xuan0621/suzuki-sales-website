@@ -17,3 +17,6 @@ test-results/
 
 # Private Search Console exports and lead review working files
 .seo-private/
+
+# Business Profile source originals and upload working files
+.business-profile-private/

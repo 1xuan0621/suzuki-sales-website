@@ -7,6 +7,7 @@ import LocalizedShell from "@/components/LocalizedShell";
 import ReferenceDetails from "@/components/ReferenceDetails";
 import { ArticleSection } from "@/components/ContentShell";
 import { showroom } from "@/data/content";
+import { englishShowroomTransit } from "@/data/english";
 import { localizedRoutes } from "@/data/locales";
 import { cars, dealer } from "@/data/site";
 import { breadcrumbSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
@@ -28,7 +29,7 @@ export default async function LocalizedPage({ params }: Props) {
     <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">{t("See your next SUZUKI in Beitou")}</h1>
     <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">{t("Meet the advisor at the Beitou showroom for car viewing and test drives. You can also discuss your purchase by LINE from anywhere in Taiwan.")}</p>
     <div className="mt-6"><ContactLinks entry="visit" locale={locale} /></div>
-    <div className="grid gap-x-6 lg:grid-cols-2">
+    <div className="grid items-start gap-x-6 lg:grid-cols-2">
       <ArticleSection title={t("SUZUKI Beitou showroom")}>
         <p lang="zh-Hant" className="font-bold">{showroom.name}</p>
         <address className="not-italic">{t("No. 337, Section 6, Chengde Road, Beitou District, Taipei City, Taiwan")}<span lang="zh-Hant" className="mt-1 block text-sm">{showroom.address}</span></address>
@@ -39,7 +40,7 @@ export default async function LocalizedPage({ params }: Props) {
       <ArticleSection title={t("Contact your sales advisor")}>
         <p><strong>{t("Advisor:")}</strong> <span lang="zh-Hant">{dealer.fullName}</span></p>
         <p><strong>{t("Mobile:")}</strong> <a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
-        <p><strong>{t("LINE ID:")}</strong> {dealer.line}</p>
+        <p><strong>{t("LINE ID:")}</strong> <a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{dealer.line}</a></p>
         <Link href={`/${locale}#contact`} className="font-bold text-[#b9000e] underline underline-offset-4">{t("Send a visit enquiry →")}</Link>
       </ArticleSection>
     </div>
@@ -54,6 +55,17 @@ export default async function LocalizedPage({ params }: Props) {
           <p>{t("Parking is free. Ask staff for a space on arrival, and mention any mobility assistance needs when booking.")}</p>
         </div>
       </div>
+    </ArticleSection>
+    <ArticleSection title={t("Bus and MRT connections")}>
+      <p>{t(englishShowroomTransit.bus)}</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {englishShowroomTransit.connections.map((connection, index) => <div key={connection.title} className="rounded-xl border border-[#e5e5e5] bg-[#fafafa] p-5">
+          <h3 className="mb-2 font-bold text-[#222]">{t(connection.title)}</h3>
+          <p>{t(connection.description)}</p>
+          <a href={showroom.transit.connections[index].href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[#b9000e] underline underline-offset-4">{t(connection.linkLabel)} ↗</a>
+        </div>)}
+      </div>
+      <a data-entry="visit" href={showroom.transit.walkingUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl bg-[#e60012] px-5 py-2 font-bold text-white no-underline">{t("Walking directions from your bus stop")}</a>
     </ArticleSection>
     <ArticleSection title={t("How to arrange your visit")}>
       <ol className="list-decimal space-y-3 pl-5">

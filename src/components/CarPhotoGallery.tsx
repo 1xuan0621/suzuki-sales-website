@@ -9,7 +9,7 @@ import { useModalDialog } from "@/lib/use-modal-dialog";
 
 interface Props {
   car: Car;
-  photos?: { src: string; label: string }[];
+  photos?: Car["detail"]["galleryPhotos"];
   expanded: boolean;
   onExpandedChange: (expanded: boolean) => void;
 }
@@ -137,7 +137,7 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
 
   return (
     <>
-      <div className="relative w-full aspect-video max-h-[36dvh] flex-shrink-0 bg-[#f1f1f1] text-[#666]">
+      <div className={`relative w-full flex-shrink-0 bg-[#f1f1f1] text-[#666] ${photos?.[index]?.portrait ? "aspect-square max-h-[52svh]" : "aspect-video max-h-[36dvh]"}`}>
         <button
           type="button"
           aria-label={`放大 ${car.name} ${label}`}

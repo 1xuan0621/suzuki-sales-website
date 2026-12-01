@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import LocalizedShell from "./LocalizedShell";
+import LocalizedShell, { type BreadcrumbLink } from "./LocalizedShell";
 
-export default function ContentShell({ children, label, carId }: { children: ReactNode; label: string; carId?: string }) {
-  return <LocalizedShell locale="zh-TW" label={label} carId={carId}>{children}</LocalizedShell>;
+export default function ContentShell(props: { children: ReactNode; label: string; carId?: string; parentCrumb?: BreadcrumbLink }) {
+  return <LocalizedShell locale="zh-TW" {...props} />;
 }
 
 export function ArticleSection({ id, title, children }: { id?: string; title: string; children: ReactNode }) {

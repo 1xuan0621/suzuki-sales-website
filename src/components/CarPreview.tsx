@@ -36,9 +36,7 @@ function PreviewDialog({ car, specifications, onClose }: { car: Car; specificati
         <button data-dialog-initial-focus type="button" onClick={onClose} aria-label={`關閉 ${car.name} 概覽`} className={styles.close}>✕</button>
       </header>
       <div className={styles.overview}>
-        <div className={styles.photo}>
-          <Image src={`/images/${car.id}.jpg`} alt={`${car.name} ${car.detail.imageLabels?.[0] ?? "外觀"}`} fill sizes="(min-width: 720px) 328px, (min-width: 520px) 456px, calc(100vw - 48px)" className="object-contain" />
-        </div>
+        <Image src={`/images/${car.id}.jpg`} alt={`${car.name} ${car.detail.imageLabels?.[0] ?? "外觀"}`} width={1200} height={car.id === "jimny" ? 537 : 675} sizes="(min-width: 720px) 328px, (min-width: 520px) 456px, calc(100vw - 48px)" className={styles.photo} />
         <dl className={styles.specifications}>
           {specifications.map(({ label, value }) => <div key={label}>
             <dt>{label}</dt>
