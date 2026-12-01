@@ -9,6 +9,7 @@ import { getGuide } from "@/data/guides";
 import { carSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
 import ContentShell, { ArticleSection } from "@/components/ContentShell";
 import CarPageGallery from "@/components/CarPageGallery";
+import JimnyViewer from "@/components/jimny3d/JimnyViewer";
 import PromotionNotice from "@/components/PromotionNotice";
 import CarUsageSection from "@/components/CarUsageSection";
 import { carUsage } from "@/data/car-usage";
@@ -58,16 +59,19 @@ export default async function CarPage({ params }: Props) {
           </p>
         </section>}
       </div>
-      <div className="min-w-0">
+      <div className="flex min-w-0 flex-col gap-3">
         <CarPageGallery car={car} />
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#e5e1dd] bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 text-sm text-[#666]">建議售價 <strong className="text-2xl font-black text-[#b9000e] sm:text-[28px]">{car.price}</strong></p>
+            <div className="w-fit max-w-full"><CarCompareButton car={car} locale="zh-TW" /></div>
+          </div>
+          <ContactLinks carId={car.id} entry="car-page" compact />
+        </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#e5e1dd] bg-white p-5 sm:px-6 lg:col-span-2">
-        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-[#666]">建議售價 <strong className="text-3xl font-black text-[#b9000e]">{car.price}</strong></p>
-        <div className="w-fit max-w-full"><CarCompareButton car={car} locale="zh-TW" /></div>
-        <ContactLinks carId={car.id} entry="car-page" />
-      </div>
-      <nav aria-label="車款選購重點" className="flex flex-wrap gap-2 border-t border-[#ddd] pt-5 text-sm font-bold text-[#9b000b] lg:col-span-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:rounded-lg [&_a]:bg-white [&_a]:px-3 [&_a]:py-2 [&_a]:ring-1 [&_a]:ring-[#e5e1dd] [&_a:hover]:bg-[#fff1f1] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2">
+      <nav aria-label="車款選購重點" className="flex flex-wrap gap-1.5 border-t border-[#ddd] pt-4 text-[13px] font-bold text-[#9b000b] lg:col-span-2 [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:rounded-lg [&_a]:bg-white [&_a]:px-3 [&_a]:py-1.5 [&_a]:ring-1 [&_a]:ring-[#e5e1dd] [&_a:hover]:bg-[#fff1f1] [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2">
         <a href="#pricing">價格與報價</a>
+        {car.id === "jimny" && <a href="#jimny-3d">3D 線上賞車</a>}
         {focus && <a href={`#${focus.faqIds[0]}`}>{car.id === "jimny" ? "2026 改款差異" : "輕油電與選購重點"}</a>}
         <a href="#specifications">主要規格</a>
         <a href="#test-drive">試乘準備</a>
@@ -77,6 +81,8 @@ export default async function CarPage({ params }: Props) {
         <Link href="/visit/beitou">北投交通與預約</Link>
       </nav>
     </div>
+    {car.id === "jimny" && !!car.detail.colors?.length &&
+      <JimnyViewer colors={car.detail.colors} sourceUrl={car.detail.sourceUrl} />}
     <ArticleSection id="pricing" title={focus ? `${car.name} 台灣價格與報價確認` : "台灣版本與建議售價"}>
       <div className="overflow-x-auto"><table className="w-full text-left"><caption className="sr-only">{car.name} 台灣版本價格</caption><thead><tr className="border-b border-[#ddd]"><th scope="col" className="py-3 pr-4">版本</th><th scope="col" className="py-3">建議售價</th></tr></thead><tbody>
         {carVersions(car.id).map((version) => <tr key={version.name} className="border-b border-[#eee]"><th scope="row" className="py-3 pr-4 font-medium">{version.name}</th><td className="py-3 font-bold text-[#b9000e]">NT$ {version.priceTwd.toLocaleString("en-US")} 起</td></tr>)}

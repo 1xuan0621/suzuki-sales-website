@@ -83,7 +83,9 @@
 .audience { color: #555; font-size: 14px; line-height: 22px; }
 .audience strong { color: #333; }
 
-.detailLink {
+.actions { display: flex; gap: 8px; }
+.detailLink { flex: 1; }
+.modelLink, .detailLink {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,6 +100,8 @@
   line-height: 24px;
   text-decoration: none;
 }
+.modelLink { border: 1px solid #c8d1c2; background: #f3f5ef; color: #32442e; }
+.modelLink:hover { background: #e4eadf; }
 .detailLink:hover { background: #93000b; }
 
 @media (min-width: 720px) {

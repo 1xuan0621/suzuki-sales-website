@@ -35,8 +35,19 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
     {homeCars.map((car) => {
       const cardClassName = `group rounded-2xl text-left text-[#252525] no-underline transition-colors hover:bg-[#fff8f6] ${compact ? "flex flex-1 flex-col" : "grid grid-cols-[104px_minmax(0,1fr)] items-start gap-3 p-4 sm:block sm:p-0"}`;
       const cardContent = <>
-        <div className={`overflow-hidden bg-[#eee] ${compact ? "rounded-t-2xl" : "rounded-lg sm:rounded-none sm:rounded-t-2xl"}`}>
-          <Image src={`/images/${car.id}.jpg`} alt={`SUZUKI ${car.name}`} width={800} height={450} sizes={compact ? "(min-width: 1180px) 348px, (min-width: 1024px) 30vw, 48vw" : "(min-width: 1180px) 348px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 104px"} className={`w-full object-cover ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`} />
+        <div className={`overflow-hidden ${!compact && car.id === "jimny" ? "bg-[#f3f5f1]" : "bg-[#eee]"} ${compact ? "rounded-t-2xl" : "rounded-lg sm:rounded-none sm:rounded-t-2xl"}`}>
+          {!compact && car.id === "jimny" ? (
+            <Image
+              src="/images/jimny-3d.webp"
+              alt={`SUZUKI ${car.name}`}
+              width={960}
+              height={600}
+              sizes="(min-width: 1180px) 348px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 104px"
+              className="aspect-[16/9] w-full object-contain p-1.5"
+            />
+          ) : (
+            <Image src={`/images/${car.id}.jpg`} alt={`SUZUKI ${car.name}`} width={800} height={450} sizes={compact ? "(min-width: 1180px) 348px, (min-width: 1024px) 30vw, 48vw" : "(min-width: 1180px) 348px, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 104px"} className={`w-full object-cover ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`} />
+          )}
         </div>
         <div className={`flex min-w-0 flex-1 flex-col ${compact ? "p-3 sm:p-4" : "sm:p-5"}`}>
           <Heading className={compact ? "text-lg font-bold leading-6 sm:text-2xl sm:leading-8" : "text-xl font-bold leading-7 sm:text-2xl sm:leading-8"}>{car.name}</Heading>

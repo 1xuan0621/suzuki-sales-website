@@ -47,7 +47,10 @@ function PreviewDialog({ car, specifications, onClose }: { car: Car; specificati
         </dl>
       </div>
       <p className={styles.audience}><strong>適合誰：</strong>{car.detail.whoFor}</p>
-      <Link href={`/cars/${car.id}`} replace className={styles.detailLink}>查看 {car.name} 完整介紹 <span aria-hidden="true">→</span></Link>
+      <div className={styles.actions}>
+        {car.id === "jimny" && <Link href="/cars/jimny#jimny-3d" replace className={styles.modelLink}>看 3D 外觀</Link>}
+        <Link href={`/cars/${car.id}`} replace className={styles.detailLink}>查看 {car.name} 完整介紹 <span aria-hidden="true">→</span></Link>
+      </div>
     </div>
   </dialog>;
 }
