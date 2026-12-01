@@ -1,6 +1,36 @@
 # 購車指南與常見 QA 內容研究
 
-最新增補：2026-10-31，見「公開車主自述與選購答案」。前文保留各輪研究與當時的頁面配置。
+最近一次查核為 2026-11-18。下文依日期保留各輪研究與當時的頁面配置。
+
+## 2026-11-18 台灣買家討論與引流選題
+
+| 題目 | 近期公開訊號 | 站內調整與引流建議 |
+| --- | --- | --- |
+| Jimny 隔音與四人載物 | 10/19 的隔音提問至 10/30 有 18 則回應。另有逾 200 位車主參加 10/31 台中 Jimny Day，11/2 的活動報導至 11/12 有 73 則回應，其中含抽獎回文。[隔音原文](https://www.mobile01.com/topicdetail.php?f=277&t=7308833) · [討論版回應數](https://www.mobile01.com/topiclist.php?f=277&p=1) · [現場報導與抽獎條件](https://www.mobile01.com/topicdetail.php?f=277&t=7312674) · [官方回顧](https://www.taiwansuzuki.com.tw/news/677) | 本機已補上前後座交談、四座保留後試放行李的步驟。建議用北投展車拍一次實際試放，從短片連到 [Jimny 試乘清單](https://suzuki-taipei.com/cars/jimny#test-drive)。 |
+| SWIFT 購車菜單 | 10/12 北北桃買方具體詢問空車折扣、政府補助、車險與配件。11/1 官方公布的當月方案另區分試乘禮與領牌禮。單筆徵單只能說明這位買方的需求。[買方原文](https://www.mobile01.com/topicdetail.php?f=750&t=7306979) · [台灣 Suzuki 當月公告](https://www.taiwansuzuki.com.tw/news/671) | 本機已補上同年式、同付款方式的比價方法，列出減稅、保險與額外費用的核對順序。建議用空白比價卡導回 [SWIFT 報價段落](https://suzuki-taipei.com/cars/swift#pricing)，再由新增連結前往 [報價與訂車清單](https://suzuki-taipei.com/guides/first-car#contract)。 |
+| e VITARA 充電安排 | 台灣 Suzuki 於 11/7 參加 EVALUE 嘉年華，11/9 刊登回顧。公告可確認展出日期，沒有提供買家提問量。[官方參展回顧](https://www.taiwansuzuki.com.tw/news/672) | 建議拍攝辨認 Type 1 與 CCS1 接頭的實車示範，連到已說明充電時間及費用的 [e VITARA 充電段落](https://suzuki-taipei.com/cars/e-vitara#daily-use)。 |
+
+上表的網站文字與連結已於 11/18 上線。短片、比價卡與社群分發均為提案。論壇數字為單一討論串的累積回應數。台灣 Google Trends 比較查詢當日回覆 HTTP 429，本輪無法據此判定全台搜尋量變化。本站搜尋曝光及點擊另見 [SEO 量測紀錄](SEO_MEASUREMENT.md)。
+
+## 2026-11-05：近期討論查核與內容調整
+
+本輪將網站近 7 天搜尋量測與網路討論分開判讀，搜尋資料與限制另見 [SEO 量測紀錄](SEO_MEASUREMENT.md)。以下是截至 11/5 能核對的公開來源，並非全平台熱門排名。先補既有車款頁的回答，不為相近問題另開文章，也不為填滿六款車頁而降低車主來源標準。業主已決定不進行 Threads 曝光，本輪僅處理網站內容調整。
+
+| 本輪核對來源 | 可採用的選題與決策 | 限制與排除內容 |
+| --- | --- | --- |
+| [PTT：ticonccc，SWIFT 與 Mazda2 購車討論](https://www.ptt.cc/bbs/car/M.1793085279.A.D9D.html)（2026-10-27 發表，10/30 更新選擇 Mazda2） | 原站核對時共 264 則推文、111 個留言帳號，最後留言至 11/3；有近期互動，可用於補強小車比較與實物試放的回答 | 計數包括推、噓及箭頭留言，不等於 264 人推薦，也非近 7 天新增互動數；作者是購車比較者，不能改寫成 SWIFT 車主好評，不能省略最後選擇 Mazda2 的結果 |
+| [PTT：Muilie，Jimny 購入後使用自述](https://www.ptt.cc/bbs/car/M.1770905026.A.D75.html)（2026-02-12，購入 2025 年車） | 取代現有 2020 年 Jimny 心得卡：保留硬派內裝、作者能接受的國道隔音，以及置物、過彎晃動與頭枕舒適度的取捨 | 清楚標示改款前車輛，非本週新文或現行改款實測；不引用舊配備、交期、售價、隔熱紙及操作建議。原站 HTML 回應 200 並重讀確認 |
+| [Taiwan Suzuki：Jimny Day 圓滿落幕](https://www.taiwansuzuki.com.tw/news/677)（2026-11-02） | 官方確認 10/31 台中麗寶活動已結束，包含車主分享與 CARRY 特色市集；保留為近期車主活動與用車討論的研究背景，本輪未新增活動文章 | 品牌活動回顧不是獨立長期評價；不寫成仍可報名、本人參加或本站客戶活動，不搬用照片；未以媒體回文抽獎或活動人數推定搜尋需求 |
+| [Mobile01：想問問 SUZUKI S-CROSS AllGrip](https://www.mobile01.com/topicdetail.php?f=277&t=7263191)（2026-05-20 發文，9–10 月有回覆） | 市區油耗、駕駛感與版本是可回答的問題；先核對年式、驅動及實際路線，再比較心得 | 二驅車主短留言未交代年式、里程及量測條件，不新增車主卡；明示「A了一下」的整理不當作多位車主共識。此串不是本週新文 |
+| [Mobile01：2025 S-CROSS ALLGRIP 開箱](https://www.mobile01.com/topicdetail.php?f=277&t=7227308)（2026-02-18） | 重新確認其為 2025 年式四驅的購車與初期使用自述，維持 10/31 的排除決策 | 與本站現售前驅版本不同，不能套用四驅感受與油耗；原文推薦業務朋友，也有業務回覆，不包裝成獨立評測 |
+| [Team-BHP：e VITARA 五個月兩萬公里心得](https://www.team-bhp.com/news/20000km-5-months-my-maruti-e-vitara-happy-my-ev)（2026-08-10，轉述 mysticmudit） | 公司充電條件及高溫影響續航的經驗，支持既有充電便利性、續航條件問答的方向 | 印度 Zeta 車型與台灣市場不同，不新增台灣車主卡，不移植續航數字或保養費用。未找到更合適的台灣第一手長期心得 |
+| [Mobile01：VITARA 一年心得](https://www.mobile01.com/topicdetail.php?f=277&t=7078863)及 [PTT：CARRY 開箱](https://www.ptt.cc/bbs/car/M.1747823342.A.DBE.html) | 既有摘要已涵蓋優點、取捨、使用背景及來源，保留即可 | 沒有新的獨有資訊就不重複添加；維修個案不代表故障率，舊成交條件不代表現行優惠 |
+
+車主分享維持第三人稱短篇摘要，保留發表日期、年式／版本與個案限制；公開自述不等於已查驗車籍或本站成交證言。不增加星等或彙總評分。原站 PTT 曾有瀏覽工具回 403，本輪可讀原站 HTML 的內容與搜尋摘要分開核對，不用鏡站冒充原文。
+
+本輪另外補強 Jimny 既有 `jimny-five-door` 問答，保留原錨點，說明台灣官方目前僅列三門版；台灣市場上的五門版另有平行輸入（水貨）管道，有興趣可另向鈺漣詢問。官方版本依 [Taiwan Suzuki Jimny 車頁](https://www.taiwansuzuki.com.tw/cars/jimny)、[現行規配表](https://www.taiwansuzuki.com.tw/uploads/car_list/178382615010.pdf)與 [Suzuki Global Nomade 公告](https://www.globalsuzuki.com/globalnews/2025/0130.html)區分；[Doctors Garage 五門 Jimny 商品頁](https://www.doctorsgarage.com/product-page/2024-jimny-5-door-52410)只作為進口商刊登五門車的證據。該頁標題寫 2026、年份欄寫 2024，存在衝突，因此不採用年式、庫存、價格或配備，也不將平行輸入車說成台灣官方引進，或承諾鈺漣現有供車。選題對應 GSC 台灣「五門售價」相關曝光，日期、篩選條件及前期比較留在 SEO 量測紀錄。
+
+SWIFT 的 `swift-vs-small-cars` 問答納入 Mazda2，保留原 SWIFT／FIT 對照表與錨點；補充實物試放、相近條件試乘與完整購車／持有成本。動力與載物事實核對 [SWIFT 官方頁](https://www.taiwansuzuki.com.tw/cars/swift)、[Honda FIT 官方頁](https://www.honda-taiwan.com.tw/Auto/Cars/FIT)及 [Mazda2 台灣 2026 年 5 月規配表](https://www.mazda.com.tw/globalassets/cars/mazda2/pdf/MAZDA2_Spec_202605.pdf)。Mazda2 PDF 兩頁已渲染核對 1.5L 四缸汽油與 6 速手自排；不採用論壇成交單或電池壽命傳聞。只更新本輪兩題的核對日、兩個中文車頁與 FAQ 的內容更新日，不把其他車款或全站規格日期一併刷新。
 
 ## 2026-10-31：公開車主自述與選購答案
 

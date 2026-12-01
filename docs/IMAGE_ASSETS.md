@@ -1,5 +1,13 @@
 # 圖片素材紀錄
 
+## Jimny 3D 外觀與首頁預覽
+
+中文 Jimny 車款頁使用 Three.js 繪製三門車身、五孔水箱罩、圓燈、輪拱及尾門備胎。展示沿用 `src/data/site.ts` 的八種車色，單色車頂與車身同色，三款雙色搭配黑頂。色票用於螢幕示意。車款與車色已於 2026-11-30 核對[台灣 Suzuki 官方 Jimny 外觀](https://www.taiwansuzuki.com.tw/cars/jimny)。
+
+溪畔與山景底圖以 ImageGen 產生，存於 `public/images/jimny-showroom/`，兩張均為 1440 × 960 WebP。場景為合成示意。五項改裝的幾何與原車共用視角，以便比對加裝前後；舉升以公尺建模，車身升高 0.0508 m，輪胎留在地面。
+
+車卡和互動展示共用 `public/images/jimny-3d.webp`，為模型初始視角的透明預覽（960 × 600）。調整模型、照明或鏡頭後，先啟動本機網站，再執行 `node scripts/render-jimny-preview.mjs` 重新輸出。使用其他連接埠時，將本機網址作為第一個參數。這個指令會使用專案的 Playwright Chromium。
+
 ## 2026-10-13：網站購車評論與北投門面
 
 依業主本輪指示，首頁在交車照片後、諮詢表單前新增三則提到張鈺漣的北投所 Google 公開評論。使用瀏覽器開啟個別評論、核對五星及全文並截圖，只裁切星星／評論文字區塊（含原畫面的相對時間），沒有地圖、帳號頭像、名片或顧客照片；沒有重繪或改寫圖片中的文字。HTML 卡片提供作者、短節錄、個別原評價連結，截圖收合顯示、可另頁放大。未使用據點總分作為顧問評分，也未新增 Review／AggregateRating 結構化資料。
@@ -17,6 +25,24 @@
 展示洽談區及顧客休息區暫不發布至網站；官方三張原檔與商家檔案版本繼續保留在本機 `.business-profile-private/2026-10-13/` 素材庫。顧客休息區來源是同址的北投廠，不混稱為北投所接待區。
 
 SWIFT 頁新增一段「車主心得整理」，以 [Mobile01 DeNASTARS 原文](https://www.mobile01.com/topicdetail.php?f=277&t=7065922)（2025-01-02 發布，2026-10-13 核對）摘要 2024 年購入第四代 SWIFT、使用三個月／3,600 公里的體驗；保留噪音與內裝取捨，不冒稱本站親身實測。不轉載論壇照片，其他車款沒有足夠合適資料時不補寫虛構經驗。
+
+## 2026-10-13：Google 商家檔案新增五張照片
+
+業主明確要求挑選工作區照片，並搜尋、保存與上傳 Suzuki 北投所場地照片。本輪上傳到「Suzuki 汽車顧問 張鈺漣」Google 商家一般相簿，不改網站公開圖片、封面或標誌。
+
+| 素材 | 來源／核對 | 上傳狀態 |
+| --- | --- | --- |
+| `public/personal/dealer-jimny-outdoor-door.jpg` | 既有業主提供的 Jimny 車門側面合照；與商家現有照片不重複。 | 已上傳；最後檢查待審標籤已消失，未另驗收未登入公開頁。 |
+| `public/personal/dealer-jimny-outdoor-front.jpg` | 既有業主提供的 Jimny 車頭正面合照；保留原有車牌遮蔽。 | 已上傳；最後檢查待審標籤已消失，未另驗收未登入公開頁。 |
+| `beitou-exterior-entrance-gbp.jpg` | [北投所官方據點頁](https://www.taiwansuzuki.com.tw/jt/locator?type=1)的[門面原圖](https://www.taiwansuzuki.com.tw/uploads/service_base/174799466172.jpg)，招牌明示凱騰鈴木北投、門牌337。 | 已上傳，最後檢查等候審查。1600 × 900，179,329 bytes。 |
+| `beitou-showroom-reception-gbp.jpg` | 同一北投所卡片的[展間與洽談區原圖](https://www.taiwansuzuki.com.tw/uploads/service_base/178269332556.jpg)。 | 已上傳，最後檢查等候審查。1294 × 726，91,740 bytes。 |
+| `beitou-customer-lounge-gbp.jpg` | [北投廠官方據點頁](https://www.taiwansuzuki.com.tw/jt/locator?type=2)的[顧客休息區原圖](https://www.taiwansuzuki.com.tw/uploads/service_base/174600581776.jpg)，地址同為承德路六段337號。 | 已上傳，最後檢查等候審查。1600 × 900，159,758 bytes。 |
+
+官方三張原圖及上傳版保存於工作區 `.business-profile-private/2026-10-13/`，`sources.json` 記錄來源、SHA-256、尺寸及授權確認；資料夾已列入 Git ignore，未放進網站 `public/`。官方頁面未提供公開轉載授權，業主已於本輪確認具有公司授權，可供本商家檔案使用並以一般工具縮圖壓縮。原圖保留；上傳版僅等比例縮至最大寬1600px、不放大、不裁切，以 MozJPEG quality 85 壓縮並移除 EXIF，沒有 AI 生成或改動場景。
+
+Jimny 戶外合照不標為北投據點或現行試乘路線。官方場地照片的拍攝日期未查明，車款陳列以現場為準；門面前方空間不能當成已核實的停車進出動線。未找到可核實的獨立停車動線照，因此未新增此類圖片。北投廠另有一張與所選門面相同的照片，已排除；未採用其他分店、同仁團體照或車牌可見的維修工位照片。
+
+Google 上傳介面兩批均顯示「上傳完成」，最終管理相簿為12張一般照片，另有原封面及標誌。已目視核對新增縮圖、壓縮品質及待審狀態；沒有新增測試、建置或推送網站。
 
 ## 2026-10-07：顧問與 Jimny 真實合照
 
