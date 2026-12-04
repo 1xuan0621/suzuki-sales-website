@@ -5,7 +5,7 @@ export const carCatalogTitle = `SUZUKI 全車款總覽｜價格比較與 3D 線�
 
 export const carCatalogContent: Record<SiteLocale, { description: string; browse: string }> = {
   "zh-TW": {
-    description: "比較台灣 SUZUKI 六款車的建議售價與規格。點選車款進入 3D 線上賞車，360° 旋轉車身、切換車色，從不同角度看外觀。",
+    description: "比較六款鈴木汽車在台灣的建議售價與規格。點選車款進入 3D 線上賞車，360° 旋轉車身、切換車色，從不同角度看外觀。",
     browse: "車款總覽與比較",
   },
   en: {
