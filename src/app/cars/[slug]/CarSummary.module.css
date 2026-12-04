@@ -16,10 +16,20 @@
 @media (min-width: 64rem) {
   .summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
     grid-template-areas:
       "intro gallery"
       "purchase gallery";
-    align-items: start;
+    align-items: stretch;
     column-gap: 2.5rem;
+  }
+
+  .purchase {
+    align-self: end;
+  }
+
+  .gallery {
+    display: flex;
+    align-self: stretch;
   }
 }

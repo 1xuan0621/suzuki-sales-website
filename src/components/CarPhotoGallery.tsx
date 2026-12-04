@@ -115,7 +115,7 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
             sizes={fullscreen ? (zoomed ? "200vw" : "100vw") : "(max-width: 544px) calc(100vw - 32px), 512px"}
             loading="eager"
             draggable={false}
-            className={bottomCropRatio ? "select-none object-cover object-bottom" : "select-none object-contain"}
+            className={bottomCropRatio ? "select-none object-cover object-bottom" : fullscreen ? "select-none object-contain" : "select-none object-contain lg:object-cover"}
             onLoad={() => setLoadedImages((previous) => previous.includes(`${currentImage}-${fullscreen}`) ? previous : [...previous, `${currentImage}-${fullscreen}`])}
             onError={() => setFailedImages((previous) => [...previous, currentImage])}
           />
@@ -143,7 +143,7 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
 
   return (
     <>
-      <div className="relative aspect-video max-h-[36dvh] w-full flex-shrink-0 bg-surface-muted text-ink-muted">
+      <div className="relative aspect-video max-h-[36dvh] w-full flex-shrink-0 bg-surface-muted text-ink-muted lg:aspect-auto lg:min-h-[320px] lg:max-h-none lg:flex-1">
         <button
           type="button"
           aria-label={`放大 ${car.name} ${label}`}

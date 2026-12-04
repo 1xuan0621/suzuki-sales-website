@@ -89,34 +89,26 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 <p className="mt-2 max-w-[650px] text-balance text-sm leading-7 text-white/95 max-sm:hidden">{introduction}</p>
                 <p className="hidden text-balance text-[15px] leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
 
-                {/* 主行動按鈕 + 社群連結（與外語首頁共用 Hero CTA 語言） */}
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-between">
+                {/* 社群按鈕 */}
+                <div className="mt-4 flex justify-end gap-2 md:mt-0 max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-end">
                   <a
-                    href="#cars"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-control bg-surface px-5 py-2.5 text-sm font-bold text-brand no-underline shadow-card transition-colors hover:bg-brand-soft"
+                    href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
+                    aria-label="Facebook 粉絲專頁"
                   >
-                    瀏覽車款與價格 <span aria-hidden="true">↓</span>
+                    <ContactIcon type="facebook" className="h-5 w-5" />
                   </a>
-                  <div className="flex items-center gap-2">
-                    <a
-                      href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
-                      aria-label="Facebook 粉絲專頁"
-                    >
-                      <ContactIcon type="facebook" className="h-5 w-5" />
-                    </a>
-                    <a
-                      href="https://www.threads.net/@lian____06"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
-                      aria-label="Threads"
-                    >
-                      <ContactIcon type="threads" className="h-5 w-5" />
-                    </a>
-                  </div>
+                  <a
+                    href="https://www.threads.net/@lian____06"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
+                    aria-label="Threads"
+                  >
+                    <ContactIcon type="threads" className="h-5 w-5" />
+                  </a>
                 </div>
               </div>
             </div>
