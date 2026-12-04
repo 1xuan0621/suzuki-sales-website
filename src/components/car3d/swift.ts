@@ -276,51 +276,83 @@ export function createSwift(): CarModelHandle {
       .0028,
       .002,
     );
-    // The hatch, lamp and rear wing meet on a single wraparound lens.
-    const tailGuide = (u: number, v: number, d: number): Position => {
-      if (u <= 1) {
-        const p = rear(sign * u, v, 0);
-        const a = THREE.MathUtils.smoothstep(u, .56, 1) * Math.PI / 2;
-        return [p[0] + sign * d * Math.sin(a), p[1], p[2] - d * Math.cos(a)];
-      }
-      return flank(-1.93 + (u - 1) * 1.31, .205 + .737 * v, d);
-    };
-    // Blend across the tangent between quarter panel and hatch. Optical trim
-    // follows the same curved cover without a kink in the reflected highlight.
-    const tail = (u: number, v: number, d: number): Position => {
-      const a = tailGuide(u - .020, v, d), b = tailGuide(u, v, d), c = tailGuide(u + .020, v, d);
-      return [0, 1, 2].map(i => (a[i] + 2 * b[i] + c[i]) * .25) as Position;
-    };
+    // In lamp coordinates x runs from the hatch cut to the quarter panel.
+    // Mirroring this coordinate frame makes the two C guides open outwards.
     const tailOut: Position = [sign, 0, -1];
-    // The stacked reflectors are silver in daylight, enclosed by a single red C.
-    const rearLens = (u: number, v: number, d: number) => tail(.98 + (u - .98) * .91, .96 + (v - .96) * 1.14, d);
+    const tailGuide = (u: number, height: number, d: number): Position => {
+      if (u > 1) return flank(-1.93 + (u - 1) * 1.31, height, d);
+      const floor = rear(sign * u, 0, 0)[1];
+      const belt = rear(sign * u, 1, 0)[1];
+      const p = rear(sign * u, (height - floor) / (belt - floor), 0);
+      const angle = THREE.MathUtils.smoothstep(u, .56, 1) * Math.PI / 2;
+      return [p[0] + sign * d * Math.sin(angle), height, p[2] - d * Math.cos(angle)];
+    };
+    const rearLens = (x: number, y: number, offset: number): Position => {
+      // Set lens heights in metres. Following the deck's crown would roll the
+      // outer ends of both red arms down behind the painted body.
+      const u = THREE.MathUtils.lerp(.537 + .164 * y, 1.112, x);
+      const height = .631 + .304 * y - x * (.056 - .041 * y);
+      const depth = offset + .009 * Math.sin(Math.PI * x) * Math.sin(Math.PI * y);
+      const a = tailGuide(u - .028, height, depth);
+      const b = tailGuide(u, height, depth);
+      const c = tailGuide(u + .028, height, depth);
+      return [(a[0] + 2 * b[0] + c[0]) / 4, height, (a[2] + 2 * b[2] + c[2]) / 4];
+    };
+
     const housing: Point[] = [
-      [.568,.638], [.682,.918], [.720,.961], [.957,.966], [1.136,.971], [1.177,.932],
-      [1.139,.833], [1.024,.637], [.964,.601], [.602,.599],
+      [.010, .035], [.025, .793], [.044, .968], [.094, .995], [.842, .994],
+      [.938, .928], [.988, .817], [.992, .673], [.959, .348], [.892, .113],
+      [.817, .023], [.748, .005], [.123, .016],
     ];
-    panel(shell, m.glossBlack, rearLens, housing, tailOut, .008, .026, .022);
-    panel(shell, m.tailLed, rearLens, [
-      [.598,.685],[.711,.902],[.741,.925],[.966,.931],[1.122,.939],[1.108,.906],
-      [.770,.887],[.741,.854],[.678,.742],[.976,.754],[1.073,.784],[1.046,.734],
-      [.968,.700],[.651,.671],
-    ], tailOut, .015, .012, .021);
+    panel(shell, m.glossBlack, rearLens, housing, tailOut, .008, .034, .090);
+    const lightGuide: Point[] = [
+      [.080, .302], [.094, .837], [.142, .880], [.828, .888], [.868, .859],
+      [.875, .810], [.212, .770], [.187, .428], [.780, .442], [.815, .420],
+      [.797, .377], [.757, .347],
+    ];
+    panel(shell, m.tailLed, rearLens, lightGuide, tailOut, .020, .024, .085);
+
+    // Stacked smoked chambers have separate optical elements behind the clear cover.
     panel(shell, reflectorPocket, rearLens, [
-      [.738, .812], [.769, .874], [.967, .882], [1.068, .895], [1.044, .852], [.963, .832],
-    ], tailOut, .015, .009, .018);
+      [.227, .610], [.250, .753], [.730, .771], [.753, .740], [.732, .633],
+    ], tailOut, .017, .015, .095);
     panel(shell, reflectorPocket, rearLens, [
-      [.686, .750], [.715, .791], [.963, .807], [1.037, .822], [1.016, .784], [.955, .762],
-    ], tailOut, .015, .009, .018);
-    // A small bank of faceted optics sits behind the smoked chamber. The
-    // broader clear reversing strip is below the red guide, near the lens base.
-    for (const u of [.818, .855, .892]) {
-      panel(shell, m.steel, rearLens, [
-        [u, .846], [u + .004, .866], [u + .021, .868], [u + .023, .850], [u + .012, .842],
-      ], tailOut, .018, .003, .014);
+      [.199, .443], [.221, .568], [.704, .593], [.723, .558], [.689, .463],
+    ], tailOut, .017, .016, .095);
+
+    for (const x of [.430, .493, .556]) {
+      const optic: Point[] = Array.from({ length: 16 }, (_, i) => {
+        const angle = i * Math.PI / 8;
+        return [x + .024 * Math.cos(angle), .692 + .045 * Math.sin(angle)];
+      });
+      const convexOptic = (u: number, v: number, d: number) => {
+        const r = ((u - x) / .024) ** 2 + ((v - .692) / .045) ** 2;
+        return rearLens(u, v, d + .0045 * Math.max(0, 1 - r));
+      };
+      panel(shell, m.steel, convexOptic, optic, tailOut, .021, .003, .038);
+      panel(shell, reflectorPocket, convexOptic, optic.map(([u, v]) => [
+        x + (u - x) * .60, .692 + (v - .692) * .68,
+      ]), tailOut, .022, .002, .038);
     }
-    panel(shell, m.steel, rearLens, [
-      [.615, .654], [.637, .677], [.935, .680], [.959, .660], [.927, .650], [.639, .647],
-    ], tailOut, .016, .006, .017);
-    panel(shell, m.clearLens, rearLens, housing, tailOut, .021, .026, .022);
+    // The lower reflector is prismatic rather than a second row of round LEDs.
+    for (const x of [.325, .400, .475, .550]) {
+      panel(shell, m.alloy, rearLens, [
+        [x, .480], [x + .012, .548], [x + .052, .543], [x + .040, .482],
+      ], tailOut, .020, .004, .055);
+      stroke(shell, m.steel, rearLens, [[x + .008, .490], [x + .043, .535]], .0017, .022);
+    }
+    panel(shell, m.alloyDark, rearLens, [
+      [.059, .192], [.075, .281], [.700, .301], [.720, .255], [.686, .191], [.229, .175],
+    ], tailOut, .017, .018, .085);
+    panel(shell, reflectorPocket, rearLens, [
+      [.092, .212], [.102, .262], [.642, .274], [.656, .224],
+    ], tailOut, .020, .006, .085);
+    stroke(shell, m.steel, rearLens, [[.110, .225], [.338, .230], [.638, .242]], .0018, .022);
+    panel(shell, m.silver, rearLens, [
+      [.589, .200], [.602, .266], [.667, .269], [.681, .239], [.669, .208],
+    ], tailOut, .021, .008, .070);
+    const cover: Point[] = housing.map(([x, y]) => [.5 + (x - .5) * .972, .5 + (y - .5) * .972]);
+    panel(shell, m.clearLens, rearLens, cover, tailOut, .025, .032, .090);
     panel(
       shell,
       m.glossBlack,
@@ -410,7 +442,12 @@ export function createSwift(): CarModelHandle {
     .004,
     .004,
   );
-  addSuzukiBadge(shell, m.chrome, rear(0, .771, .009), .075, true);
+  // Seat the rigid emblem tangent to the sloped hatch across its full height.
+  const badgeHeight = .771;
+  const lower = rear(0, badgeHeight - .05, 0);
+  const upper = rear(0, badgeHeight + .05, 0);
+  const rearBadge = addSuzukiBadge(shell, m.chrome, rear(0, badgeHeight, .004), .075, true);
+  rearBadge.rotation.x = Math.atan2(upper[2] - lower[2], upper[1] - lower[1]);
   panel(shell, m.black, rear, [[-.091,.449],[.091,.449],[.069,.424],[-.069,.424]], [0,0,-1], .007, .007);
   const release = rear(0, .620, .009);
   box(shell, m.trim, [.034,.026,.018], release, .008);

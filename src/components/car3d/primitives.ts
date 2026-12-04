@@ -770,6 +770,7 @@ export function addSuzukiBadge(parent: THREE.Group, mat: Part["material"], at: P
   g.position.set(...at);
   if (flip) g.rotation.y = Math.PI;
   parent.add(g);
+  return g;
 }
 
 export function addRoofBox(parent: THREE.Group, m: BaseFinishes, roofY: number, zCenter: number, railHalfX: number) {

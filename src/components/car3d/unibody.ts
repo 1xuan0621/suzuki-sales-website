@@ -483,7 +483,7 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
       [-sign, 0, 0],
     );
   }
-  box(g, m.cabinInterior, [rearTrack - 0.13, 0.044, 0.53], [0, beltAt(rearBelt).height - 0.07, rearBelt + 0.27], 0.025);
+  box(g, m.cabinInterior, [rearTrack - 0.13, 0.044, 0.53], [0, beltAt(rearBelt).height - 0.07, rearBelt + (compactHatch ? 0.315 : 0.27)], 0.025);
   box(g, m.cabinInterior, [s.track - 0.11, 0.45, 0.07], [0, beltAt(frontBelt).height - 0.23, frontBelt - 0.075], 0.025);
   const wheels = (style: "aero" | "machined" | "blackSport") => {
     const group = new THREE.Group();
