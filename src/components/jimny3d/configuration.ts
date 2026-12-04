@@ -40,7 +40,7 @@ export const views: { id: JimnyView; label: string }[] = [
 ];
 
 export const environments: Car3DEnvironmentOption[] = [
-  { id: "urban", label: "都會道路" },
+  { id: "urban", label: "山間觀景台" },
   { id: "trail", label: "越野山路" },
   { id: "sand", label: "沙地峽谷" },
   { id: "studio", label: "棚拍" },

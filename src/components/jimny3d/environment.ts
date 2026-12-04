@@ -1,5 +1,29 @@
 import * as THREE from "three";
+import type { CarId } from "@/data/site";
+import { StreetGeometry } from "./streetGeometry";
+import { carryStreet, swiftStreet, vitaraStreet } from "./cityStreets";
+import { eVitaraStreet, jimnyStreet, sCrossStreet } from "./scenicStreets";
 import type { Car3DEnvironmentId } from "@/components/car3d/configurations";
+
+type StreetSetting = {
+  draw: (street: StreetGeometry) => void;
+  road: string;
+  pavement: number;
+  sky: string;
+  horizon: string;
+  ridge: string;
+  seed: number;
+};
+
+// Road surface, pavement and horizon are chosen together with each street's landmarks.
+const streets = {
+  jimny:     { draw: jimnyStreet,   road: "#787469", pavement: 0xa6a58b, sky: "#76a6b0", horizon: "#dedfc5", ridge: "#839e90", seed: 187 },
+  swift:     { draw: swiftStreet,   road: "#636772", pavement: 0xc7b7a3, sky: "#a0b4cd", horizon: "#f6d8b7", ridge: "#bbb3ab", seed: 274 },
+  carry:     { draw: carryStreet,   road: "#776e60", pavement: 0xc4bba7, sky: "#9ab6b0", horizon: "#ebe3c6", ridge: "#adb4a3", seed: 311 },
+  "e-vitara": { draw: eVitaraStreet, road: "#858b91", pavement: 0xd3d4d1, sky: "#8baed3", horizon: "#d5e4e8", ridge: "#a7bbbe", seed: 423 },
+  vitara:    { draw: vitaraStreet,  road: "#766a68", pavement: 0xcbb9aa, sky: "#b4b5cf", horizon: "#f2ddd0", ridge: "#bcb0ad", seed: 557 },
+  "s-cross": { draw: sCrossStreet,  road: "#636d76", pavement: 0xb3bfc0, sky: "#86b4c9", horizon: "#f4e3c9", ridge: "#99a9ad", seed: 691 },
+} satisfies Record<CarId, StreetSetting>;
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -54,7 +78,7 @@ function createGroundTexture(theme: "trail" | "sand") {
   return texture;
 }
 
-function createUrbanRoadTexture() {
+function createUrbanRoadTexture(baseColor: string) {
   if (typeof document === "undefined") return null;
   const size = 512;
   const canvas = document.createElement("canvas");
@@ -65,17 +89,17 @@ function createUrbanRoadTexture() {
 
   const rand = mulberry32(9421);
   // Subtle modern architectural plaza / clean asphalt base
-  ctx.fillStyle = "#5c6268";
+  ctx.fillStyle = baseColor;
   ctx.fillRect(0, 0, size, size);
 
-  for (let i = 0; i < 3600; i++) {
+  for (let i = 0; i < 2200; i++) {
     const x = rand() * size;
     const y = rand() * size;
     const r = 0.6 + rand() * 1.6;
     const shade = rand();
-    if (shade > 0.65) ctx.fillStyle = "rgba(182, 188, 194, 0.22)";
-    else if (shade > 0.3) ctx.fillStyle = "rgba(74, 79, 85, 0.24)";
-    else ctx.fillStyle = "rgba(44, 48, 52, 0.25)";
+    if (shade > 0.65) ctx.fillStyle = "rgba(182, 188, 194, 0.14)";
+    else if (shade > 0.3) ctx.fillStyle = "rgba(74, 79, 85, 0.13)";
+    else ctx.fillStyle = "rgba(44, 48, 52, 0.14)";
     ctx.fillRect(x, y, r * 1.5, r * 1.5);
   }
 
@@ -88,7 +112,7 @@ function createUrbanRoadTexture() {
   return texture;
 }
 
-function createSkyTexture(theme: Car3DEnvironmentId) {
+function createSkyTexture(theme: Car3DEnvironmentId, carId: CarId) {
   if (typeof document === "undefined") return null;
   const width = 768;
   const height = 384;
@@ -98,6 +122,7 @@ function createSkyTexture(theme: Car3DEnvironmentId) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
+  const street = streets[carId];
   const grad = ctx.createLinearGradient(0, 0, 0, height);
   if (theme === "trail") {
     grad.addColorStop(0.0, "#3f75aa");
@@ -114,12 +139,10 @@ function createSkyTexture(theme: Car3DEnvironmentId) {
     grad.addColorStop(0.62, "#b58458");
     grad.addColorStop(1.0, "#754f34");
   } else if (theme === "urban") {
-    grad.addColorStop(0.0, "#4c82b8");
-    grad.addColorStop(0.28, "#8bb5dc");
-    grad.addColorStop(0.48, "#d4e3ee");
-    grad.addColorStop(0.54, "#e6ebee");
-    grad.addColorStop(0.64, "#9ca4ab");
-    grad.addColorStop(1.0, "#5c6268");
+    grad.addColorStop(0, street.sky);
+    grad.addColorStop(0.36, street.sky);
+    grad.addColorStop(0.52, street.horizon);
+    grad.addColorStop(1, street.ridge);
   } else {
     grad.addColorStop(0.0, "#dde2df");
     grad.addColorStop(0.48, "#eff2ef");
@@ -137,7 +160,7 @@ function createSkyTexture(theme: Car3DEnvironmentId) {
     ctx.fillStyle = sun;
     ctx.fillRect(0, 0, width, height);
 
-    const rand = mulberry32(5527);
+    const rand = mulberry32(street.seed);
     for (let i = 0; i < 24; i++) {
       const cx = rand() * width;
       const cy = height * (0.14 + rand() * 0.22);
@@ -156,27 +179,23 @@ function createSkyTexture(theme: Car3DEnvironmentId) {
       ctx.restore();
     }
 
-    // Soft distant Taipei-style mountain backdrop + modern city skyline silhouette
-    ctx.beginPath();
-    ctx.moveTo(0, height * 0.60);
-    for (let x = 0; x <= width; x += 6) {
-      const u = (x / width) * Math.PI * 2;
-      const ridge = Math.sin(u * 2 + 0.5) * 0.45 + Math.sin(u * 5 + 1.8) * 0.22;
-      const y = height * (0.525 - Math.max(0, ridge + 0.4) * 0.055);
-      ctx.lineTo(x, y);
+    // Two low ridgelines leave a quiet horizon behind the modeled landmarks.
+    for (const layer of [0, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(0, height);
+      for (let x = 0; x <= width; x += 4) {
+        const angle = x / width * Math.PI * 2;
+        const phase = street.seed + layer;
+        const ridge = Math.sin(3 * angle + phase) * 3.2 + Math.cos(7 * angle - phase) * 1.6;
+        ctx.lineTo(x, height * (0.498 + layer * 0.008) + ridge);
+      }
+      ctx.lineTo(width, height);
+      ctx.closePath();
+      ctx.fillStyle = street.ridge;
+      ctx.globalAlpha = 0.24 + layer * 0.16;
+      ctx.fill();
     }
-    ctx.lineTo(width, height * 0.60);
-    ctx.closePath();
-    ctx.fillStyle = "rgba(130, 148, 162, 0.46)";
-    ctx.fill();
-
-    // Distant architectural skyline silhouettes along the horizon
-    for (let x = 0; x < width; x += 12 + Math.floor(rand() * 16)) {
-      const bw = 9 + Math.floor(rand() * 16);
-      const bh = 8 + Math.floor(rand() * 34);
-      ctx.fillStyle = rand() > 0.5 ? "rgba(104, 118, 130, 0.52)" : "rgba(122, 136, 148, 0.44)";
-      ctx.fillRect(x, height * 0.545 - bh, bw, bh + 18);
-    }
+    ctx.globalAlpha = 1;
   } else if (theme !== "studio") {
     const sunX = width * (theme === "trail" ? 0.28 : 0.68);
     const sunY = height * (theme === "trail" ? 0.34 : 0.41);
@@ -348,15 +367,16 @@ export interface ShowroomWorld {
   dispose(): void;
 }
 
-export function createShowroomWorld(groundY: number, initialTheme: Car3DEnvironmentId): ShowroomWorld {
+export function createShowroomWorld(groundY: number, initialTheme: Car3DEnvironmentId, carId: CarId): ShowroomWorld {
   const root = new THREE.Group();
   root.name = "showroom environment";
+  const street = streets[carId];
 
   // Lazy-cache textures so initial mount only builds assets for the active theme.
   const groundTextures: Partial<Record<"trail" | "sand", THREE.CanvasTexture | null>> = {};
   let urbanTexture: THREE.CanvasTexture | null | undefined;
   const skyTextures: Partial<Record<Car3DEnvironmentId, THREE.CanvasTexture | null>> = {
-    [initialTheme]: createSkyTexture(initialTheme),
+    [initialTheme]: createSkyTexture(initialTheme, carId),
   };
 
   function getGroundTexture(theme: "trail" | "sand") {
@@ -365,12 +385,12 @@ export function createShowroomWorld(groundY: number, initialTheme: Car3DEnvironm
   }
 
   function getUrbanTexture() {
-    if (urbanTexture === undefined) urbanTexture = createUrbanRoadTexture();
+    if (urbanTexture === undefined) urbanTexture = createUrbanRoadTexture(street.road);
     return urbanTexture ?? null;
   }
 
   function getSkyTexture(theme: Car3DEnvironmentId) {
-    if (!(theme in skyTextures)) skyTextures[theme] = createSkyTexture(theme);
+    if (!(theme in skyTextures)) skyTextures[theme] = createSkyTexture(theme, carId);
     return skyTextures[theme] ?? null;
   }
 
@@ -431,69 +451,43 @@ export function createShowroomWorld(groundY: number, initialTheme: Car3DEnvironm
   asphalt.position.y = groundY - 0.008;
   urbanGroup.add(asphalt);
 
-  // Crisp road edge lines, subtle dashed lane dividers & elevated concrete curbs outside camera path
-  const lineMat = new THREE.MeshLambertMaterial({ color: 0xebedf0 });
-  const curbMat = new THREE.MeshLambertMaterial({ color: 0xc2c6ca });
-  const sidewalkMat = new THREE.MeshLambertMaterial({ color: 0xd0d4d8 });
-  for (const s of [-1, 1]) {
-    const edgeLine = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 72), lineMat);
-    edgeLine.rotation.x = -Math.PI / 2;
-    edgeLine.position.set(s * 3.85, groundY - 0.004, 0);
-    urbanGroup.add(edgeLine);
-
-    // Concrete curb + wide architectural sidewalk well outside the vehicle
-    const curb = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 76), curbMat);
-    curb.position.set(s * 4.55, groundY + 0.06, 0);
-    urbanGroup.add(curb);
-
-    const walk = new THREE.Mesh(new THREE.PlaneGeometry(36, 76), sidewalkMat);
-    walk.rotation.x = -Math.PI / 2;
-    walk.position.set(s * 22.7, groundY + 0.125, 0);
-    urbanGroup.add(walk);
+  // Batch road markings and sidewalks together in road coordinates.
+  const roadside = new StreetGeometry();
+  const curbDistance = carId === "e-vitara" || carId === "carry" ? 6.8 : 4.55;
+  for (const side of [-1, 1]) {
+    roadside.box(0xbab7af, [0.32, 0.14, 76], [side * curbDistance, 0.06, 0]);
+    roadside.box(street.pavement, [36, 0.12, 76], [side * (curbDistance + 18.16), 0.063, 0]);
   }
 
-  // Subtle dashed lane marks offset to the side so the car rests cleanly in its own lane
-  const dashGeo = new THREE.PlaneGeometry(0.14, 2.2);
-  dashGeo.rotateX(-Math.PI / 2);
-  const dashInst = new THREE.InstancedMesh(dashGeo, lineMat, 14);
-  const uDummy = new THREE.Object3D();
-  for (let i = 0; i < 14; i++) {
-    uDummy.position.set(-2.25, groundY - 0.004, -30 + i * 4.8);
-    uDummy.rotation.set(0, 0, 0);
-    uDummy.scale.set(1, 1, 1);
-    uDummy.updateMatrix();
-    dashInst.setMatrixAt(i, uDummy.matrix);
-  }
-  dashInst.instanceMatrix.needsUpdate = true;
-  urbanGroup.add(dashInst);
-
-  // Distant sleek boulevard planter trees (far outside orbit radius r >= 11m so 360° never clips)
-  const trunkMat = new THREE.MeshLambertMaterial({ color: 0x6b5a4d });
-  const canopyMat = new THREE.MeshLambertMaterial({ color: 0x56744f, flatShading: true });
-  const trunkGeo = new THREE.CylinderGeometry(0.10, 0.14, 1.8, 6);
-  const canopyGeo = new THREE.IcosahedronGeometry(1.05, 1);
-  const treeCoords: [number, number][] = [];
-  for (const s of [-1, 1]) {
-    for (const z of [-24, -14, -4, 6, 16, 26]) {
-      treeCoords.push([s * 11.2, z]);
+  const paint = 0xd9d9ce;
+  if (carId === "swift" || carId === "s-cross") {
+    for (let z = -30; z <= 30; z += 4.8) {
+      if (carId === "swift" && Math.abs(z + 6.0) < 2) continue;
+      roadside.box(paint, [0.12, 0.004, 2], [-2.25, -0.003, z]);
+    }
+    if (carId === "swift") {
+      for (let i = -5; i <= 5; i++) {
+        roadside.box(0xe7dfc9, [0.38, 0.004, 1.65], [i * 0.76, -0.003, -6]);
+      }
+    }
+  } else if (carId === "jimny") {
+    roadside.box(0xc6bfa1, [0.12, 0.004, 72], [-3.8, -0.003, 0]);
+  } else if (carId === "e-vitara" || carId === "carry") {
+    for (let z = -18; z <= 18; z += 6) {
+      roadside.box(paint, [2.1, 0.004, 0.08], [-5.3, -0.003, z]);
     }
   }
-  const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCoords.length);
-  const canopies = new THREE.InstancedMesh(canopyGeo, canopyMat, treeCoords.length);
-  treeCoords.forEach(([tx, tz], i) => {
-    uDummy.position.set(tx, groundY + 1.0, tz);
-    uDummy.scale.set(1, 1, 1);
-    uDummy.updateMatrix();
-    trunks.setMatrixAt(i, uDummy.matrix);
 
-    uDummy.position.set(tx, groundY + 2.45, tz);
-    uDummy.scale.set(1.05, 1.25, 1.05);
-    uDummy.updateMatrix();
-    canopies.setMatrixAt(i, uDummy.matrix);
-  });
-  trunks.instanceMatrix.needsUpdate = true;
-  canopies.instanceMatrix.needsUpdate = true;
-  urbanGroup.add(trunks, canopies);
+  const pavement = roadside.build();
+  pavement.position.y = groundY;
+  urbanGroup.add(pavement);
+
+  const scenery = new StreetGeometry();
+  street.draw(scenery);
+  const landmarks = scenery.build();
+  landmarks.rotation.y = THREE.MathUtils.degToRad(36);
+  landmarks.position.y = groundY + 0.13;
+  urbanGroup.add(landmarks);
   root.add(urbanGroup);
 
   const offroadGroup = new THREE.Group();
@@ -662,7 +656,7 @@ export function createShowroomWorld(groundY: number, initialTheme: Car3DEnvironm
         const prevMap = Boolean(asphaltMat.map);
         asphaltMat.map = getUrbanTexture();
         if (prevMap !== Boolean(asphaltMat.map)) asphaltMat.needsUpdate = true;
-        scene.fog = new THREE.FogExp2(0xdce5ec, 0.014);
+        scene.fog = new THREE.FogExp2(street.horizon, 0.019);
         if (sunLight) {
           sunLight.color.setHex(0xfffaf2);
           sunLight.intensity = 2.4;

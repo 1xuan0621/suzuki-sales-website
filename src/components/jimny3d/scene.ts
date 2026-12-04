@@ -537,7 +537,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       scene.add(floorShadow);
     }
 
-    world = createShowroomWorld(groundY, initialEnvironment);
+    world = createShowroomWorld(groundY, initialEnvironment, carId);
     world.setLights(sun, rim, hemi);
     scene.add(world.root);
     world.applyTheme(initialEnvironment, scene);

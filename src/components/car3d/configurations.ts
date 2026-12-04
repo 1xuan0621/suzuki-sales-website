@@ -40,11 +40,13 @@ export const jimnyCustomPaint: Car3DPaintOption = {
 
 export const defaultCarEnvironment: Car3DEnvironmentId = "urban";
 
-const roadEnvironments: Car3DEnvironmentOption[] = [
-  { id: "urban", label: "都會道路" },
-  { id: "trail", label: "郊區山路" },
-  { id: "studio", label: "棚拍" },
-];
+function roadEnvironments(streetLabel: string): Car3DEnvironmentOption[] {
+  return [
+    { id: "urban", label: streetLabel },
+    { id: "trail", label: "郊區山路" },
+    { id: "studio", label: "棚拍" },
+  ];
+}
 
 export const car3DConfigs: Record<CarId, Car3DConfig> = {
   jimny: {
@@ -56,7 +58,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   swift: {
     defaultColorName: "橘",
-    environments: roadEnvironments,
+    environments: roadEnvironments("市區路口"),
     accessories: [
       { id: "spoiler", label: "運動尾翼", view: "rear" },
       { id: "aeroKit", label: "空力套件", view: "front" },
@@ -69,7 +71,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   "e-vitara": {
     defaultColorName: "ALLGRIP-e 綠（單色）",
-    environments: roadEnvironments,
+    environments: roadEnvironments("充電站"),
     accessories: [
       { id: "charging", label: "充電情境", view: "front" },
       { id: "roofBox", label: "車頂行李箱", view: "roof" },
@@ -82,7 +84,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   vitara: {
     defaultColorName: "灰藍黑（雙色）",
-    environments: roadEnvironments,
+    environments: roadEnvironments("郵局"),
     accessories: [
       { id: "roofBox", label: "車頂行李箱", view: "roof", mount: "roofCargo" },
       { id: "roofBasket", label: "露營車頂籃", view: "roof", mount: "roofCargo" },
@@ -95,7 +97,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   "s-cross": {
     defaultColorName: "藍",
-    environments: roadEnvironments,
+    environments: roadEnvironments("河畔拱橋"),
     accessories: [
       { id: "roofBox", label: "車頂箱（含橫桿）", view: "roof" },
       { id: "crossBars", label: "車頂橫桿", view: "roof" },
@@ -109,7 +111,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   carry: {
     defaultColorName: "白",
     environments: [
-      { id: "urban", label: "都會道路" },
+      { id: "urban", label: "市場卸貨區" },
       { id: "sand", label: "沙地峽谷" },
       { id: "studio", label: "棚拍" },
     ],

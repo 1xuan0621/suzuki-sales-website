@@ -2,7 +2,7 @@
 
 ## 全車系 3D 外觀與預覽
 
-中文六款車頁提供 Three.js 互動賞車。Jimny 保留三門車體、客製粉色、愛心輪框與舉升等改裝。另五款各有獨立模型，色票取自 `src/data/site.ts`。車漆與配件為螢幕模擬，建模參考台灣 Suzuki 公開外觀照片、車型尺寸與輪圈資料。2026-12-01 核對 [SWIFT](https://www.taiwansuzuki.com.tw/cars/swift)、[e VITARA](https://www.taiwansuzuki.com.tw/cars/eVITARA)、[VITARA](https://www.taiwansuzuki.com.tw/cars/vitara)、[S-CROSS](https://www.taiwansuzuki.com.tw/cars/s-cross) 與 [CARRY](https://www.taiwansuzuki.com.tw/cars/carry)。
+中、英、日、韓文的六款車頁皆提供 Three.js 互動賞車。Jimny 保留三門車體、客製粉色、愛心輪框與舉升等改裝。另五款各有獨立模型，色票取自 `src/data/site.ts`。車漆與配件為螢幕模擬，建模參考台灣 Suzuki 公開外觀照片、車型尺寸與輪圈資料。2026-12-01 核對 [SWIFT](https://www.taiwansuzuki.com.tw/cars/swift)、[e VITARA](https://www.taiwansuzuki.com.tw/cars/eVITARA)、[VITARA](https://www.taiwansuzuki.com.tw/cars/vitara)、[S-CROSS](https://www.taiwansuzuki.com.tw/cars/s-cross) 與 [CARRY](https://www.taiwansuzuki.com.tw/cars/carry)。
 
 2026-12-01 以台灣型錄與影片比對 Jimny 的備胎硬殼、輪圈與燈具。八種官方車色於 2026-11-30 核對，雙色車使用黑頂。舉升配件將車身升高 0.0508 m，輪胎保持接地。[台灣 Suzuki Jimny](https://www.taiwansuzuki.com.tw/cars/jimny)、[型錄](https://www.taiwansuzuki.com.tw/uploads/car_list/178393344534.pdf)、[官方影片](https://www.taiwansuzuki.com.tw/uploads/car_list/178287999166.mp4)
 
@@ -12,9 +12,9 @@ SWIFT 以台灣現售第四代五門 1.2 輕油電為基準。依 2026.08 台灣
 
 其餘車款以官方影片核對輪拱、尾燈、貨台等外觀細節。[e VITARA](https://www.taiwansuzuki.com.tw/uploads/car_list/video-176708771766.mp4)、[VITARA](https://www.globalsuzuki.com/automobile/lineup/vitara/mp4/movie.mp4)、[S-CROSS](https://www.taiwansuzuki.com.tw/uploads/car_list/174739363551.mp4)、[CARRY](https://www.taiwansuzuki.com.tw/uploads/car_list/175758337647.mp4)
 
-六款車初次進入賞車時都停在同一條都會道路上。Three.js 在本機繪出瀝青、車道線、人行道、行道樹及遠方街景。各車頁也可切換山路或沙地，以及棚拍。
+各車款的預設街景由 Three.js 繪製。Jimny 搭配山路觀景點，SWIFT 是紅綠燈路口，CARRY 是市場卸貨區，e VITARA 是充電站，VITARA 是郵局街角，S-CROSS 是河岸拱橋。進入車頁後可旋轉視角或切換其他背景。
 
-車款總覽與賞車載入畫面共用 `public/images/<車款 ID>-3d.webp`。預覽圖是從實際模型輸出的 960 × 540 WebP，採用相同的都會道路、各車原廠預設車色與接地陰影。啟動本機網站後，使用專案的 Playwright Chromium 重新產生有變動的車型。以下指令只更新 SWIFT 與 e VITARA。
+車款總覽與賞車載入畫面共用 `public/images/<車款 ID>-3d.webp`。預覽圖是從實際模型輸出的 960 × 540 WebP，採用各車款進入互動賞車時的街景、預設車色與接地陰影。啟動本機網站後，使用專案的 Playwright Chromium 重新產生有變動的車型。以下指令只更新 SWIFT 與 e VITARA。
 
 ```sh
 node scripts/render-car-previews.mjs http://localhost:3000 swift e-vitara
