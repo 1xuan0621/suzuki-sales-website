@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 
 /**
- * 交車照片輪播 — 從 API 取得圖片列表，每頁顯示 3 張
+ * 交車照片輪播 — 從 API 取得圖片列表；桌面每頁顯示 3 張，手機改為橫向滑動
  */
 export default function DeliveryCarousel() {
   const [images, setImages] = useState<string[]>([]);
   const [idx, setIdx] = useState(0);
+  const [mobileIdx, setMobileIdx] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
   const PER_PAGE = 3;
 
   useEffect(() => {
@@ -35,55 +37,90 @@ export default function DeliveryCarousel() {
   const max = Math.max(0, Math.ceil(images.length / PER_PAGE) - 1);
   const page = images.slice(idx * PER_PAGE, idx * PER_PAGE + PER_PAGE);
 
+  const handleMobileScroll = () => {
+    const el = trackRef.current;
+    if (!el || images.length <= 1) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = (first?.offsetWidth ?? el.clientWidth * 0.84) + 12;
+    const next = Math.max(0, Math.min(images.length - 1, Math.round(el.scrollLeft / step)));
+    setMobileIdx(next);
+  };
+
+  const renderCard = (n: string, sizes: string, eager: boolean, cardClass: string) => (
+    <div
+      key={n}
+      className={`relative aspect-[4/3] overflow-hidden rounded-card bg-surface-muted shadow-card ${cardClass}`}
+    >
+      <Image
+        src={`/images/delivery-${n}.jpg`}
+        alt={`交車照片 ${n}`}
+        fill
+        sizes={sizes}
+        loading={eager ? "eager" : "lazy"}
+        className="h-full w-full object-cover"
+        style={{ objectPosition: n === "15" ? "center 70%" : "center bottom" }}
+        onError={(e) => {
+          const t = e.currentTarget;
+          t.style.display = "none";
+          const p = t.parentElement!;
+          p.classList.add("flex", "items-center", "justify-center", "text-ink-muted", "font-bold");
+          p.textContent = `交車照 ${n}`;
+        }}
+      />
+    </div>
+  );
+
   return (
     <div className="relative">
-      <div className="grid grid-cols-3 gap-4 max-sm:grid-cols-1">
-        {page.map((n) => (
-          <div
-            key={n}
-            className="relative aspect-[4/3] rounded-[14px] overflow-hidden bg-[#e8e8e8] shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
-          >
-            <Image
-              src={`/images/delivery-${n}.jpg`}
-              alt={`交車照片 ${n}`}
-              fill
-              sizes="(max-width: 639px) calc(100vw - 28px), (max-width: 1180px) calc((100vw - 120px) / 3), 354px"
-              loading="lazy"
-              className="w-full h-full object-cover"
-              style={{ objectPosition: n === "15" ? "center 70%" : "center bottom" }}
-              onError={(e) => {
-                const t = e.currentTarget;
-                t.style.display = "none";
-                const p = t.parentElement!;
-                p.classList.add("flex", "items-center", "justify-center", "text-[#666]", "font-bold");
-                p.textContent = `📸 交車照 ${n}`;
-              }}
-            />
-          </div>
-        ))}
+      {/* 手機版：橫向滑動 */}
+      <div className="sm:hidden">
+        <div
+          ref={trackRef}
+          onScroll={handleMobileScroll}
+          aria-label="交車照片列表，可左右滑動"
+          className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {images.map((n, index) =>
+            renderCard(n, "84vw", index < 2, "w-[84%] shrink-0 snap-start"),
+          )}
+        </div>
+        <div className="mt-2 flex items-center justify-between text-xs font-bold text-ink-muted">
+          <span className="tabular-nums">{mobileIdx + 1} / {images.length}</span>
+          <span>左右滑動看更多 →</span>
+        </div>
       </div>
 
-      {/* 左右箭頭 & 頁數 */}
-      <div className="flex items-center justify-center gap-4 mt-5">
-        <button
-          onClick={() => setIdx((p) => Math.max(0, p - 1))}
-          disabled={idx === 0}
-          className={`grid place-items-center w-11 h-11 rounded-full bg-white border border-[#e0e0e0] shadow-sm text-[#333] text-lg transition-all hover:bg-[#f5f5f5] ${idx === 0 ? "opacity-30 pointer-events-none" : ""}`}
-          aria-label="上一頁"
-        >
-          ‹
-        </button>
-        <span className="text-[#666] text-sm font-bold">
-          {idx + 1} / {max + 1}
-        </span>
-        <button
-          onClick={() => setIdx((p) => Math.min(max, p + 1))}
-          disabled={idx >= max}
-          className={`grid place-items-center w-11 h-11 rounded-full bg-white border border-[#e0e0e0] shadow-sm text-[#333] text-lg transition-all hover:bg-[#f5f5f5] ${idx >= max ? "opacity-30 pointer-events-none" : ""}`}
-          aria-label="下一頁"
-        >
-          ›
-        </button>
+      {/* 桌面版：3 欄分頁 */}
+      <div className="hidden sm:block">
+        <div className="grid grid-cols-3 gap-4">
+          {page.map((n, index) =>
+            renderCard(n, "(max-width: 1180px) calc((100vw - 120px) / 3), 354px", idx === 0 && index < 3, ""),
+          )}
+        </div>
+
+        <div className="mt-5 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => setIdx((p) => Math.max(0, p - 1))}
+            disabled={idx === 0}
+            className={`grid h-11 w-11 place-items-center rounded-full border border-stroke bg-surface text-lg text-ink shadow-card transition-colors hover:bg-surface-muted ${idx === 0 ? "pointer-events-none opacity-30" : "cursor-pointer"}`}
+            aria-label="上一頁"
+          >
+            ‹
+          </button>
+          <span className="text-sm font-bold tabular-nums text-ink-muted">
+            {idx + 1} / {max + 1}
+          </span>
+          <button
+            type="button"
+            onClick={() => setIdx((p) => Math.min(max, p + 1))}
+            disabled={idx >= max}
+            className={`grid h-11 w-11 place-items-center rounded-full border border-stroke bg-surface text-lg text-ink shadow-card transition-colors hover:bg-surface-muted ${idx >= max ? "pointer-events-none opacity-30" : "cursor-pointer"}`}
+            aria-label="下一頁"
+          >
+            ›
+          </button>
+        </div>
       </div>
     </div>
   );

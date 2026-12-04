@@ -32,18 +32,18 @@ export default function PromotionNotice({ promotion }: { promotion?: Promotion }
   if (now === null) return null;
 
   if (!promotion || !isPromotionActive(promotion, now)) {
-    return <p className="mb-5 text-sm text-[#666]">最新購車方案與試乘安排，歡迎透過 LINE 洽詢。</p>;
+    return <p className="mb-5 text-sm text-ink-muted">最新購車方案與試乘安排，歡迎透過 LINE 洽詢。</p>;
   }
 
   return (
-    <div className="mb-4 p-3 rounded-[10px] bg-[#fff5f5] border border-[#f3cccc] text-sm leading-relaxed">
-      <p className="font-extrabold text-[#b9000e]">{promotion.title}</p>
-      <p className="mt-1 text-xs text-[#666]">{promotion.periodLabel}</p>
-      <p className="mt-2 font-bold text-[#333]">{promotion.summary}</p>
-      <details className="mt-1 text-xs text-[#666]">
+    <div className="mb-4 rounded-control border border-brand-stroke bg-brand-soft p-4 text-sm leading-relaxed">
+      <p className="font-extrabold text-brand">{promotion.title}</p>
+      <p className="mt-1 text-xs text-ink-muted">{promotion.periodLabel}</p>
+      <p className="mt-2 font-bold text-ink">{promotion.summary}</p>
+      <details className="mt-1 text-xs text-ink-muted">
         <summary className="cursor-pointer py-2">優惠條件</summary>
         <p>{promotion.terms}</p>
-        <a className="inline-block mt-2 text-[#b9000e] underline underline-offset-4" href={promotion.sourceUrl} target="_blank" rel="noopener noreferrer">
+        <a className="mt-2 inline-block text-brand underline underline-offset-4 hover:text-brand-hover" href={promotion.sourceUrl} target="_blank" rel="noopener noreferrer">
           官方活動辦法
         </a>
       </details>

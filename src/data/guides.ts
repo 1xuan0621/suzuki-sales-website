@@ -322,7 +322,7 @@ export const tradeInGuide: Guide = {
         },
         {
           label: "想改開純電車",
-          text: "先確認充電位置與設備費，再試 e VITARA。"
+          text: "先確認充電位置與設備費，再試 eVitara。"
         }
       ],
     },
@@ -491,7 +491,7 @@ const suvSelectionGuide: Guide = {
   audience: "家庭休旅怎麼選",
   title: "家庭休旅怎麼選？先試家人、行李和停車位",
   description: "小家庭一定需要休旅車嗎？從安全座椅、嬰兒車、長輩上下車、後座舒適度到停車條件，用五個步驟縮小選擇。",
-  introduction: "常帶嬰兒車與行李，優先看 S-CROSS；想要四驅的家庭休旅，可從 VITARA 開始。接著用家人試坐、行李容量與車位空間，選出適合每天使用的車。",
+  introduction: "常帶嬰兒車與行李，優先看 S-Cross；想要四驅的家庭休旅，可從 Vitara 開始。接著用家人試坐、行李容量與車位空間，選出適合每天使用的車。",
   updatedAt: "2026-11-01", reviewedAt: "2026-09-11",
   sourceIds: ["swift", "vitara", "sCross", "jimny", "eVitara"],
   sourceNote: "試坐與比較清單為本站依用車需求整理；乘坐舒適度沒有統一排名，車型配置以台灣版本為準。",
@@ -601,19 +601,19 @@ const suvSelectionGuide: Guide = {
       paragraphs: [
         "乘坐、行李或車位有一項不合，就先排除。剩下的車再比較成交價、油電、保險、保養及輪胎費。"
       ],
-      link: { href: "/cars/vitara#vitara-vs-s-cross", label: "比較 VITARA 與 S-CROSS 的空間與四驅" },
+      link: { href: "/cars/vitara#vitara-vs-s-cross", label: "比較 Vitara 與 S-Cross 的空間與四驅" },
       action: "留下合用的，再比花費",
       points: [
         {
-          label: "VITARA、S-CROSS",
-          text: "S-CROSS 行李廂為 430–440 L（依椅背角度），VITARA 為 375 L；常帶嬰兒車與多件行李，可優先試 S-CROSS。"
+          label: "Vitara、S-Cross",
+          text: "S-Cross 行李廂為 430–440 L（依椅背角度），Vitara 為 375 L；常帶嬰兒車與多件行李，可優先試 S-Cross。"
         },
         {
           label: "Jimny",
           text: "三門車後座進出需要前座讓位；若經常接送後座乘客，優先比較有獨立後車門的車款。"
         },
         {
-          label: "e VITARA",
+          label: "eVitara",
           text: "有住家或公司充電位，可利用停車時間補電；主要靠公共站，則把繞路、充電與等候時間算進每週行程。"
         }
       ],
@@ -626,7 +626,7 @@ const maintenanceGuide: Guide = {
   category: "ownership",
   audience: "第一次保養怎麼準備",
   title: "第一次汽車保養怎麼準備？週期、工單與日常檢查",
-  description: "Suzuki 保養該看 5,000 還是 10,000 公里？學會核對台灣適用年式手冊與使用條件，再用匿名 SWIFT 歷史工單分清檢查、更換與費用。",
+  description: "Suzuki 保養該看 5,000 還是 10,000 公里？學會核對台灣適用年式手冊與使用條件，再用匿名 Swift 歷史工單分清檢查、更換與費用。",
   introduction: "保養單分成三類看：到期保養、故障維修、自選清潔。先看各項材料與工資，再決定要做哪些；輪胎、煞車等安全項目則依檢查結果處理。",
   updatedAt: "2026-11-01", reviewedAt: "2026-10-16",
   sourceIds: ["service", "suzukiAfterSales", "repairContract", "tirePressure", "swiftMaintenanceCase2023"],
@@ -705,9 +705,9 @@ const maintenanceGuide: Guide = {
         }
       ],
       details: {
-        title: "匿名工單實例：2023 年式 SWIFT，當次 5,090 元怎麼看？",
+        title: "匿名工單實例：2023 年式 Swift，當次 5,090 元怎麼看？",
         paragraphs: [
-          "車主於 2024-08-24 分享的歷史工單：2023 年式 SWIFT 1.2 輕油電，當時里程 10,000 公里。下列金額為該次支出。"
+          "車主於 2024-08-24 分享的歷史工單：2023 年式 Swift 1.2 輕油電，當時里程 10,000 公里。下列金額為該次支出。"
         ],
         points: [
           { label: "材料與工資：合計 5,090 元", text: "保養工資 1,200 元、機油 2,472 元、機油濾芯 370 元、洩油塞墊片 45 元、洩油螺絲 86 元、引擎空氣濾芯 917 元。" },
@@ -834,7 +834,7 @@ const powertrainGuide: Guide = {
           facts: [
             {
               label: "動力",
-              text: "回收電能輔助引擎，例如 SWIFT、VITARA、S-CROSS。"
+              text: "回收電能輔助引擎，例如 Swift、Vitara、S-Cross。"
             }
           ]
         },
@@ -854,7 +854,7 @@ const powertrainGuide: Guide = {
           facts: [
             {
               label: "動力",
-              text: "靠電池與馬達行駛，例如 e VITARA。"
+              text: "靠電池與馬達行駛，例如 eVitara。"
             }
           ]
         }
@@ -973,8 +973,8 @@ const powertrainGuide: Guide = {
     },
     {
       id: "charging", step: "安排充電", title: "家用慢充或公共快充，哪一種適合你的作息？",
-      paragraphs: ["e VITARA 的交流充電接頭為 Type 1，直流快充為 CCS1。官方開發階段室溫目標值：7 kW 交流充電從 10% 到 100% 約 9 小時；直流快充從 10% 到 80% 約 45 分鐘。"],
-      link: { href: "/cars/e-vitara#e-vitara-charging", label: "查 e VITARA 台灣充電接頭與準備事項" },
+      paragraphs: ["eVitara 的交流充電接頭為 Type 1，直流快充為 CCS1。官方開發階段室溫目標值：7 kW 交流充電從 10% 到 100% 約 9 小時；直流快充從 10% 到 80% 約 45 分鐘。"],
+      link: { href: "/cars/e-vitara#e-vitara-charging", label: "查 eVitara 台灣充電接頭與準備事項" },
       action: "實走一次平常的補電安排",
       options: [
         {

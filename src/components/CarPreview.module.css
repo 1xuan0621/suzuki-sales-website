@@ -12,7 +12,7 @@
   border: 0;
   padding: 12px;
   background: rgb(0 0 0 / 50%);
-  color: #333;
+  color: var(--color-ink);
   text-align: left;
 }
 
@@ -25,9 +25,9 @@
   width: 100%;
   max-width: 488px;
   padding: 16px;
-  border-radius: 18px;
-  background: white;
-  box-shadow: 0 26px 80px rgb(0 0 0 / 30%);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-modal);
 }
 
 .heading h2 {
@@ -35,6 +35,7 @@
   font-size: 24px;
   font-weight: 800;
   line-height: 32px;
+  color: var(--color-ink);
 }
 
 .priceRow {
@@ -43,13 +44,13 @@
   justify-content: space-between;
   gap: 8px;
   padding-right: 52px;
-  color: #555;
+  color: var(--color-ink-muted);
   font-size: 13px;
   line-height: 24px;
 }
 
-.price { color: #b9000e; font-size: 20px; font-weight: 800; white-space: nowrap; }
-.price span { color: #555; font-size: 12px; font-weight: 400; }
+.price { color: var(--color-brand); font-size: 20px; font-weight: 800; white-space: nowrap; }
+.price span { color: var(--color-ink-muted); font-size: 12px; font-weight: 400; }
 
 .close {
   position: absolute;
@@ -60,12 +61,12 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #f0f0f0;
-  color: #555;
+  background: var(--color-surface-muted);
+  color: var(--color-ink-body);
   font-size: 20px;
   cursor: pointer;
 }
-.close:hover { background: #e5e5e5; }
+.close:hover { background: var(--color-stroke); }
 
 .overview { display: grid; gap: 12px; min-width: 0; }
 .photo {
@@ -74,15 +75,15 @@
   height: auto;
   max-width: 100%;
   max-height: clamp(76px, calc(100dvh - 470px), 220px);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .specifications { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.specifications > div { border-radius: 10px; background: #f5f5f5; padding: 10px; }
-.specifications dt { color: #555; font-size: 12px; line-height: 18px; }
-.specifications dd { margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; font-weight: 600; line-height: 20px; }
-.audience { color: #555; font-size: 14px; line-height: 22px; }
-.audience strong { color: #333; }
+.specifications > div { border-radius: var(--radius-control); background: var(--color-surface-muted); padding: 10px; }
+.specifications dt { color: var(--color-ink-muted); font-size: 12px; line-height: 18px; }
+.specifications dd { margin-top: 2px; white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--color-ink); }
+.audience { color: var(--color-ink-body); font-size: 14px; line-height: 22px; }
+.audience strong { color: var(--color-ink); }
 
 .actions { display: flex; gap: 8px; }
 .detailLink { flex: 1; }
@@ -93,8 +94,8 @@
   gap: 8px;
   min-height: 44px;
   padding: 10px 12px;
-  border-radius: 10px;
-  background: #b9000e;
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
   color: white;
   font-size: 14px;
   font-weight: 700;
@@ -103,7 +104,7 @@
 }
 .modelLink { border: 1px solid #c8d1c2; background: #f3f5ef; color: #32442e; }
 .modelLink:hover { background: #e4eadf; }
-.detailLink:hover { background: #93000b; }
+.detailLink:hover { background: var(--color-brand-hover); }
 
 @media (min-width: 720px) {
   .card { max-width: 720px; gap: 16px; padding: 24px; }

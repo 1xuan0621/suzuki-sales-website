@@ -12,9 +12,9 @@ export const metadata = pageMetadata("/visit/beitou", showroom.title, showroom.d
 export default function VisitPage() {
   return <ContentShell label="台北北投到店資訊">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", ...breadcrumbSchema("/visit/beitou", "台北北投到店資訊") }) }} />
-    <p className="mb-2 text-xs font-bold tracking-wide text-[#b9000e]">台北賞車 · 先預約再出發</p>
-    <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl">SUZUKI 台北到店賞車與試乘</h1>
-    <p className="mt-5 max-w-3xl text-[15px] leading-8 text-[#555]">在凱騰鈴木北投所賞車與試乘，現場提供免費停車位。外縣市買家也可先透過 LINE 詢價、討論車款與交車安排。</p>
+    <p className="mb-2 text-xs font-bold tracking-wide text-brand">台北賞車 · 先預約再出發</p>
+    <h1 className="max-w-4xl text-4xl font-black leading-tight text-ink sm:text-5xl">SUZUKI 台北到店賞車與試乘</h1>
+    <p className="mt-5 max-w-3xl text-[15px] leading-8 text-ink-body">在凱騰鈴木北投所賞車與試乘，現場提供免費停車位。外縣市買家也可先透過 LINE 詢價、討論車款與交車安排。</p>
     <div className="mt-6"><ContactLinks entry="visit" /></div>
     <div className={styles.cards}>
       <section>
@@ -27,7 +27,7 @@ export default function VisitPage() {
             <address className="not-italic">{showroom.address}</address>
             <p><strong>展示間電話：</strong><a data-entry="visit" href={showroom.phoneHref} className="underline underline-offset-4">{showroom.phone}</a></p>
           </div>
-          <div><p className="font-bold">營業時間</p>{showroom.hours.map((hours) => <p key={hours}>{hours}</p>)}</div>
+          <div><p className="font-bold text-ink">營業時間</p>{showroom.hours.map((hours) => <p key={hours}>{hours}</p>)}</div>
         </div>
       </section>
       <section>
@@ -41,7 +41,7 @@ export default function VisitPage() {
     </div>
     <ArticleSection title="交通與停車怎麼安排">
       <div className="grid items-start gap-6 lg:grid-cols-2">
-        <figure className="overflow-hidden rounded-xl border border-[#e5e5e5] bg-[#f5f5f5]">
+        <figure className="overflow-hidden rounded-control border border-stroke bg-surface-muted">
           <Image
             src="/images/beitou-exterior-entrance.jpg"
             alt="SUZUKI 北投所正面，凱騰鈴木北投招牌與右側入口門牌337"
@@ -60,13 +60,13 @@ export default function VisitPage() {
     <ArticleSection title="搭公車與捷運轉乘怎麼到店">
       <p>{showroom.transit.bus}</p>
       <div className="grid gap-4 sm:grid-cols-2">
-        {showroom.transit.connections.map((connection) => <div key={connection.title} className="rounded-xl border border-[#e5e5e5] bg-[#fafafa] p-5">
-          <h3 className="mb-2 font-bold text-[#222]">{connection.title}</h3>
+        {showroom.transit.connections.map((connection) => <div key={connection.title} className="rounded-control border border-stroke bg-page p-5">
+          <h3 className="mb-2 font-bold text-ink">{connection.title}</h3>
           <p>{connection.description}</p>
-          <a href={connection.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[#b9000e] underline underline-offset-4">{connection.linkLabel} ↗</a>
+          <a href={connection.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-brand underline underline-offset-4 hover:text-brand-hover">{connection.linkLabel} ↗</a>
         </div>)}
       </div>
-      <a data-entry="visit" href={showroom.transit.walkingUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl bg-[#e60012] px-5 py-2 font-bold text-white no-underline">下車後開啟步行導航</a>
+      <a data-entry="visit" href={showroom.transit.walkingUrl} target="_blank" rel="noopener noreferrer" className="inline-block rounded-control bg-brand px-5 py-2.5 font-bold text-white no-underline transition-colors hover:bg-brand-hover">下車後開啟步行導航</a>
       <p>{showroom.transit.note}</p>
     </ArticleSection>
     <ArticleSection title="預約與到店流程">
@@ -77,8 +77,8 @@ export default function VisitPage() {
       </ol>
     </ArticleSection>
     <ArticleSection title="出發前先了解車款">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{cars.map((car) => <Link key={car.id} href={`/cars/${car.id}`} className="rounded-xl border border-[#ddd] px-4 py-3 font-bold text-[#b9000e] no-underline hover:bg-red-50">SUZUKI {car.name} →</Link>)}</div>
-      <Link href="/guides/first-car#paperwork" className="inline-block text-[#b9000e] underline underline-offset-4">外縣市客戶：購車與交車流程指南</Link>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{cars.map((car) => <Link key={car.id} href={`/cars/${car.id}`} className="rounded-control border border-stroke px-4 py-3 font-bold text-brand no-underline transition-colors hover:border-brand-stroke hover:bg-brand-soft">SUZUKI {car.name} →</Link>)}</div>
+      <Link href="/guides/first-car#paperwork" className="inline-block text-brand underline underline-offset-4 hover:text-brand-hover">外縣市客戶：購車與交車流程指南</Link>
     </ArticleSection>
     <ReferenceDetails className="mt-6">
       <a href={showroom.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">台灣 Suzuki／凱騰鈴木官方據點資料</a>

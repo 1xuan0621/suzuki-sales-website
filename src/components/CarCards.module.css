@@ -13,10 +13,18 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #d9ddda;
-  border-radius: 12px;
-  background: white;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   scroll-margin-top: 1rem;
+  transition: box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.card:hover {
+  border-color: var(--color-brand-stroke);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .photo {
@@ -32,7 +40,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 10px 12px;
 }
 
 .name,
@@ -45,23 +53,43 @@
   font-size: 1.125rem;
   font-weight: 750;
   line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.arrow {
+  color: var(--color-ink-muted);
+  font-size: 0.9em;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.card:hover .arrow {
+  color: var(--color-brand);
+  transform: translateX(3px);
 }
 
 .name a::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 
 .name a:focus-visible::after {
-  outline: 2px solid #b9000e;
+  outline: 2px solid var(--color-brand);
   outline-offset: -3px;
 }
 
 .price {
   margin-top: 2px;
-  color: #a9000d;
+  color: var(--color-brand);
   font-size: .875rem;
   font-weight: 650;
   line-height: 1.25;

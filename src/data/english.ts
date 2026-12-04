@@ -13,8 +13,8 @@ export const englishCars: Record<CarId, {
     description: "A Japan-built compact car with a 1.2L mild-hybrid engine. Explore Taiwan pricing, everyday space and a test drive in Beitou, Taipei.",
     highlights: ["24.5 km/L official fuel economy", "Imported from Japan", "1,480 mm vehicle height"],
     considerations: [
-      "SWIFT has a 265 L boot with the rear seats upright, expanding to 579 L when folded. For family trips with a stroller and luggage, compare S-CROSS's 430–440 L boot, depending on rear seatback angle.",
-      "SWIFT measures 3,860 × 1,735 × 1,480 mm and weighs 945 kg unladen, with a 4.8 m turning radius. A 1,550 mm parking height limit leaves 70 mm above the body; mechanical bays also need matching length, width, load and wheel-track limits.",
+      "Swift has a 265 L boot with the rear seats upright, expanding to 579 L when folded. For family trips with a stroller and luggage, compare S-Cross's 430–440 L boot, depending on rear seatback angle.",
+      "Swift measures 3,860 × 1,735 × 1,480 mm and weighs 945 kg unladen, with a 4.8 m turning radius. A 1,550 mm parking height limit leaves 70 mm above the body; mechanical bays also need matching length, width, load and wheel-track limits.",
       "To track your own fuel use, divide kilometres driven between full tanks by litres refilled.",
     ],
   },
@@ -25,12 +25,12 @@ export const englishCars: Record<CarId, {
     considerations: [
       "Jimny is a three-door, four-seat model measuring 3,650 × 1,645 × 1,705 mm. Its short body suits city parking, while rear passengers enter through the front doors.",
       "Four-wheel drive does not guarantee safe passage on every surface. Follow the owner's manual for drive modes and operating conditions.",
-      "For regular trips with three or four people and luggage, start with the five-door VITARA or S-CROSS. Jimny is easier to use for one or two people, with the rear seats available for extra luggage space.",
+      "For regular trips with three or four people and luggage, start with the five-door Vitara or S-Cross. Jimny is easier to use for one or two people, with the rear seats available for extra luggage space.",
     ],
   },
   "e-vitara": {
     subtitle: "All-electric SUV",
-    description: "Compare Taiwan's e VITARA 2WD and ALLGRIP-e versions, prices, charging connections and official range figures before arranging a Taipei test drive.",
+    description: "Compare Taiwan's eVitara 2WD and ALLGRIP-e versions, prices, charging connections and official range figures before arranging a Taipei test drive.",
     highlights: ["All-electric drive", "2WD: 516 km NEDC range", "ALLGRIP-e all-wheel drive option"],
     considerations: [
       "Use Type 1 (J1772) for AC charging and CCS1 for DC charging. Official development-stage targets at room temperature are about 9 hours from 10% to 100% at 7 kW AC, or 45 minutes from 10% to 80% with DC fast charging.",
@@ -40,21 +40,21 @@ export const englishCars: Record<CarId, {
   },
   vitara: {
     subtitle: "Mild-hybrid SUV",
-    description: "A 1.4L turbo mild-hybrid SUV with ALLGRIP four-wheel drive. Compare Taiwan pricing, everyday space and your driving needs with S-CROSS.",
+    description: "A 1.4L turbo mild-hybrid SUV with ALLGRIP four-wheel drive. Compare Taiwan pricing, everyday space and your driving needs with S-Cross.",
     highlights: ["ALLGRIP four-wheel drive", "1.4L BOOSTERJET", "48V mild hybrid"],
     considerations: [
-      "Choose VITARA when four-wheel drive matters to your routes. ALLGRIP offers Auto, Sport, Snow and Lock modes; the 1.4L turbo and 48V mild hybrid use petrol without external charging.",
+      "Choose Vitara when four-wheel drive matters to your routes. ALLGRIP offers Auto, Sport, Snow and Lock modes; the 1.4L turbo and 48V mild hybrid use petrol without external charging.",
       "Tyres, road conditions and driver inputs still limit grip. Four-wheel drive is not a guarantee of access on every road.",
-      "VITARA has 375 L of boot space with the rear seats upright. If family luggage takes priority over four-wheel drive, compare S-CROSS's 430–440 L boot, depending on rear seatback angle.",
+      "Vitara has 375 L of boot space with the rear seats upright. If family luggage takes priority over four-wheel drive, compare S-Cross's 430–440 L boot, depending on rear seatback angle.",
     ],
   },
   "s-cross": {
     subtitle: "Family crossover",
-    description: "A front-wheel-drive crossover with a 48V mild-hybrid engine and a 440 L boot. Explore Taiwan pricing and compare family space with VITARA.",
+    description: "A front-wheel-drive crossover with a 48V mild-hybrid engine and a 440 L boot. Explore Taiwan pricing and compare family space with Vitara.",
     highlights: ["440 L boot", "48V mild hybrid", "6 SRS airbags"],
     considerations: [
-      "S-CROSS provides 430–440 L of boot space with the rear seats upright, depending on backrest angle, or up to 1,230 L when folded. Use the upright-seat figure when planning trips with passengers and luggage together.",
-      "Taiwan's S-CROSS uses front-wheel drive and a 1.4L turbo with a 48V mild hybrid. Choose it for family road trips without charging stops; choose VITARA if you also need ALLGRIP four-wheel drive.",
+      "S-Cross provides 430–440 L of boot space with the rear seats upright, depending on backrest angle, or up to 1,230 L when folded. Use the upright-seat figure when planning trips with passengers and luggage together.",
+      "Taiwan's S-Cross uses front-wheel drive and a 1.4L turbo with a 48V mild hybrid. Choose it for family road trips without charging stops; choose Vitara if you also need ALLGRIP four-wheel drive.",
       "Driver assistance has operating limits. The driver must continue to pay attention to the road and remain in control.",
     ],
   },
@@ -63,7 +63,7 @@ export const englishCars: Record<CarId, {
     description: "A practical work truck with a 915 kg payload and a three-side-opening cargo bed. Check Taiwan pricing and suitability for your daily loading needs.",
     highlights: ["915 kg payload", "Three-side-opening cargo bed", "1.5L petrol engine"],
     considerations: [
-      "CARRY's cargo bed is 2,565 × 1,660 mm, with a 915 kg payload. Start with cargo dimensions for bulky goods and total weight for dense loads; include fitted equipment in your loading plan.",
+      "Carry's cargo bed is 2,565 × 1,660 mm, with a 915 kg payload. Start with cargo dimensions for bulky goods and total weight for dense loads; include fitted equipment in your loading plan.",
       "The bed sits 750 mm above the ground and opens on three sides, making it easier to load from the rear or either side. Plan the stacking layout around your usual goods and loading method.",
       "For work use, budget for the vehicle, financing and fitted equipment, including any cargo box.",
     ],
@@ -72,7 +72,7 @@ export const englishCars: Record<CarId, {
 
 export const englishCarDetails: Record<CarId, { introduction: string; testDrive: string[] }> = {
   swift: {
-    introduction: "A compact 1.2L mild-hybrid hatchback for city commuting and easier parking. SWIFT uses petrol and needs no external charging.",
+    introduction: "A compact 1.2L mild-hybrid hatchback for city commuting and easier parking. Swift uses petrol and needs no external charging.",
     testDrive: [
       "Tell the advisor your preferred date and usual commute to plan a useful test-drive route.",
       "Notice acceleration, stop-start operation, braking and parking visibility on the agreed route.",
@@ -100,11 +100,11 @@ export const englishCarDetails: Record<CarId, { introduction: string; testDrive:
     testDrive: [
       "Experience acceleration, steering and parking visibility on an agreed route.",
       "Have your family try the seats, then check the boot opening against the dimensions of your usual luggage.",
-      "Ask about ALLGRIP modes and their limits, and compare the ride with S-CROSS.",
+      "Ask about ALLGRIP modes and their limits, and compare the ride with S-Cross.",
     ],
   },
   "s-cross": {
-    introduction: "S-CROSS is a front-wheel-drive mild-hybrid SUV for family trips. Its boot holds 430–440 L with the rear seats in use, depending on backrest angle; no external charging is needed.",
+    introduction: "S-Cross is a front-wheel-drive mild-hybrid SUV for family trips. Its boot holds 430–440 L with the rear seats in use, depending on backrest angle; no external charging is needed.",
     testDrive: [
       "Try the front and rear seats together, including access, storage and air conditioning.",
       "Check parking visibility and ask the advisor to demonstrate relevant assistance features.",
@@ -112,7 +112,7 @@ export const englishCarDetails: Record<CarId, { introduction: string; testDrive:
     ],
   },
   carry: {
-    introduction: "CARRY is a work truck with a 915 kg payload and a cargo bed that opens on three sides. The 2,565 × 1,660 mm bed makes it easy to plan space for tools and goods.",
+    introduction: "Carry is a work truck with a 915 kg payload and a cargo bed that opens on three sides. The 2,565 × 1,660 mm bed makes it easy to plan space for tools and goods.",
     testDrive: [
       "Share cargo dimensions, weight and loading methods before arranging a visit.",
       "Try getting in and out of the cab and check the position of everyday controls.",
@@ -192,7 +192,7 @@ export const englishFaqs = [
   {
     id: "hybrid-plug",
     question: "Which of these cars need external charging?",
-    answer: "SWIFT, VITARA and S-CROSS use petrol and need no external charging. The all-electric e VITARA uses Type 1 (J1772) AC charging or CCS1 DC fast charging.",
+    answer: "Swift, Vitara and S-Cross use petrol and need no external charging. The all-electric eVitara uses Type 1 (J1772) AC charging or CCS1 DC fast charging.",
   },
   {
     id: "showroom-parking",

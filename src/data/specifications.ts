@@ -162,8 +162,9 @@ const specifications: Record<CarId, {
   },
   swift: {
     facts: {
-      // Taiwan Suzuki SWIFT specification sheet p. 2, reviewed 2026-11-01:
+      // Taiwan Suzuki Swift specification sheet p. 2, reviewed 2026-12-04:
       // https://www.taiwansuzuki.com.tw/uploads/car_list/178781313014.pdf
+      driveSystem: "2WD",
       seats: 5,
       engineLitres: 1.2,
       hybridVolts: 12,

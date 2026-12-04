@@ -16,9 +16,9 @@ export interface OwnerExperience {
 // Third-party accounts are summarized in the third person, not presented as dealer experience.
 export const ownerExperiences: Partial<Record<CarId, OwnerExperience>> = {
   swift: {
-    title: "通勤與雙人出遊，SWIFT 車主怎麼說？",
-    context: "2024 年購入第四代 SWIFT · 使用 3 個月、3,600 公里",
-    summary: "這位車主以通勤與雙人出遊為主，累積市區、國道和山路經驗後，喜歡 SWIFT 的操控、駕駛視野與輔助系統，也滿意油耗表現；部分路面的胎噪、風切聲與硬塑膠內裝，則是他提到的取捨。",
+    title: "通勤與雙人出遊，Swift 車主怎麼說？",
+    context: "2024 年購入第四代 Swift · 使用 3 個月、3,600 公里",
+    summary: "這位車主以通勤與雙人出遊為主，累積市區、國道和山路經驗後，喜歡 Swift 的操控、駕駛視野與輔助系統，也滿意油耗表現；部分路面的胎噪、風切聲與硬塑膠內裝，則是他提到的取捨。",
     source: {
       name: "Mobile01",
       author: "DeNASTARS",
@@ -40,8 +40,8 @@ export const ownerExperiences: Partial<Record<CarId, OwnerExperience>> = {
     },
   },
   vitara: {
-    title: "四驅與日常空間，VITARA 一年車主心得",
-    context: "VITARA Hybrid ALLGRIP · 2025 年發表的一年使用心得",
+    title: "四驅與日常空間，Vitara 一年車主心得",
+    context: "Vitara Hybrid ALLGRIP · 2025 年發表的一年使用心得",
     summary: "作者以四驅與 6AT 為選車重點，使用一年後認為空間符合需求，也能接受隔音表現；硬塑膠內裝則是家人注意到的取捨。他也記錄了自己的車在約 3,000 公里時搖臂蓋滲油、由原廠保固更換的經過。看車時，可把內裝、乘坐感受與保養安排一起納入考量。",
     source: {
       name: "Mobile01",
@@ -52,8 +52,8 @@ export const ownerExperiences: Partial<Record<CarId, OwnerExperience>> = {
     },
   },
   carry: {
-    title: "工作載貨選 CARRY，駕駛空間也要一起看",
-    context: "2024 年領牌 CARRY · 2025 年公開購車心得",
+    title: "工作載貨選 Carry，駕駛空間也要一起看",
+    context: "2024 年領牌 Carry · 2025 年公開購車心得",
     summary: "作者肯定引擎運轉的平順感，也提到駕駛室及置物空間有限。若工作需要載長型材料，可把常載貨物的長寬高、上下貨動線與固定方式一起列入賞車清單，也試試駕駛坐姿與隨身工具的放置位置。",
     source: {
       name: "PTT car 板",

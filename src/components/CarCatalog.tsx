@@ -25,8 +25,8 @@ export default function CarCatalog({ locale = "zh-TW" }: { locale?: SiteLocale }
   return <LocalizedShell locale={locale} label={label} compactBodyClassName={styles.catalogBody}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
     <header className="mb-3 flex items-baseline justify-between gap-2 sm:mb-4">
-      <h1 className="text-[clamp(1.25rem,3.5vw,2rem)] font-black leading-tight">SUZUKI {label}</h1>
-        {chinese && <Link href="/#loan-calculator" className="shrink-0 whitespace-nowrap py-1 text-xs font-bold text-[#a9000d] underline underline-offset-4 sm:text-sm">貸款試算 →</Link>}
+      <h1 className="text-[clamp(1.25rem,3.5vw,2rem)] font-black leading-tight text-ink">SUZUKI {label}</h1>
+        {chinese && <Link href="/#loan-calculator" className="shrink-0 whitespace-nowrap py-1 text-xs font-bold text-brand underline underline-offset-4 hover:text-brand-hover sm:text-sm">貸款試算 →</Link>}
     </header>
     <CarCards locale={locale} />
   </LocalizedShell>;

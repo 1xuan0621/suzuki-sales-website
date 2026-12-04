@@ -19,7 +19,7 @@ export const dealer = {
   line: "ke030",
   email: "",
   location: "凱騰鈴木 Suzuki 北投所｜台北市北投區承德路六段337號",
-  brandColor: "#e60012",
+  brandColor: "#e30016",
 } as const;
 
 export interface ColorOption {
@@ -61,7 +61,7 @@ export function getCar(id: string | null | undefined) {
 export const cars: Car[] = [
   {
     id: "e-vitara",
-    name: "e VITARA",
+    name: "eVitara",
     cardName: "eVitara",
     subtitle: "純電休旅",
     description: "純電休旅，前驅／四驅雙版本",
@@ -97,7 +97,7 @@ export const cars: Car[] = [
   },
   {
     id: "swift",
-    name: "SWIFT",
+    name: "Swift",
     cardName: "Swift",
     subtitle: "靈活小車",
     description: "日本進口，輕油電小車",
@@ -112,8 +112,8 @@ export const cars: Car[] = [
       promotion: {
         ...decemberCampaign,
         sourceUrl: "https://www.taiwansuzuki.com.tw/news/707",
-        summary: "完成 SWIFT 試乘贈「POYA 寶雅好禮即享券」150 元及「TAIWAN SUZUKI 胖才可愛兜風趣」LINE 貼圖；活動期間完成領牌另贈丙式車體險（須審核）。",
-        terms: "試乘禮須於活動期間內至展間完成 SWIFT 試乘並填寫完整客戶資料，贈品數量有限，送完為止；寶雅即享券限指定通路使用，不得折換現金或與其他優惠併用。領牌贈丙式車體險須於 2026/12/31 前完成領牌，經銷商及配合保險公司保有審核權利；不適用租賃、營業、政府機關及專案批／標購車輛。詳細資格依官方活動辦法。",
+        summary: "完成 Swift 試乘贈「POYA 寶雅好禮即享券」150 元及「TAIWAN SUZUKI 胖才可愛兜風趣」LINE 貼圖；活動期間完成領牌另贈丙式車體險（須審核）。",
+        terms: "試乘禮須於活動期間內至展間完成 Swift 試乘並填寫完整客戶資料，贈品數量有限，送完為止；寶雅即享券限指定通路使用，不得折換現金或與其他優惠併用。領牌贈丙式車體險須於 2026/12/31 前完成領牌，經銷商及配合保險公司保有審核權利；不適用租賃、營業、政府機關及專案批／標購車輛。詳細資格依官方活動辦法。",
       },
       images: ["swift", "swift-rear", "swift-int"],
       imageLabels: ["城市行駛外觀", "後側行駛外觀", "駕駛座與中控台"],
@@ -129,7 +129,7 @@ export const cars: Car[] = [
   },
   {
     id: "jimny",
-    name: "Jimny 2026",
+    name: "Jimny",
     cardName: "Jimny",
     subtitle: "硬派越野",
     description: "經典越野，升級主動安全",
@@ -162,7 +162,7 @@ export const cars: Car[] = [
   },
   {
     id: "vitara",
-    name: "VITARA",
+    name: "Vitara",
     cardName: "Vitara",
     subtitle: "都會休旅",
     description: "ALLGRIP 四驅，渦輪動力",
@@ -195,7 +195,7 @@ export const cars: Car[] = [
   },
   {
     id: "s-cross",
-    name: "S-CROSS",
+    name: "S-Cross",
     cardName: "S-Cross",
     subtitle: "跨界休旅",
     description: "48V 輕油電，寬敞行李廂",
@@ -225,14 +225,14 @@ export const cars: Car[] = [
   },
   {
     id: "carry",
-    name: "CARRY",
+    name: "Carry",
     cardName: "Carry",
     subtitle: "商用貨車",
     description: "頭家首選，載重 915kg",
     price: "49.9 萬起",
     highlights: ["載重 915kg", "1.5L 引擎", "三邊開啟貨台"],
     detail: {
-      tagline: "拼大生意，就選 CARRY",
+      tagline: "拼大生意，就選 Carry",
       specs: getCarSpecifications("carry"),
       whoFor: "創業頭家、自營商、物流運輸業者",
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/carry",

@@ -219,7 +219,7 @@ export function getCarComparisonRows(cars: Car[], locale: SiteLocale): { summary
       if (car.id === "e-vitara") return [interpolate(text.electricFrontDrive, car), interpolate(text.electricAllWheelDrive, car)];
       if (car.id === "vitara") return [interpolate(text.allWheelDrive, car)];
       if (car.id === "jimny") return [interpolate(text.partTimeDrive, car), interpolate("{driveModes}", car)];
-      if (car.id === "s-cross") return [interpolate(text.frontWheelDrive, car)];
+      if (car.id === "swift" || car.id === "s-cross") return [interpolate(text.frontWheelDrive, car)];
       if (car.id === "carry") return [interpolate(text.rearWheelDrive, car)];
       return missing;
     }),

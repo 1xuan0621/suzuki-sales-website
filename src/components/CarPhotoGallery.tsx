@@ -143,13 +143,13 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
 
   return (
     <>
-      <div className="relative aspect-video max-h-[36dvh] w-full flex-shrink-0 bg-[#f1f1f1] text-[#666]">
+      <div className="relative aspect-video max-h-[36dvh] w-full flex-shrink-0 bg-surface-muted text-ink-muted">
         <button
           type="button"
           aria-label={`放大 ${car.name} ${label}`}
           aria-haspopup="dialog"
           aria-disabled={failed}
-          className="absolute inset-0 cursor-zoom-in touch-pan-y touch-pinch-zoom focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#e60012]"
+          className="absolute inset-0 cursor-zoom-in touch-pan-y touch-pinch-zoom focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand"
           {...gestureHandlers}
           onClick={(event) => {
             if (suppressClick.current && event.detail !== 0) {
@@ -166,10 +166,10 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
         </button>
         {navigation(false)}
       </div>
-      <div className="flex h-12 shrink-0 items-center gap-3 border-b border-[#eee] bg-[#fafafa] px-5 sm:px-6">
-        <h3 className="shrink-0 whitespace-nowrap text-lg font-bold text-[#333]">{car.name}</h3>
-        <p className="min-w-0 flex-1 truncate text-xs text-[#666]">{car.subtitle}</p>
-        <p aria-live="polite" aria-atomic="true" className="shrink-0 whitespace-nowrap text-xs tabular-nums text-[#666]">
+      <div className="flex h-12 shrink-0 items-center gap-3 border-t border-stroke bg-surface px-5 sm:px-6">
+        <h3 className="shrink-0 whitespace-nowrap text-lg font-bold text-ink">{car.name}</h3>
+        <p className="min-w-0 flex-1 truncate text-xs text-ink-muted">{car.subtitle}</p>
+        <p aria-live="polite" aria-atomic="true" className="shrink-0 whitespace-nowrap text-xs tabular-nums text-ink-muted">
           <span className="sr-only">{label} · </span>{index + 1} / {images.length}
         </p>
       </div>

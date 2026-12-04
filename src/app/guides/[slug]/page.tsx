@@ -27,67 +27,67 @@ export default async function GuidePage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(guideSchema(guide)) }} />
     <article data-entry="guide" className="mx-auto max-w-5xl">
       <header className="mx-auto max-w-3xl">
-        <p className="mb-2 text-xs font-bold tracking-wide text-[#777]">{guide.audience}</p>
-        <h1 className="text-balance text-3xl font-black leading-snug sm:text-4xl">{guide.title}</h1>
-        {guide.emergency ? <section id="accident-summary" tabIndex={-1} aria-labelledby="accident-summary-heading" className="mt-6 scroll-mt-6 rounded-2xl border border-[#e6c5c5] bg-[#fff5f3] p-4 sm:p-6">
-          <h2 id="accident-summary-heading" className="text-xl font-bold text-[#9c0011]">現場速查｜人身安全優先</h2>
-          <p className="mt-2 text-sm leading-7 text-[#5c4242]">{guide.introduction}</p>
+        <p className="mb-2 text-xs font-bold tracking-wide text-ink-muted">{guide.audience}</p>
+        <h1 className="text-balance text-3xl font-black leading-snug text-ink sm:text-4xl">{guide.title}</h1>
+        {guide.emergency ? <section id="accident-summary" tabIndex={-1} aria-labelledby="accident-summary-heading" className="mt-6 scroll-mt-6 rounded-card border border-brand-stroke bg-brand-soft p-4 shadow-card sm:p-6">
+          <h2 id="accident-summary-heading" className="text-xl font-bold text-brand-hover">現場速查｜人身安全優先</h2>
+          <p className="mt-2 text-sm leading-7 text-ink-body">{guide.introduction}</p>
           <div aria-label="緊急救援電話" className="mt-4 grid max-w-sm grid-cols-2 gap-3">
-            <a href="tel:119" className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#b9000e] px-3 py-3 text-base font-bold text-white no-underline transition-colors hover:bg-[#93000b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#252525]">119 救護</a>
-            <a href="tel:110" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#b9000e] bg-white px-3 py-3 text-base font-bold text-[#9c0011] no-underline transition-colors hover:bg-[#fce7e4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#252525]">110 報警</a>
+            <a href="tel:119" className="inline-flex min-h-12 items-center justify-center rounded-control bg-brand px-3 py-3 text-base font-bold text-white no-underline transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">119 救護</a>
+            <a href="tel:110" className="inline-flex min-h-12 items-center justify-center rounded-control border border-brand bg-surface px-3 py-3 text-base font-bold text-brand no-underline transition-colors hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">110 報警</a>
           </div>
-          <a href="#guide-contact" className="mt-2 inline-flex min-h-11 items-center py-2 text-sm font-bold text-[#9c0011] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#252525]">不知道怎麼辦？聯絡鈺漣 ↓</a>
+          <a href="#guide-contact" className="mt-2 inline-flex min-h-11 items-center py-2 text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">不知道怎麼辦？聯絡鈺漣 ↓</a>
           <ol className="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-5">
             {guide.emergency.steps.map((point, index) => <li key={point.label} className="flex items-start gap-3">
-              <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-[#b9000e] text-xs font-bold tabular-nums text-white">{index + 1}</span>
-              <div><h3 className="text-base font-bold leading-6 text-[#442d2d]">{point.label}</h3><p className="mt-1 text-sm leading-6 text-[#5c4242]">{point.text}</p></div>
+              <span aria-hidden="true" className="grid size-6 shrink-0 place-items-center rounded-full bg-brand text-xs font-bold tabular-nums text-white">{index + 1}</span>
+              <div><h3 className="text-base font-bold leading-6 text-ink">{point.label}</h3><p className="mt-1 text-sm leading-6 text-ink-body">{point.text}</p></div>
             </li>)}
           </ol>
-          <p className="mt-4 border-t border-[#e6c5c5] pt-3 text-sm leading-6 text-[#714747]">{guide.emergency.notice}</p>
-        </section> : <div className="mt-6 border-l-4 border-[#b9000e] pl-4">
-          <p className="text-xs font-bold text-[#b9000e]">先看重點</p>
-          <p className="mt-2 text-base font-medium leading-8 text-[#333]">{guide.introduction}</p>
+          <p className="mt-4 border-t border-brand-stroke pt-3 text-sm leading-6 text-ink-muted">{guide.emergency.notice}</p>
+        </section> : <div className="mt-6 border-l-4 border-brand pl-4">
+          <p className="text-xs font-bold text-brand">先看重點</p>
+          <p className="mt-2 text-base font-medium leading-8 text-ink">{guide.introduction}</p>
         </div>}
-        <div id="guide-contact" tabIndex={-1} className={guide.emergency ? "mt-5 scroll-mt-6 rounded-2xl border border-[#ddd] bg-white p-4 sm:p-6" : "mt-5 scroll-mt-6"}>
-          {guide.emergency && <h2 className="mb-4 text-lg font-bold">出險與回廠協助</h2>}
+        <div id="guide-contact" tabIndex={-1} className={guide.emergency ? "mt-5 scroll-mt-6 rounded-card border border-stroke bg-surface p-4 shadow-card sm:p-6" : "mt-5 scroll-mt-6"}>
+          {guide.emergency && <h2 className="mb-4 text-lg font-bold text-ink">出險與回廠協助</h2>}
           <ContactLinks entry="guide" />
         </div>
       </header>
-      <section aria-labelledby="article-flow-heading" className="mx-auto mt-8 rounded-2xl border border-[#e5dcd5] bg-[#f5f1ed] p-4 sm:p-6">
-        <h2 id="article-flow-heading" className="text-lg font-bold">本文目錄</h2>
+      <section aria-labelledby="article-flow-heading" className="mx-auto mt-8 rounded-card border border-stroke bg-surface-muted p-4 sm:p-6">
+        <h2 id="article-flow-heading" className="text-lg font-bold text-ink">本文目錄</h2>
         <GuideFlow sections={guide.sections} label={guide.emergency ? "用車狀況與處理重點" : guide.category === "insurance" ? "投保需求與保障差異" : guide.category === "process" ? "購車流程" : "指南閱讀重點"} />
       </section>
-      <div className="mx-auto mt-3 max-w-3xl divide-y divide-[#ddd]">
+      <div className="mx-auto mt-3 max-w-3xl divide-y divide-stroke">
         {guide.sections.map((section, index) => <section id={section.id} key={section.id} className="scroll-mt-6 py-9 sm:py-11">
-          <h2 className="flex items-start gap-3 text-xl font-bold leading-8 sm:text-2xl"><span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-[#b9000e] text-sm tabular-nums text-white">{index + 1}</span>{section.title}</h2>
-          {section.paragraphs.length > 0 && <div className="mt-4 space-y-3 text-base leading-8 text-[#4b4b4b]">
+          <h2 className="flex items-start gap-3 text-xl font-bold leading-8 text-ink sm:text-2xl"><span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-brand text-sm tabular-nums text-white">{index + 1}</span>{section.title}</h2>
+          {section.paragraphs.length > 0 && <div className="mt-4 space-y-3 text-base leading-8 text-ink-body">
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>}
           {section.comparison && <div className="mt-5"><GuideComparison comparison={section.comparison} /></div>}
           {section.options && <div className="mt-5"><GuideOptions options={section.options} /></div>}
           {section.points && <div className="mt-5"><GuideChecklist points={section.points} /></div>}
           {section.calculation && <div className="mt-6"><GuideWorkedExample example={section.calculation} /></div>}
-          {section.note && <p className="mt-5 border-l-2 border-[#d8d2cc] pl-4 text-sm leading-7 text-[#665c56]">{section.note}</p>}
-          {section.details && <details className="mt-5 rounded-xl border border-[#ddd] bg-white px-4 sm:px-5">
-            <summary className="cursor-pointer py-4 text-sm font-bold leading-7 text-[#444]">{section.details.title}</summary>
-            <div className="space-y-3 border-t border-[#eee] py-4 text-[15px] leading-7 text-[#555]">
+          {section.note && <p className="mt-5 border-l-2 border-stroke-strong pl-4 text-sm leading-7 text-ink-muted">{section.note}</p>}
+          {section.details && <details className="mt-5 rounded-card border border-stroke bg-surface px-4 shadow-card sm:px-5">
+            <summary className="cursor-pointer py-4 text-sm font-bold leading-7 text-ink">{section.details.title}</summary>
+            <div className="space-y-3 border-t border-stroke py-4 text-[15px] leading-7 text-ink-body">
               {section.details.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.details.points && <GuideChecklist points={section.details.points} />}
             </div>
           </details>}
-          {section.link && <Link href={section.link.href} className="mt-5 inline-block text-sm font-medium text-[#b9000e] underline underline-offset-4">{section.link.label} →</Link>}
+          {section.link && <Link href={section.link.href} className="mt-5 inline-block text-sm font-medium text-brand underline underline-offset-4 hover:text-brand-hover">{section.link.label} →</Link>}
         </section>)}
       </div>
-      <footer className="mx-auto max-w-3xl border-t border-[#ddd] pt-6">
+      <footer className="mx-auto max-w-3xl border-t border-stroke pt-6">
         {relatedCars.length > 0 && <section aria-labelledby="related-cars-heading" className="mb-6">
-          <h2 id="related-cars-heading" className="text-base font-bold">延伸了解文中車款</h2>
-          <ul className="mt-3 space-y-3 text-sm font-bold text-[#b9000e]">
-            {relatedCars.map((car) => <li key={car.id}><Link href={`/cars/${car.id}`} className="underline underline-offset-4">SUZUKI {car.name}：價格、規格與試乘重點 →</Link></li>)}
+          <h2 id="related-cars-heading" className="text-base font-bold text-ink">延伸了解文中車款</h2>
+          <ul className="mt-3 space-y-3 text-sm font-bold text-brand">
+            {relatedCars.map((car) => <li key={car.id}><Link href={`/cars/${car.id}`} className="underline underline-offset-4 hover:text-brand-hover">SUZUKI {car.name}：價格、規格與試乘重點 →</Link></li>)}
           </ul>
         </section>}
-        <div className="flex flex-wrap gap-x-7 gap-y-4 text-sm font-bold text-[#555]">
-          <Link href="/faq" className="underline underline-offset-4">還有疑問？查看常見 QA →</Link>
-          {relatedGuides.map((related) => <Link key={related.slug} href={`/guides/${related.slug}`} className="underline underline-offset-4">{related.audience} →</Link>)}
+        <div className="flex flex-wrap gap-x-7 gap-y-4 text-sm font-bold text-ink-body">
+          <Link href="/faq" className="underline underline-offset-4 hover:text-brand">還有疑問？查看常見 QA →</Link>
+          {relatedGuides.map((related) => <Link key={related.slug} href={`/guides/${related.slug}`} className="underline underline-offset-4 hover:text-brand">{related.audience} →</Link>)}
         </div>
         <ReferenceDetails className="mt-7"><SourceLinks ids={guide.sourceIds} /></ReferenceDetails>
       </footer>

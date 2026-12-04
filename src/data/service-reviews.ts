@@ -29,7 +29,7 @@ export const serviceReviews: ServiceReview[] = [
   {
     id: "yuting",
     author: "鈺婷",
-    excerpt: "從一進門看車、試乘、都是交給張鈺漣小姐！服務好又有耐心，提供非常專業的服務體驗",
+    excerpt: "看車、試乘、都是交給張鈺漣小姐！服務好又有耐心，提供非常專業的服務體驗",
     sourceUrl: "https://maps.app.goo.gl/eS3AvLA8U1wUsQNz7",
     screenshot: {
       src: "/images/reviews/yuting-google-review.webp",

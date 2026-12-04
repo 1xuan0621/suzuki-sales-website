@@ -3,16 +3,41 @@
 @theme {
   --color-suzuki: #e30016;
   --color-suzuki-light: #ff4d4d;
-  --color-suzuki-dark: #b30011;
+  --color-suzuki-dark: #96000b;
+  --color-brand: #b9000e;
+  --color-brand-vivid: #e30016;
+  --color-brand-hover: #96000b;
+  --color-brand-soft: #fff5f4;
+  --color-brand-stroke: #edd3d0;
+  --color-line: #087b3a;
+  --color-line-hover: #066531;
+  --color-line-badge: #06c755;
+  --color-canvas: #2c2a29;
+  --color-page: #f7f5f2;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2efe9;
+  --color-stroke: #e4e0da;
+  --color-stroke-strong: #cfc9c0;
+  --color-ink: #22201e;
+  --color-ink-body: #474440;
+  --color-ink-muted: #68635d;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --radius-frame: 1.25rem;
+  --shadow-card: 0 2px 10px rgba(34, 32, 30, 0.045), 0 1px 2px rgba(34, 32, 30, 0.03);
+  --shadow-card-hover: 0 12px 28px rgba(34, 32, 30, 0.09), 0 2px 6px rgba(34, 32, 30, 0.04);
+  --shadow-modal: 0 24px 64px rgba(24, 22, 20, 0.28);
   --font-sans: system-ui, "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
 }
 
 html {
   --site-header-height: 3.75rem;
+  --hero-gradient: radial-gradient(circle at 85% 28%, rgba(255, 255, 255, 0.14), transparent 30%),
+    linear-gradient(135deg, #d80014 0%, #b9000e 62%, #8f000a 100%);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   scroll-padding-top: var(--site-header-height);
-  background-color: #2f2f2f;
+  background-color: var(--color-canvas);
 }
 
 @media (min-width: 48rem) {

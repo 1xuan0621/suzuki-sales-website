@@ -143,15 +143,15 @@ export default function CompareBar({ locale = "zh-TW", showContactActions = true
       ref={bar}
       data-entry="sticky"
       inert={!hasSelection && !contactVisible}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#ddd] bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-transform duration-400 ease-in-out motion-reduce:transition-none md:translate-y-0 ${!hasSelection ? "md:hidden" : ""} ${mobilePosition}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-stroke bg-surface shadow-[0_-4px_20px_rgba(34,32,30,0.08)] transition-transform duration-400 ease-in-out motion-reduce:transition-none md:translate-y-0 ${!hasSelection ? "md:hidden" : ""} ${mobilePosition}`}
     >
       {hasSelection && <section aria-label={chinese ? "已選車款" : t("Selected models")} className={`mx-auto max-w-[1180px] px-3 py-2.5 sm:px-6 ${!showContactActions ? "pb-[max(10px,env(safe-area-inset-bottom))]" : ""}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-            <span role="status" className="mr-1 text-xs font-bold text-[#666]">{chinese ? "比較" : t("Selected models")} {selected.length}/3</span>
-            {selected.map((car) => <span key={car.id} className="inline-flex min-h-9 items-center rounded-full border border-[#ddd] bg-[#f5f5f5] pl-3 pr-1 text-xs font-bold text-[#252525] sm:text-sm">
+            <span role="status" className="mr-1 text-xs font-bold text-ink-muted">{chinese ? "比較" : t("Selected models")} {selected.length}/3</span>
+            {selected.map((car) => <span key={car.id} className="inline-flex min-h-9 items-center rounded-full border border-stroke bg-surface-muted pl-3 pr-1 text-xs font-bold text-ink sm:text-sm">
               <span>{car.name}</span>
-              <button type="button" onClick={() => { removeCar(car.id); if (selected.length === 1) restoreSelectionFocus(car.id); }} className="ml-0.5 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-full text-xs text-[#555] hover:bg-[#e0e0e0]" aria-label={chinese ? `移除 ${car.name}` : t("Remove {model}", { model: car.name })}>✕</button>
+              <button type="button" onClick={() => { removeCar(car.id); if (selected.length === 1) restoreSelectionFocus(car.id); }} className="ml-0.5 grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-full text-xs text-ink-body hover:bg-stroke" aria-label={chinese ? `移除 ${car.name}` : t("Remove {model}", { model: car.name })}>✕</button>
             </span>)}
             {selected.length === 2 && (
               <button
@@ -159,38 +159,38 @@ export default function CompareBar({ locale = "zh-TW", showContactActions = true
                 aria-expanded={pickerOpen}
                 aria-controls={selectionId}
                 onClick={() => setPickerOpen((value) => !value)}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-dashed border-[#b9000e]/60 bg-[#fff7f7] px-3 text-xs font-bold text-[#b9000e] hover:bg-[#ffecec] sm:text-sm"
+                className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-dashed border-brand/60 bg-brand-soft px-3 text-xs font-bold text-brand hover:border-brand sm:text-sm"
               >
                 ＋ {chinese ? "再加第 3 台" : "+ Add 3rd model"}
               </button>
             )}
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <button type="button" onClick={() => { clearAll(); restoreSelectionFocus(selected[selected.length - 1].id); }} className="min-h-9 cursor-pointer px-1.5 text-xs font-bold text-[#666] underline underline-offset-4 hover:text-[#b9000e] sm:text-sm">{chinese ? "清除" : t("Clear all")}</button>
-            <button ref={trigger} type="button" onClick={openComparison} disabled={!canCompare} className="min-h-10 min-w-0 cursor-pointer rounded-lg bg-[#b9000e] px-3.5 py-2 text-sm font-bold leading-5 text-white hover:bg-[#93000b] disabled:cursor-default disabled:bg-[#eee] disabled:text-[#666]">{canCompare ? `${copy.compare} (${selected.length})` : copy.addOne}</button>
+            <button type="button" onClick={() => { clearAll(); restoreSelectionFocus(selected[selected.length - 1].id); }} className="min-h-9 cursor-pointer px-1.5 text-xs font-bold text-ink-muted underline underline-offset-4 hover:text-brand sm:text-sm">{chinese ? "清除" : t("Clear all")}</button>
+            <button ref={trigger} type="button" onClick={openComparison} disabled={!canCompare} className="min-h-10 min-w-0 cursor-pointer rounded-control bg-brand px-3.5 py-2 text-sm font-bold leading-5 text-white hover:bg-brand-hover disabled:cursor-default disabled:bg-surface-muted disabled:text-ink-muted">{canCompare ? `${copy.compare} (${selected.length})` : copy.addOne}</button>
           </div>
         </div>
         {(pickerOpen || selected.length === 1) && selected.length < 3 && (
-          <div id={selectionId} className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-[#eee] pt-2">
-            <span className="text-xs font-semibold text-[#666]">{chinese ? "點選加入比較：" : "Quick add:"}</span>
+          <div id={selectionId} className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-stroke pt-2">
+            <span className="text-xs font-semibold text-ink-muted">{chinese ? "點選加入比較：" : "Quick add:"}</span>
             {remainingCars.map((car) => (
               <button
                 key={car.id}
                 type="button"
                 onClick={() => toggleCar(car)}
-                className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-[#ddd] bg-white px-2.5 py-1 text-xs font-bold text-[#333] hover:border-[#b9000e] hover:bg-[#fff5f5] hover:text-[#b9000e]"
+                className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-stroke bg-surface px-2.5 py-1 text-xs font-bold text-ink hover:border-brand hover:bg-brand-soft hover:text-brand"
               >
                 <span>＋ {car.name}</span>
-                <span className="font-normal text-[#777]">{car.price}</span>
+                <span className="font-normal text-ink-muted">{car.price}</span>
               </button>
             ))}
           </div>
         )}
       </section>}
-      {showContactActions && <nav aria-label="快速聯絡" aria-hidden={!showContact} inert={!showContact} className="md:hidden border-t border-[#eee] px-3 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))]">
+      {showContactActions && <nav aria-label="快速聯絡" aria-hidden={!showContact} inert={!showContact} className="md:hidden border-t border-stroke px-3 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))]">
         <div className="flex gap-2">
-          <a href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#087b3a] text-sm font-bold text-white no-underline hover:bg-[#066531]"><ContactIcon type="line" />加入 LINE</a>
-          <a href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-[#e60012] text-sm font-bold text-white no-underline"><ContactIcon type="phone" />電話諮詢</a>
+          <a href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="flex h-11 flex-1 items-center justify-center gap-2 rounded-control bg-line text-sm font-bold text-white no-underline hover:bg-line-hover"><ContactIcon type="line" />加入 LINE</a>
+          <a href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="flex h-11 flex-1 items-center justify-center gap-2 rounded-control bg-brand text-sm font-bold text-white no-underline hover:bg-brand-hover"><ContactIcon type="phone" />電話諮詢</a>
         </div>
       </nav>}
     </div>

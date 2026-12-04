@@ -6,5 +6,5 @@ export default function ContentShell(props: { children: ReactNode; label: string
 }
 
 export function ArticleSection({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
-  return <section id={id} className="mt-8 scroll-mt-6 rounded-2xl border border-[#e5e5e5] bg-white p-6 sm:p-8"><h2 className="mb-4 text-xl font-bold sm:text-2xl">{title}</h2><div className="space-y-4 text-[15px] leading-8 text-[#4b4b4b]">{children}</div></section>;
+  return <section id={id} className="mt-8 scroll-mt-6 rounded-card border border-stroke bg-surface p-6 shadow-card sm:p-8"><h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">{title}</h2><div className="space-y-4 text-[15px] leading-8 text-ink-body">{children}</div></section>;
 }

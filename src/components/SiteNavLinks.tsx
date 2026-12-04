@@ -49,7 +49,7 @@ export default function SiteNavLinks({ locale = "zh-TW" }: { locale?: SiteLocale
       }
     }}>
       <button ref={trigger} type="button" aria-label={menuLabel} aria-controls={menuId} aria-expanded={open} onClick={() => setOpen(!open)}
-        className="grid size-11 place-items-center rounded-full border border-[#ddd] text-[#444] hover:border-[#b9000e] hover:text-[#b9000e] md:hidden">
+        className="grid size-11 place-items-center rounded-full border border-stroke text-ink-body hover:border-brand hover:text-brand md:hidden">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
           <path d={open ? "m6 6 12 12M18 6 6 18" : "M3 6h18M3 12h18M3 18h18"} />
         </svg>

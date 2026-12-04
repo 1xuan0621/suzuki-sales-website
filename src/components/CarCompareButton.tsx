@@ -24,7 +24,7 @@ export default function CarCompareButton({ car, labelName = car.name, locale = "
     aria-label={atLimit ? copy.full : active ? copy.removeLabel(labelName) : copy.addLabel(labelName)}
     disabled={atLimit}
     onClick={() => toggleCar(car)}
-    className={`w-full font-bold transition-colors disabled:cursor-not-allowed disabled:border-[#ccc] disabled:bg-[#f5f5f5] disabled:text-[#666] ${compact ? "min-h-7 whitespace-nowrap rounded-lg border px-2.5 py-0.5 text-xs leading-5" : "min-h-9 rounded-[10px] border px-3 py-1.5 text-[13px] leading-5"} ${active ? "border-[#b9000e] bg-[#b9000e] text-white" : "border-[#b9000e]/45 bg-white text-[#b9000e] hover:border-[#b9000e] hover:bg-[#fff5f5]"}`}
+    className={`w-full cursor-pointer font-bold transition-colors disabled:cursor-not-allowed disabled:border-stroke disabled:bg-surface-muted disabled:text-ink-muted ${compact ? "min-h-7 whitespace-nowrap rounded-control border px-2.5 py-0.5 text-xs leading-5" : "min-h-9 rounded-control border px-3 py-1.5 text-[13px] leading-5"} ${active ? "border-brand bg-brand text-white" : "border-brand/45 bg-surface text-brand hover:border-brand hover:bg-brand-soft"}`}
   >
     {atLimit ? copy.full : active ? copy.selected : copy.add}
   </button>;

@@ -1,14 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createTranslate } from "@/lib/format-message";
 import type { CarId, ColorOption } from "@/data/site";
-import {
-  CAR_COLOR_CHANGED_EVENT,
-  SELECT_CAR_COLOR_EVENT,
-  type CarColorEventDetail,
-} from "@/components/CarColorReference";
 import {
   car3DConfigs,
   defaultCarEnvironment,
@@ -129,29 +124,6 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
       scene.current?.setConfiguration(effectivePaint, original ? emptyParts : parts);
     }
   }, [ready, effectivePaint, original, parts]);
-
-  useEffect(() => {
-    window.dispatchEvent(
-      new CustomEvent<CarColorEventDetail>(CAR_COLOR_CHANGED_EVENT, {
-        detail: { carId, colorName: effectivePaint.name },
-      }),
-    );
-  }, [carId, effectivePaint.name]);
-
-  const selectReferenceColor = useEffectEvent((detail?: CarColorEventDetail) => {
-    if (detail?.carId !== carId) return;
-    const match = colors.find(color => color.name === detail.colorName);
-    if (match) {
-      selectPaint(match);
-      setPanel("colors");
-    }
-  });
-
-  useEffect(() => {
-    const onSelectColor = (event: Event) => selectReferenceColor((event as CustomEvent<CarColorEventDetail>).detail);
-    window.addEventListener(SELECT_CAR_COLOR_EVENT, onSelectColor);
-    return () => window.removeEventListener(SELECT_CAR_COLOR_EVENT, onSelectColor);
-  }, []);
 
   useEffect(() => {
     if (ready) scene.current?.setEnvironment(environmentId);

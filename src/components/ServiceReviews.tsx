@@ -7,36 +7,36 @@ export default function ServiceReviews() {
     <section
       id="service-reviews"
       aria-labelledby="service-reviews-heading"
-      className="mx-auto mt-[34px] w-[calc(100%-88px)] border-t border-[#ddd] pt-[34px] max-sm:mt-5 max-sm:w-[calc(100%-28px)]"
+      className="mx-auto mt-[34px] w-[calc(100%-88px)] border-t border-stroke pt-[34px] max-sm:mt-5 max-sm:w-[calc(100%-28px)]"
     >
       <div className="mb-5">
-        <p className="m-0 text-[15px] font-bold text-[#666]">購車服務回饋</p>
-        <h2 id="service-reviews-heading" className="mb-0 mt-0.5 text-[28px] font-bold leading-tight max-sm:text-[23px]">
+        <p className="m-0 text-[15px] font-bold text-ink-muted">購車服務回饋</p>
+        <h2 id="service-reviews-heading" className="mb-0 mt-0.5 text-[28px] font-bold leading-tight text-ink max-sm:text-[23px]">
           找{dealer.name}購車，客人怎麼說
         </h2>
       </div>
 
-      <div className="grid items-start gap-4 md:grid-cols-3">
+      <div className="grid items-stretch gap-4 md:grid-cols-3">
         {serviceReviews.map((review) => (
-          <article key={review.id} className="min-w-0 rounded-2xl border border-[#e7e7e7] bg-white p-5 shadow-[0_4px_14px_rgba(20,20,20,0.04)]">
-            <blockquote className="m-0 line-clamp-2 min-h-14 text-[15px] leading-7 text-[#333]">
+          <article key={review.id} className="flex min-w-0 flex-col rounded-card border border-stroke bg-surface p-5 shadow-card">
+            <blockquote className="m-0 flex-1 text-[15px] leading-7 text-ink">
               <p>「{review.excerpt}」</p>
             </blockquote>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-              <p className="m-0 text-sm font-bold text-[#333]">{review.author}</p>
+              <p className="m-0 text-sm font-bold text-ink">{review.author}</p>
               <a
                 href={review.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`查看 ${review.author} 的 Google 原評價（另開分頁）`}
-                className="inline-flex min-h-10 items-center text-sm font-bold text-[#b9000e] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9000e]"
+                className="inline-flex min-h-10 items-center text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               >
                 Google 原評價 <span aria-hidden="true" className="ml-1">↗</span>
               </a>
             </div>
 
-            <details className="mt-2 border-t border-[#eee] pt-1">
-              <summary className="cursor-pointer py-2 text-sm text-[#666] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9000e]">
+            <details className="mt-2 border-t border-stroke pt-1">
+              <summary className="cursor-pointer py-2 text-sm text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
                 查看評論截圖
               </summary>
               <figure className="m-0 pb-1">
@@ -45,7 +45,7 @@ export default function ServiceReviews() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`放大 ${review.author} 的評論截圖（另開分頁）`}
-                  className="relative mx-auto block aspect-[371/135] w-full max-w-[371px] overflow-hidden rounded-lg bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9000e]"
+                  className="relative mx-auto block aspect-[371/135] w-full max-w-[371px] overflow-hidden rounded-control bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
                 >
                   {/* Hide the 28px rating/time row inside a shared 135px frame: 28 / 135 = 20.740741%. */}
                   <Image

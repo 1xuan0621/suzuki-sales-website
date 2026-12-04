@@ -14,7 +14,7 @@ export const homeContent = {
   mobileIntroduction: "我是鈺漣，2018 年起從事汽車銷售，2025 年加入 Suzuki。提供全台購車諮詢，北投賞車與試乘請先預約。",
   buyingTopics: [
     { href: "/cars/jimny", title: "Jimny 2026 改款、價格與試乘", description: `建議售價 ${startingPrice("jimny")}。ACC、DSBS II 與 9 吋車機升級，三門四座的日常空間怎麼安排？` },
-    { href: "/cars/swift", title: "SWIFT 選購：輕油電、空間與價格", description: `建議售價 ${startingPrice("swift")}。輕油電不用插電，附平面與機械車位尺寸比較。` },
+    { href: "/cars/swift", title: "Swift 選購：輕油電、空間與價格", description: `建議售價 ${startingPrice("swift")}。輕油電不用插電，附平面與機械車位尺寸比較。` },
   ],
   jimnyTopics: [
     { href: "/guides/jimny-history", title: "歷代車型", description: "1970 年起的四代演進" },
@@ -77,17 +77,17 @@ export const carPages: Record<CarId, CarPageContent> = {
     updatedAt: "2026-11-18",
     specsReviewedAt: "2026-09-20",
     pricesReviewedAt: "2026-09-20",
-    description: `SUZUKI SWIFT 台灣建議售價 ${startingPrice("swift")}，1.2L 輕油電不用外接充電。比較停車尺寸、後座與行李箱需求，向鈺漣確認完整報價、車色交期及台北北投試乘時段。`,
-    introduction: "1.2L 輕油電搭配 CVT，不用外接充電。SWIFT 車身小巧，適合市區通勤與雙人出遊；後座可 6／4 分離傾倒，採買、旅行都能彈性安排。",
-    considerations: ["經常全家出遊又帶嬰兒車，可一起比較行李箱更大的 S-CROSS。", "每月油錢可用每月里程 ÷ 平均油耗（km/L）× 每公升油價估算。"],
+    description: `SUZUKI Swift 台灣建議售價 ${startingPrice("swift")}，1.2L 輕油電不用外接充電。比較停車尺寸、後座與行李箱需求，向鈺漣確認完整報價、車色交期及台北北投試乘時段。`,
+    introduction: "1.2L 輕油電搭配 CVT，不用外接充電。Swift 車身小巧，適合市區通勤與雙人出遊；後座可 6／4 分離傾倒，採買、旅行都能彈性安排。",
+    considerations: ["經常全家出遊又帶嬰兒車，可一起比較行李箱更大的 S-Cross。", "每月油錢可用每月里程 ÷ 平均油耗（km/L）× 每公升油價估算。"],
     testDrive: ["停等時感受怠速與重新啟動的振動，低速轉彎時看看 A 柱與後視鏡視野。", "前座調好後，讓家人坐後座；有嬰兒車就帶來試放，保留安全座椅要用的位置。"],
     relatedCars: ["s-cross"],
     relatedGuides: ["first-car", "powertrain-choice"],
     buyingFocus: {
       heading: "價格、輕油電選購與台北試乘",
-      faqHeading: "SWIFT 輕油電、停車與後座空間",
+      faqHeading: "Swift 輕油電、停車與後座空間",
       faqIds: ["swift-hybrid", "swift-parking", "swift-rear-seat"],
-      priceNote: "比較兩張 SWIFT 菜單時，先看同年式、同付款方式的空車折後價。再問清政府減稅是否已扣、車險是否必須搭配、哪些配件另計，最後加上領牌費用比總支出。詢價時告訴鈺漣想要的車色及預計用車月份即可。",
+      priceNote: "比較兩張 Swift 菜單時，先看同年式、同付款方式的空車折後價。再問清政府減稅是否已扣、車險是否必須搭配、哪些配件另計，最後加上領牌費用比總支出。詢價時告訴鈺漣想要的車色及預計用車月份即可。",
     },
   },
   jimny: {
@@ -97,7 +97,7 @@ export const carPages: Record<CarId, CarPageContent> = {
     pricesReviewedAt: "2026-09-20",
     description: `Jimny 2026 改款台灣建議售價 ${startingPrice("jimny")}。對照 2024 型錄，了解 ACC、DSBS II 與 9 吋車機升級，確認三門四人座是否適合日常需求，向鈺漣詢問報價、交期與台北北投試乘。`,
     introduction: "三門四人座、大樑底盤與加力箱四驅，是 Jimny 的招牌。2026 改款加入 ACC、DSBS II 與 9 吋車機；想知道日常好不好開，就從後座進出、行李空間與試乘感受看起。",
-    considerations: ["常載三、四人跑長途，可一起試坐五門的 VITARA 或 S-CROSS，比較後座進出與乘坐感受。"],
+    considerations: ["常載三、四人跑長途，可一起試坐五門的 Vitara 或 S-Cross，比較後座進出與乘坐感受。"],
     testDrive: ["停車時先試連手機與 9 吋車機，也可請鈺漣示範四驅模式怎麼切換。", "常有四人同行，就保留兩張後座，讓家人從前門進出，再試放平常最大的行李箱，確認尾門能關。", "想知道車內隔音合不合用，試乘時先關音響，讓平常坐後座的家人在市區與較快的路段各說幾句話，聽聽前後座交談需不需要提高音量。"],
     relatedCars: ["vitara"],
     relatedGuides: ["jimny-history", "jimny-modifications", "first-car", "suv-selection"],
@@ -111,8 +111,8 @@ export const carPages: Record<CarId, CarPageContent> = {
   "e-vitara": {
     ...carDates,
     updatedAt: "2026-11-01",
-    description: "了解 SUZUKI e VITARA 台灣版本、售價、充電介面及續航測試條件，評估居家與外出充電。鈺漣提供全台購車諮詢及跨縣市交車協助，台北北投試乘請先預約。",
-    introduction: "e VITARA 是純電休旅，提供 2WD 前驅與 ALLGRIP-e 四驅。家裡或公司能充電，日常使用更方便；以公共充電為主，則可從通勤沿途的快充站開始安排。",
+    description: "了解 SUZUKI eVitara 台灣版本、售價、充電介面及續航測試條件，評估居家與外出充電。鈺漣提供全台購車諮詢及跨縣市交車協助，台北北投試乘請先預約。",
+    introduction: "eVitara 是純電休旅，提供 2WD 前驅與 ALLGRIP-e 四驅。家裡或公司能充電，日常使用更方便；以公共充電為主，則可從通勤沿途的快充站開始安排。",
     considerations: ["高速、冷氣與載重都會增加耗電；長途途中以車上剩餘電量與預估抵達電量安排補電。"],
     testDrive: ["感受起步加速與鬆開踏板後的減速，試試低速停車是否好掌握。", "請鈺漣示範充電槍插拔、充電狀態與中控上的電量資訊。", "說明每天通勤里程，以及在家或公司停車的時間，討論適合的補電方式。"],
     relatedCars: ["vitara"],
@@ -121,19 +121,19 @@ export const carPages: Record<CarId, CarPageContent> = {
   vitara: {
     ...carDates,
     updatedAt: "2026-11-01",
-    description: "比較 SUZUKI VITARA 台灣售價、輕油電與 ALLGRIP 四驅規格，了解與 S-CROSS 的空間及用途差異。鈺漣提供全台購車諮詢，台北北投賞車及試乘請先預約。",
-    introduction: "1.4L 渦輪搭配 48V 輕油電，不用外接充電。VITARA 的 ALLGRIP 四驅提供四種行車模式，適合想兼顧日常通勤與戶外出遊的買家。",
-    considerations: ["想要四驅可優先看 VITARA；以家庭載物為主，可一起比較 S-CROSS。"],
-    testDrive: ["試試市區起步、轉向與倒車，留意前方視野與後視鏡範圍。", "家人一起試坐，帶最大件行李或嬰兒車看看尾門開口是否順手。", "看看 ALLGRIP 模式選鈕的位置與儀表顯示，再與 S-CROSS 比較乘坐感受。"],
+    description: "比較 SUZUKI Vitara 台灣售價、輕油電與 ALLGRIP 四驅規格，了解與 S-Cross 的空間及用途差異。鈺漣提供全台購車諮詢，台北北投賞車及試乘請先預約。",
+    introduction: "1.4L 渦輪搭配 48V 輕油電，不用外接充電。Vitara 的 ALLGRIP 四驅提供四種行車模式，適合想兼顧日常通勤與戶外出遊的買家。",
+    considerations: ["想要四驅可優先看 Vitara；以家庭載物為主，可一起比較 S-Cross。"],
+    testDrive: ["試試市區起步、轉向與倒車，留意前方視野與後視鏡範圍。", "家人一起試坐，帶最大件行李或嬰兒車看看尾門開口是否順手。", "看看 ALLGRIP 模式選鈕的位置與儀表顯示，再與 S-Cross 比較乘坐感受。"],
     relatedCars: ["s-cross", "e-vitara"],
     relatedGuides: ["suv-selection", "powertrain-choice"],
   },
   "s-cross": {
     ...carDates,
     updatedAt: "2026-11-01",
-    description: "了解 SUZUKI S-CROSS 台灣售價、前驅輕油電規格及家庭載物需求，與 VITARA 比較選車取捨。鈺漣提供全台購車諮詢與跨縣市交車協助，台北北投試乘請先預約。",
-    introduction: "S-CROSS 搭載 1.4L 渦輪與 48V 輕油電，採前輪驅動。430–440 L 行李箱與 6／4 分離後座適合家庭採買、接送與旅行，停車時也有 360° 環景輔助。",
-    considerations: ["以通勤和家庭載物為主可先看 S-CROSS；需要 ALLGRIP 四驅則看 VITARA。"],
+    description: "了解 SUZUKI S-Cross 台灣售價、前驅輕油電規格及家庭載物需求，與 Vitara 比較選車取捨。鈺漣提供全台購車諮詢與跨縣市交車協助，台北北投試乘請先預約。",
+    introduction: "S-Cross 搭載 1.4L 渦輪與 48V 輕油電，採前輪驅動。430–440 L 行李箱與 6／4 分離後座適合家庭採買、接送與旅行，停車時也有 360° 環景輔助。",
+    considerations: ["以通勤和家庭載物為主可先看 S-Cross；需要 ALLGRIP 四驅則看 Vitara。"],
     testDrive: ["家人坐好後，試試後座椅背角度、冷氣與中央扶手的位置。", "倒車時看看 360° 環景的畫面與後視鏡，感受車身寬度。", "將嬰兒車或最大件行李先放進去，再放平常會帶的其他物品。"],
     relatedCars: ["vitara", "swift"],
     relatedGuides: ["suv-selection", "powertrain-choice"],
@@ -141,8 +141,8 @@ export const carPages: Record<CarId, CarPageContent> = {
   carry: {
     ...carDates,
     updatedAt: "2026-11-01",
-    description: "查看 SUZUKI CARRY 台灣售價、貨台尺寸與載重規格，整理商用購車及交車前確認事項。鈺漣提供全台購車諮詢，跨縣市交車地點、費用及時程依個案確認。",
-    introduction: "CARRY 的貨台可從左、右與後方開啟，搬長料、箱貨或園藝工具更方便。選工作車，除了貨台，也別漏了每天坐的駕駛室與上下貨動線。",
+    description: "查看 SUZUKI Carry 台灣售價、貨台尺寸與載重規格，整理商用購車及交車前確認事項。鈺漣提供全台購車諮詢，跨縣市交車地點、費用及時程依個案確認。",
+    introduction: "Carry 的貨台可從左、右與後方開啟，搬長料、箱貨或園藝工具更方便。選工作車，除了貨台，也別漏了每天坐的駕駛室與上下貨動線。",
     considerations: ["一趟貨物連同工具與設備若超過核定載重，就分趟運送或比較載重更大的車型。"],
     testDrive: ["預約時提供貨物照片、長寬高與重量，告訴鈺漣想試放哪一件。", "坐進駕駛座，將手機、水壺與工作單據放到平常會用的位置。", "說明配送巷道、坡道與停車方式，預約合適的賞車或試乘時段。"],
     relatedCars: [],
@@ -152,13 +152,13 @@ export const carPages: Record<CarId, CarPageContent> = {
 
 export function carTitle(id: CarId) {
   const car = cars.find((item) => item.id === id)!;
-  if (id === "jimny") return `SUZUKI ${car.name} 改款、價格與台北試乘｜張鈺漣`;
-  if (id === "swift") return "SUZUKI SWIFT 價格與選購｜輕油電、台北試乘｜張鈺漣";
+  if (id === "jimny") return "SUZUKI Jimny 2026 改款、價格與台北試乘｜張鈺漣";
+  if (id === "swift") return "SUZUKI Swift 價格與選購｜輕油電、台北試乘｜張鈺漣";
   return `SUZUKI ${car.name} 價格、${id === "e-vitara" ? "充電" : "規格"}與台北試乘｜張鈺漣`;
 }
 
 // Single-version starting prices continue to come from the existing shared car data.
-// e VITARA's two prices also feed its visible specification line and schema.
+// eVitara's two prices also feed its visible specification line and schema.
 export function carVersions(id: CarId) {
   if (id === "e-vitara") return eVitaraVersions;
   const car = cars.find((item) => item.id === id)!;

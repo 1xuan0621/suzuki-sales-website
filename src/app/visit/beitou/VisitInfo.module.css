@@ -2,7 +2,7 @@
   display: grid;
   gap: 1rem;
   margin-top: 1.5rem;
-  color: #4b4b4b;
+  color: var(--color-ink-body);
   font-size: 0.9375rem;
   line-height: 1.65;
 }
@@ -11,9 +11,10 @@
   container-type: inline-size;
   min-width: 0;
   padding: 1rem;
-  border: 1px solid #e5e5e5;
-  border-radius: 1rem;
-  background: white;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .heading {
@@ -26,7 +27,7 @@
 }
 
 .heading h2 {
-  color: #252525;
+  color: var(--color-ink);
   font-size: 1.125rem;
   font-weight: 700;
   line-height: 1.35;
@@ -37,9 +38,9 @@
   flex-shrink: 0;
   align-items: center;
   min-height: 2.25rem;
-  padding: 0.25rem 0.625rem;
-  border-radius: 0.5rem;
-  background: #b9000e;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--color-brand);
   color: white;
   font-size: 0.875rem;
   font-weight: 700;
@@ -47,7 +48,7 @@
   white-space: nowrap;
 }
 
-.directions:hover { background: #97000b; }
+.directions:hover { background: var(--color-brand-hover); }
 
 .details,
 .rows {

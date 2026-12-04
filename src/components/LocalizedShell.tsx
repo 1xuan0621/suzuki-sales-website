@@ -23,7 +23,7 @@ export default function LocalizedShell({ children, hero, label, carId, locale, p
       <main className="pb-12">
         {hero}
         <div className={bodySpacing}>
-          {label && <nav aria-label={chinese ? "麵包屑" : t("Breadcrumb")} className="mb-2 flex flex-wrap items-center gap-x-1.5 text-xs leading-5 text-[#666]">
+          {label && <nav aria-label={chinese ? "麵包屑" : t("Breadcrumb")} className="mb-2 flex flex-wrap items-center gap-x-1.5 text-xs leading-5 text-ink-muted">
             <Link href={chinese ? "/" : `/${locale}`} className={crumbLink}>{chinese ? "首頁" : t("Home")}</Link>
             <span aria-hidden="true">/</span>
             {parent && <><Link href={parent.href} className={crumbLink}>{parent.label}</Link><span aria-hidden="true">/</span></>}
@@ -32,7 +32,7 @@ export default function LocalizedShell({ children, hero, label, carId, locale, p
           {children}
         </div>
       </main>
-      <footer className="border-t border-[#ddd] px-6 py-6 text-center text-xs leading-6 text-[#666]">
+      <footer className="border-t border-stroke px-6 py-6 text-center text-xs leading-6 text-ink-muted">
         <PrivacyNotice locale={locale} />
         <p>{chinese ? `© 2026 SUZUKI 汽車顧問 ${dealer.fullName}｜凱騰鈴木北投所` : t("© 2026 SUZUKI Sales Advisor {name} · Beitou, Taipei", { name: dealer.fullName })}</p>
       </footer>

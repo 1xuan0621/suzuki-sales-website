@@ -1,19 +1,19 @@
 .viewer {
-  --ink: #1f2923;
+  --ink: var(--color-ink, #22201e);
   --accent: #263e2f;
-  --suzuki: #b9000e;
+  --suzuki: var(--color-brand, #b9000e);
   --pink-ink: #9d2b57;
   --pink-accent: #e06193;
-  --line: #e3e0da;
-  --surface-soft: #f8f7f4;
+  --line: var(--color-stroke, #e4e0da);
+  --surface-soft: var(--color-page, #f7f5f2);
   margin-top: 1.5rem;
   scroll-margin-top: 1rem;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--radius-card, 1rem);
   overflow: clip;
-  background: #fff;
+  background: var(--color-surface, #fff);
   color: var(--ink);
-  box-shadow: 0 10px 28px rgba(24, 30, 25, 0.05);
+  box-shadow: var(--shadow-card);
 }
 
 .viewer button {

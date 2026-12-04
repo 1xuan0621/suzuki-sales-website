@@ -1,7 +1,7 @@
 import type { Guide } from "./guides";
 
 const reviewedAt = "2026-10-17";
-const sourceNote = "以台灣自用車投保為主，社群討論只用來整理常見問題，不作理賠依據。情境與金額均為教學假設，不是實際報價或個案承保承諾；各公司商品、附約與核保條件可能不同。純電車（如 e VITARA）須另核對電動車專屬條款。";
+const sourceNote = "以台灣自用車投保為主，社群討論只用來整理常見問題，不作理賠依據。情境與金額均為教學假設，不是實際報價或個案承保承諾；各公司商品、附約與核保條件可能不同。純電車（如 eVitara）須另核對電動車專屬條款。";
 
 export const insuranceBasicsGuide: Guide = {
   slug: "car-insurance-basics",

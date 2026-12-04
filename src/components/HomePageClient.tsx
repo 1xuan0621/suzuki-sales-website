@@ -8,7 +8,6 @@ import ConsultationPrefill from "./ConsultationPrefill";
 import SiteFrameShell from "./SiteFrameShell";
 import ContactIcon from "./ContactIcon";
 import { cars, usageOptions, budgetRanges, dealer } from "@/data/site";
-import { R } from "@/data/constants";
 import CompareBar from "@/components/CompareBar";
 import LoanCalculator from "@/components/LoanCalculator";
 import DeliveryCarousel from "@/components/DeliveryCarousel";
@@ -32,10 +31,8 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           {/* ═══════ HERO — 大頭照 + 資訊 ═══════ */}
           <section
             data-entry="hero"
-            className="relative px-11 pb-[54px] pt-[34px] text-white overflow-hidden max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5"
-            style={{
-              background: `radial-gradient(circle at 85% 30%, rgba(255,255,255,0.16), transparent 28%), linear-gradient(135deg, ${R}, #bd0010 70%, #9d000b)`,
-            }}
+            className="relative px-11 pb-[50px] pt-[34px] text-white overflow-hidden max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5"
+            style={{ background: "var(--hero-gradient)" }}
           >
             <div className="absolute w-[420px] h-[110px] -left-[120px] bottom-12 bg-white/8 skew-x-[-24deg] pointer-events-none max-sm:hidden" />
             <div className="absolute w-[360px] h-[160px] -right-[100px] top-[88px] bg-white/8 skew-x-[-24deg] pointer-events-none max-sm:hidden" />
@@ -43,7 +40,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             <div className="relative z-10 flex items-center gap-10 max-md:flex-col max-md:text-center max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-4 max-sm:text-left">
               {/* 大頭照 */}
               <div className="flex-shrink-0">
-                <div className="w-[140px] h-[140px] max-sm:w-[84px] max-sm:h-[84px] rounded-full border-4 border-white/70 shadow-[0_8px_24px_rgba(0,0,0,0.15)] overflow-hidden bg-white/10">
+                <div className="w-[140px] h-[140px] max-sm:w-[84px] max-sm:h-[84px] rounded-full border-4 border-white/70 shadow-[0_8px_24px_rgba(0,0,0,0.18)] overflow-hidden bg-white/10">
                   <img
                     src="/images/avatar.jpg"
                     alt={dealer.fullName}
@@ -92,26 +89,34 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 <p className="mt-2 max-w-[650px] text-balance text-sm leading-7 text-white/95 max-sm:hidden">{introduction}</p>
                 <p className="hidden text-balance text-[15px] leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
 
-                {/* 社群按鈕 — 僅 logo 小圓 */}
-                <div className="flex justify-end max-md:justify-center gap-2 mt-4 md:mt-0 max-sm:col-span-2 max-sm:mt-0 max-sm:justify-end">
+                {/* 主行動按鈕 + 社群連結（與外語首頁共用 Hero CTA 語言） */}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-between">
                   <a
-                    href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="grid place-items-center w-11 h-11 bg-[#145DBF] hover:bg-[#0F4C9B] rounded-full text-white text-[17px] font-bold no-underline transition-colors"
-                    aria-label="Facebook 粉絲專頁"
+                    href="#cars"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-control bg-surface px-5 py-2.5 text-sm font-bold text-brand no-underline shadow-card transition-colors hover:bg-brand-soft"
                   >
-                    f
+                    瀏覽車款與價格 <span aria-hidden="true">↓</span>
                   </a>
-                  <a
-                    href="https://www.threads.net/@lian____06"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="grid place-items-center w-11 h-11 bg-[#000] hover:bg-[#222] rounded-full text-white text-[17px] font-bold no-underline transition-colors"
-                    aria-label="Threads"
-                  >
-                    @
-                  </a>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
+                      aria-label="Facebook 粉絲專頁"
+                    >
+                      <ContactIcon type="facebook" className="h-5 w-5" />
+                    </a>
+                    <a
+                      href="https://www.threads.net/@lian____06"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
+                      aria-label="Threads"
+                    >
+                      <ContactIcon type="threads" className="h-5 w-5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -119,51 +124,51 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
 
           {/* ═══════ 聯絡資訊 3 欄 ═══════ */}
           <section aria-label="聯絡資訊" data-entry="hero" className="w-[calc(100%-88px)] mx-auto mt-[34px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:grid-cols-1 max-sm:gap-[14px]">
-            <article className="flex min-w-0 items-center gap-3 p-4 bg-white border border-[#e7e7e7] rounded-2xl shadow-[0_6px_18px_rgba(20,20,20,0.05)] border-l-5 border-l-[#e60012]">
-              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-[#e60012] text-white">
+            <article className="flex min-w-0 items-center gap-3 p-4 bg-surface border border-stroke rounded-card shadow-card border-l-5 border-l-brand">
+              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-brand text-white">
                 <ContactIcon type="phone" />
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-[#e60012]">
+                <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-brand">
                   {dealer.phone}
                 </h2>
                 <a
                   href={phoneHref}
-                  className="mt-2 inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-[#e60012] rounded-lg text-[#e60012] font-extrabold no-underline transition-colors hover:bg-[#e60012] hover:text-white text-sm"
+                  className="mt-2 inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-brand rounded-control text-brand font-extrabold no-underline transition-colors hover:bg-brand hover:text-white text-sm"
                 >
                   立即撥打
                 </a>
               </div>
             </article>
 
-            <article className="flex min-w-0 items-center gap-3 p-4 bg-white border border-[#e7e7e7] rounded-2xl shadow-[0_6px_18px_rgba(20,20,20,0.05)] border-l-5 border-l-[#06C755]">
-              <div aria-hidden="true" className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-[#06C755] text-white text-[11px] font-extrabold">
+            <article className="flex min-w-0 items-center gap-3 p-4 bg-surface border border-stroke rounded-card shadow-card border-l-5 border-l-line-badge">
+              <div aria-hidden="true" className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-line-badge text-white text-[11px] font-extrabold">
                 LINE
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-[#087b3a]">
+                <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-line">
                   @{dealer.line}
                 </h2>
                 <a
                   href={lineHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-[#087b3a] rounded-lg text-[#087b3a] font-extrabold no-underline transition-colors hover:bg-[#087b3a] hover:text-white text-sm"
+                  className="mt-2 inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-line rounded-control text-line font-extrabold no-underline transition-colors hover:bg-line hover:text-white text-sm"
                 >
                   加入好友
                 </a>
               </div>
             </article>
 
-            <article className="sm:col-span-2 lg:col-span-1 flex min-w-0 items-center gap-3 p-4 bg-white border border-[#e7e7e7] rounded-2xl shadow-[0_6px_18px_rgba(20,20,20,0.05)] border-l-5 border-l-[#e60012]">
-              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-[#e60012] text-white">
+            <article className="sm:col-span-2 lg:col-span-1 flex min-w-0 items-center gap-3 p-4 bg-surface border border-stroke rounded-card shadow-card border-l-5 border-l-brand">
+              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-brand text-white">
                 <ContactIcon type="location" />
               </div>
               <div className="min-w-0 flex-1">
-                <h2 className="my-1 text-lg font-semibold leading-6 text-[#e60012]">
+                <h2 className="my-1 text-lg font-semibold leading-6 text-brand">
                   凱騰鈴木北投所
                 </h2>
-                <p className="m-0 text-[13px] leading-5 text-[#666]">
+                <p className="m-0 text-[13px] leading-5 text-ink-muted">
                   {dealer.location.split("｜")[1] || dealer.location}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -171,44 +176,44 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dealer.location.replace(/｜.*/, ""))}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-[#e60012] rounded-lg text-[#e60012] font-extrabold no-underline transition-colors hover:bg-[#e60012] hover:text-white text-sm"
+                  className="inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-brand rounded-control text-brand font-extrabold no-underline transition-colors hover:bg-brand hover:text-white text-sm"
                 >
                   查看地圖
                 </a>
-                <Link href="/visit/beitou" className="inline-flex min-h-10 items-center whitespace-nowrap text-sm font-bold text-[#b9000e] underline underline-offset-4">交通與試乘</Link>
+                <Link href="/visit/beitou" className="inline-flex min-h-10 items-center whitespace-nowrap text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">交通與試乘</Link>
                 </div>
               </div>
             </article>
           </section>
 
-          <section id="cars" aria-labelledby="home-cars-heading" className="mx-auto mt-5 w-[calc(100%-28px)] scroll-mt-6 border-t border-[#ddd] pt-6 sm:mt-[34px] sm:w-[calc(100%-88px)] sm:pt-[34px]">
+          <section id="cars" aria-labelledby="home-cars-heading" className="mx-auto mt-5 w-[calc(100%-28px)] scroll-mt-6 border-t border-stroke pt-6 sm:mt-[34px] sm:w-[calc(100%-88px)] sm:pt-[34px]">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h2 id="home-cars-heading" className="text-[23px] font-bold sm:text-[28px]">找到適合你的 Suzuki</h2>
-              <Link href="/cars" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#a9000d] underline underline-offset-4">車款總覽與比較 <span aria-hidden="true">→</span></Link>
+              <h2 id="home-cars-heading" className="text-[23px] font-bold text-ink sm:text-[28px]">找到適合你的 Suzuki</h2>
+              <Link href="/cars" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">車款總覽與比較 <span aria-hidden="true">→</span></Link>
             </div>
             {carCards}
             <div className="mt-3 flex justify-end">
-              <a href="#loan-calculator" className="inline-flex min-h-11 items-center text-sm font-bold text-[#a9000d] underline underline-offset-4">貸款試算 →</a>
+              <a href="#loan-calculator" className="inline-flex min-h-11 items-center text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">貸款試算 →</a>
             </div>
           </section>
 
-          <section aria-labelledby="jimny-topics-heading" className="mx-auto mt-5 grid w-[calc(100%-28px)] grid-cols-[min(32vw,8rem)_minmax(0,1fr)] items-center gap-3 rounded-2xl border border-[#e1d8d2] bg-[#fffaf6] p-3 sm:mt-[34px] sm:w-[calc(100%-88px)] sm:p-4 md:grid-cols-[min(26%,17.5rem)_minmax(0,1fr)] md:gap-x-6 md:gap-y-3 lg:p-5">
+          <section aria-labelledby="jimny-topics-heading" className="mx-auto mt-5 grid w-[calc(100%-28px)] grid-cols-[min(32vw,8rem)_minmax(0,1fr)] items-center gap-3 rounded-card border border-brand-stroke bg-brand-soft p-3 shadow-card sm:mt-[34px] sm:w-[calc(100%-88px)] sm:p-4 md:grid-cols-[min(26%,17.5rem)_minmax(0,1fr)] md:gap-x-6 md:gap-y-3 lg:p-5">
             <Image
               src={jimnyPhoto.src}
               alt={jimnyPhoto.alt}
               width={jimnyPhoto.width}
               height={jimnyPhoto.height}
               sizes="(min-width: 1180px) 270px, (min-width: 768px) 24vw, (min-width: 400px) 128px, 32vw"
-              className="aspect-[12/11] h-auto w-full rounded-xl object-cover object-bottom md:row-span-2"
+              className="aspect-[12/11] h-auto w-full rounded-control object-cover object-bottom md:row-span-2"
             />
             <div className="min-w-0 md:flex md:items-center md:justify-between md:gap-3 md:self-end">
-              <h2 id="jimny-topics-heading" className="text-xl font-bold leading-snug lg:text-2xl">Jimny <span className="lg:hidden">專題</span><span className="hidden lg:inline">歷代車型與改裝指南</span></h2>
-              <Link href="/cars/jimny#faq" className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap text-sm font-bold text-[#a9000d] underline underline-offset-4">常見 QA →</Link>
+              <h2 id="jimny-topics-heading" className="text-xl font-bold leading-snug text-ink lg:text-2xl">Jimny <span className="lg:hidden">專題</span><span className="hidden lg:inline">歷代車型與改裝指南</span></h2>
+              <Link href="/cars/jimny#faq" className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">常見 QA →</Link>
             </div>
             <div className="col-span-2 grid grid-cols-2 gap-2 md:col-span-1 md:col-start-2 md:self-start md:gap-3">
-              {jimnyTopics.map((topic) => <Link key={topic.href} href={topic.href} className="min-w-0 rounded-xl border border-[#e1d8d2] bg-white px-2.5 py-3 no-underline transition-colors hover:border-[#b9000e] sm:p-4">
-                <h3 className="flex items-center justify-between gap-1 text-base font-bold leading-6 text-[#333] lg:text-lg">{topic.title}<span aria-hidden="true" className="text-[#a9000d]">→</span></h3>
-                <p className="mt-1 text-xs leading-5 text-[#555] sm:text-sm">{topic.description}</p>
+              {jimnyTopics.map((topic) => <Link key={topic.href} href={topic.href} className="group min-w-0 rounded-control border border-stroke bg-surface px-2.5 py-3 no-underline shadow-card transition-colors hover:border-brand sm:p-4">
+                <h3 className="flex items-center justify-between gap-1 text-base font-bold leading-6 text-ink lg:text-lg">{topic.title}<span aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-0.5">→</span></h3>
+                <p className="mt-1 text-xs leading-5 text-ink-body sm:text-sm">{topic.description}</p>
               </Link>)}
             </div>
           </section>
@@ -216,11 +221,11 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           {/* 服務項目卡片暫不顯示；原始資料保留於 site.ts。 */}
 
           {/* ═══════ 交車照片 — Carousel ═══════ */}
-          <section className="w-[calc(100%-88px)] mx-auto mt-[34px] pt-[34px] border-t border-[#ddd] max-sm:w-[calc(100%-28px)] max-sm:mt-5">
+          <section className="w-[calc(100%-88px)] mx-auto mt-[34px] pt-[34px] border-t border-stroke max-sm:w-[calc(100%-28px)] max-sm:mt-5">
             <div className="flex items-end justify-between gap-5 mb-5 max-sm:flex-col max-sm:items-start">
               <div>
-                <p className="m-0 text-[#666] text-[15px] font-bold">真實交車紀錄</p>
-                <h2 className="mt-0.5 mb-0 text-[28px] leading-tight max-sm:text-[23px]">
+                <p className="m-0 text-ink-muted text-[15px] font-bold">真實交車紀錄</p>
+                <h2 className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">
                   每一位車主的笑容，都是我最大的動力
                 </h2>
               </div>
@@ -236,15 +241,15 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             id="contact"
             data-entry="contact"
             data-car-id={cars.find((car) => car.name === form.car)?.id}
-            className="w-[calc(100%-88px)] mx-auto mt-[34px] p-[26px] bg-white border border-[#e7e7e7] rounded-[18px] shadow-[0_12px_30px_rgba(20,20,20,0.08)] max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:p-[18px]"
+            className="w-[calc(100%-88px)] mx-auto mt-[34px] p-[26px] bg-surface border border-stroke rounded-card shadow-card max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:p-[18px]"
           >
             <div className="flex items-center gap-[14px] mb-[22px]">
-              <div className="flex-shrink-0 grid place-items-center w-12 h-12 rounded-full bg-[#e60012] text-white text-[22px] font-extrabold">
-                💬
+              <div className="flex-shrink-0 grid place-items-center w-12 h-12 rounded-full bg-brand text-white">
+                <ContactIcon type="inquiry" className="h-6 w-6" />
               </div>
               <div>
-                <p className="m-0 text-[#666] text-[15px] font-bold">快速諮詢</p>
-                <h2 tabIndex={-1} id="contact-heading" className="mt-0.5 mb-0 text-[28px] leading-tight max-sm:text-[23px]">
+                <p className="m-0 text-ink-muted text-[15px] font-bold">快速諮詢</p>
+                <h2 tabIndex={-1} id="contact-heading" className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">
                   留下需求，我將盡快與您聯繫
                 </h2>
               </div>
@@ -252,25 +257,25 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
 
             {submitted ? (
               <div className="text-center py-8 space-y-3" role="status">
-                <div className="flex-shrink-0 grid place-items-center w-16 h-16 rounded-full bg-[#e60012] text-white text-[30px] font-extrabold mx-auto">
+                <div className="flex-shrink-0 grid place-items-center w-16 h-16 rounded-full bg-brand text-white text-[30px] font-extrabold mx-auto">
                   ✓
                 </div>
-                <h3 className="text-2xl font-bold text-[#202020]">需求已收件</h3>
-                <p className="text-[#666]">
-                  我會盡快與你聯繫！也可以直接加 LINE 😊
+                <h3 className="text-2xl font-bold text-ink">需求已收件</h3>
+                <p className="text-ink-muted">
+                  我會盡快與你聯繫！也可以直接加 LINE
                 </p>
               </div>
             ) : (
               <div className="grid grid-cols-[280px_1fr] gap-[34px] items-stretch max-lg:grid-cols-1">
-                <aside className="grid place-items-center content-center min-h-[320px] p-6 border border-[#e7e7e7] rounded-2xl text-center bg-white max-lg:min-h-[auto] max-lg:py-8 max-sm:hidden">
+                <aside className="grid place-items-center content-center min-h-[320px] p-6 border border-stroke rounded-card text-center bg-surface-muted/50 max-lg:min-h-[auto] max-lg:py-8 max-sm:hidden">
                   <img
                     src="/images/line-qr.jpg"
                     alt="LINE QR Code"
-                    className="w-[180px] h-[180px] object-contain rounded-xl"
+                    className="w-[180px] h-[180px] object-contain rounded-control bg-surface p-1.5 shadow-card"
                     onError={(event) => { event.currentTarget.hidden = true; }}
                   />
-                  <h3 className="mt-4 text-[22px] font-bold text-[#202020]">掃碼加入 LINE</h3>
-                  <p className="m-0 text-[#666] text-sm">詢問車款、報價與試乘</p>
+                  <h3 className="mt-4 text-[22px] font-bold text-ink">掃碼加入 LINE</h3>
+                  <p className="m-0 text-ink-muted text-sm">詢問車款、報價與試乘</p>
                 </aside>
 
                 <form onSubmit={handleSubmit} className="grid gap-[14px]" aria-busy={sending}>
@@ -278,20 +283,20 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                   <div className="hidden" aria-hidden="true">
                     <label>網站<input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} /></label>
                   </div>
-                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold max-sm:grid-cols-1 max-sm:gap-1.5">
-                    <span>姓名 <span aria-hidden="true" className="text-xs font-normal text-[#666]">必填</span></span>
+                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold text-ink max-sm:grid-cols-1 max-sm:gap-1.5">
+                    <span>姓名 <span aria-hidden="true" className="text-xs font-normal text-ink-muted">必填</span></span>
                     <input
                       required
                       maxLength={50}
                       autoComplete="name"
                       value={form.name}
                       onChange={(e) => update("name", e.target.value)}
-                      className="w-full h-12 px-4 border border-[#d9d9d9] rounded-lg bg-white text-[#555] font-inherit outline-none focus:border-[#e60012] focus:ring-2 focus:ring-[rgba(230,0,18,0.18)] transition-all"
+                      className="w-full h-12 px-4 border border-stroke-strong rounded-control bg-surface font-normal text-ink placeholder:text-ink-muted font-inherit outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all"
                       placeholder="請輸入您的姓名"
                     />
                   </label>
-                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold max-sm:grid-cols-1 max-sm:gap-1.5">
-                    <span>聯絡方式 <span aria-hidden="true" className="text-xs font-normal text-[#666]">必填</span></span>
+                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold text-ink max-sm:grid-cols-1 max-sm:gap-1.5">
+                    <span>聯絡方式 <span aria-hidden="true" className="text-xs font-normal text-ink-muted">必填</span></span>
                     <input
                       required
                       maxLength={30}
@@ -299,16 +304,16 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                       value={form.contact}
                       onChange={(e) => update("contact", e.target.value)}
                       type="tel"
-                      className="w-full h-12 px-4 border border-[#d9d9d9] rounded-lg bg-white text-[#555] font-inherit outline-none focus:border-[#e60012] focus:ring-2 focus:ring-[rgba(230,0,18,0.18)] transition-all"
+                      className="w-full h-12 px-4 border border-stroke-strong rounded-control bg-surface font-normal text-ink placeholder:text-ink-muted font-inherit outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all"
                       placeholder="請輸入手機號碼"
                     />
                   </label>
-                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold max-sm:grid-cols-1 max-sm:gap-1.5">
-                    <span>想了解車款 <span aria-hidden="true" className="text-xs font-normal text-[#666]">選填</span></span>
+                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold text-ink max-sm:grid-cols-1 max-sm:gap-1.5">
+                    <span>想了解車款 <span aria-hidden="true" className="text-xs font-normal text-ink-muted">選填</span></span>
                     <select
                       value={form.car}
                       onChange={(e) => update("car", e.target.value)}
-                      className="w-full h-12 px-4 border border-[#d9d9d9] rounded-lg bg-white text-[#555] font-inherit outline-none focus:border-[#e60012] focus:ring-2 focus:ring-[rgba(230,0,18,0.18)] transition-all"
+                      className={`w-full h-12 px-4 border border-stroke-strong rounded-control bg-surface font-normal font-inherit outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all ${form.car ? "text-ink" : "text-ink-muted"}`}
                     >
                       <option value="">請選擇想了解的車款</option>
                       {cars.map((c) => (
@@ -319,12 +324,12 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                       <option value="還不確定">還不確定</option>
                     </select>
                   </label>
-                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold max-sm:grid-cols-1 max-sm:gap-1.5">
-                    <span>購車用途 <span aria-hidden="true" className="text-xs font-normal text-[#666]">選填</span></span>
+                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold text-ink max-sm:grid-cols-1 max-sm:gap-1.5">
+                    <span>購車用途 <span aria-hidden="true" className="text-xs font-normal text-ink-muted">選填</span></span>
                     <select
                       value={form.usage}
                       onChange={(e) => update("usage", e.target.value)}
-                      className="w-full h-12 px-4 border border-[#d9d9d9] rounded-lg bg-white text-[#555] font-inherit outline-none focus:border-[#e60012] focus:ring-2 focus:ring-[rgba(230,0,18,0.18)] transition-all"
+                      className={`w-full h-12 px-4 border border-stroke-strong rounded-control bg-surface font-normal font-inherit outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all ${form.usage ? "text-ink" : "text-ink-muted"}`}
                     >
                       <option value="">請選擇購車用途</option>
                       {usageOptions.map((u) => (
@@ -334,12 +339,12 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                       ))}
                     </select>
                   </label>
-                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold max-sm:grid-cols-1 max-sm:gap-1.5">
-                    <span>預算區間 <span aria-hidden="true" className="text-xs font-normal text-[#666]">選填</span></span>
+                  <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold text-ink max-sm:grid-cols-1 max-sm:gap-1.5">
+                    <span>預算區間 <span aria-hidden="true" className="text-xs font-normal text-ink-muted">選填</span></span>
                     <select
                       value={form.budget}
                       onChange={(e) => update("budget", e.target.value)}
-                      className="w-full h-12 px-4 border border-[#d9d9d9] rounded-lg bg-white text-[#555] font-inherit outline-none focus:border-[#e60012] focus:ring-2 focus:ring-[rgba(230,0,18,0.18)] transition-all"
+                      className={`w-full h-12 px-4 border border-stroke-strong rounded-control bg-surface font-normal font-inherit outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all ${form.budget ? "text-ink" : "text-ink-muted"}`}
                     >
                       <option value="">請選擇預算區間</option>
                       {budgetRanges.map((b) => (
@@ -349,14 +354,14 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                       ))}
                     </select>
                   </label>
-                  <p className="text-xs text-[#666] leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     資料僅用於購車諮詢與聯繫，可透過 LINE 要求更正或刪除。
                   </p>
-                  {formError && <p role="alert" className="p-3 rounded-lg bg-red-50 text-[#b9000e] text-sm">{formError}</p>}
+                  {formError && <p role="alert" className="p-3 rounded-control bg-brand-soft text-brand text-sm">{formError}</p>}
                   <button
                     type="submit"
                     disabled={sending}
-                    className="w-full h-[54px] mt-1 border-0 rounded-[10px] bg-[#e60012] text-white font-black text-[19px] tracking-[0.08em] cursor-pointer transition-all hover:bg-[#b9000e] hover:-translate-y-px disabled:opacity-50"
+                    className="w-full h-[54px] mt-1 border-0 rounded-control bg-brand text-white font-black text-[19px] tracking-[0.08em] cursor-pointer transition-all hover:bg-brand-hover hover:-translate-y-px disabled:opacity-50"
                   >
                     {sending ? "送出中⋯" : "送出需求"}
                   </button>
@@ -367,10 +372,10 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           </section>
 
           {/* ═══════ 購車資訊入口 ═══════ */}
-          <div className="mx-auto mt-8 grid w-[calc(100%-88px)] grid-cols-2 border-y border-[#ddd] max-sm:w-[calc(100%-28px)]">
-            {[{ id: "guides", title: "購車指南" }, { id: "faq", title: "常見 QA" }].map((item) => <section key={item.id} id={item.id} aria-labelledby={`home-${item.id}-heading`} className="min-w-0 scroll-mt-6 first:border-r first:border-[#ddd]">
-              <Link href={`/${item.id}`} className="flex items-center justify-between gap-3 px-4 py-6 text-[#333] no-underline transition-colors hover:bg-[#eee] sm:px-6">
-                <h2 id={`home-${item.id}-heading`} className="text-lg font-bold sm:text-xl">{item.title}</h2><span aria-hidden="true" className="text-[#b9000e]">→</span>
+          <div className="mx-auto mt-8 grid w-[calc(100%-88px)] grid-cols-2 border-y border-stroke max-sm:w-[calc(100%-28px)]">
+            {[{ id: "guides", title: "購車指南" }, { id: "faq", title: "常見 QA" }].map((item) => <section key={item.id} id={item.id} aria-labelledby={`home-${item.id}-heading`} className="min-w-0 scroll-mt-6 first:border-r first:border-stroke">
+              <Link href={`/${item.id}`} className="group flex items-center justify-between gap-3 px-4 py-6 text-ink no-underline transition-colors hover:bg-surface-muted sm:px-6">
+                <h2 id={`home-${item.id}-heading`} className="text-lg font-bold sm:text-xl">{item.title}</h2><span aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
             </section>)}
           </div>
@@ -379,7 +384,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             <LoanCalculator />
           </section>
 
-          <footer className="py-[26px] px-6 text-[#666] text-center text-sm">
+          <footer className="py-[26px] px-6 text-ink-muted text-center text-sm">
             {privacyNotice}
             © 2026 Suzuki 汽車顧問 {dealer.fullName}｜凱騰鈴木北投所
           </footer>

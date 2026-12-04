@@ -6,7 +6,7 @@ import CarPhotoGallery from "./CarPhotoGallery";
 
 export default function CarPageGallery({ car }: { car: Car }) {
   const [expanded, setExpanded] = useState(false);
-  return <div className="overflow-hidden rounded-2xl border border-[#ddd] bg-white">
+  return <div className="overflow-hidden rounded-card border border-stroke bg-surface shadow-card">
     <CarPhotoGallery car={car} photos={car.detail.galleryPhotos} expanded={expanded} onExpandedChange={setExpanded} />
   </div>;
 }

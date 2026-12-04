@@ -1,21 +1,21 @@
 import type { Guide, GuideCalculation, GuidePoint } from "@/data/guides";
 
 export function GuideChecklist({ points }: { points: GuidePoint[] }) {
-  return <ul className="divide-y divide-[#e8e2dd] rounded-xl border border-[#e8e2dd] bg-white px-4 sm:px-5">
+  return <ul className="divide-y divide-stroke rounded-card border border-stroke bg-surface px-4 shadow-card sm:px-5">
     {points.map((point) => <li key={point.label} className="flex gap-3 py-4">
-      <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-[#b9000e]" />
-      <div className="min-w-0"><h3 className="text-base font-bold leading-7 text-[#252525]">{point.label}</h3><p className="mt-1 text-[15px] leading-7 text-[#555]">{point.text}</p></div>
+      <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-brand" />
+      <div className="min-w-0"><h3 className="text-base font-bold leading-7 text-ink">{point.label}</h3><p className="mt-1 text-[15px] leading-7 text-ink-body">{point.text}</p></div>
     </li>)}
   </ul>;
 }
 
 export function GuideOptions({ options }: { options: NonNullable<Guide["sections"][number]["options"]> }) {
   return <div className={`grid gap-4 ${options.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
-    {options.map((option) => <section key={option.title} className="min-w-0 rounded-xl border border-[#ded6d0] bg-white p-5">
-      <h3 className="text-base font-bold text-[#333]">{option.title}</h3>
-      <p className="mb-4 mt-2 text-xl font-bold leading-8 text-[#b9000e]">{option.answer}</p>
-      <dl className="space-y-4 border-t border-[#eee7e2] pt-4 text-sm leading-7">
-        {option.facts.map((fact) => <div key={fact.label}><dt className="font-bold text-[#333]">{fact.label}</dt><dd className="mt-1 text-[#555]">{fact.text}</dd></div>)}
+    {options.map((option) => <section key={option.title} className="min-w-0 rounded-card border border-stroke bg-surface p-5 shadow-card">
+      <h3 className="text-base font-bold text-ink">{option.title}</h3>
+      <p className="mb-4 mt-2 text-xl font-bold leading-8 text-brand">{option.answer}</p>
+      <dl className="space-y-4 border-t border-stroke pt-4 text-sm leading-7">
+        {option.facts.map((fact) => <div key={fact.label}><dt className="font-bold text-ink">{fact.label}</dt><dd className="mt-1 text-ink-body">{fact.text}</dd></div>)}
       </dl>
     </section>)}
   </div>;
@@ -23,38 +23,38 @@ export function GuideOptions({ options }: { options: NonNullable<Guide["sections
 
 export function GuideComparison({ comparison }: { comparison: NonNullable<Guide["sections"][number]["comparison"]> }) {
   return <div>
-    <div className="hidden rounded-xl border border-[#ded6d0] bg-white px-5 pb-2 md:block">
+    <div className="hidden rounded-card border border-stroke bg-surface px-5 pb-2 shadow-card md:block">
       <table className="w-full table-fixed border-collapse text-left text-sm leading-7">
-        <caption className="py-4 text-left text-base font-bold text-[#333]">{comparison.caption}</caption>
+        <caption className="py-4 text-left text-base font-bold text-ink">{comparison.caption}</caption>
         <thead>
-          <tr className="border-y border-[#ded6d0] bg-[#f5f1ed]">
-            <th scope="col" className="w-[26%] px-3 py-3 align-top font-bold text-[#333]">比較項目</th>
-            {comparison.columns.map((column) => <th key={column} scope="col" className="px-3 py-3 align-top font-bold text-[#333]">{column}</th>)}
+          <tr className="border-y border-stroke bg-surface-muted">
+            <th scope="col" className="w-[26%] px-3 py-3 align-top font-bold text-ink">比較項目</th>
+            {comparison.columns.map((column) => <th key={column} scope="col" className="px-3 py-3 align-top font-bold text-ink">{column}</th>)}
           </tr>
         </thead>
-        <tbody className="divide-y divide-[#e8e2dd]">
+        <tbody className="divide-y divide-stroke">
           {comparison.rows.map((row) => <tr key={row.label}>
-            <th scope="row" className="px-3 py-4 align-top font-bold text-[#333]">{row.label}</th>
-            {row.values.map((value, index) => <td key={comparison.columns[index]} className="px-3 py-4 align-top text-[#555]">{value}</td>)}
+            <th scope="row" className="px-3 py-4 align-top font-bold text-ink">{row.label}</th>
+            {row.values.map((value, index) => <td key={comparison.columns[index]} className="px-3 py-4 align-top text-ink-body">{value}</td>)}
           </tr>)}
         </tbody>
       </table>
     </div>
     <div className="md:hidden">
-      <p className="mb-3 text-base font-bold leading-7 text-[#333]">{comparison.caption}</p>
+      <p className="mb-3 text-base font-bold leading-7 text-ink">{comparison.caption}</p>
       <div className="space-y-3">
-        {comparison.rows.map((row) => <section key={row.label} className="overflow-hidden rounded-xl border border-[#ded6d0] bg-white">
-          <h3 className="border-b border-[#ded6d0] bg-[#f5f1ed] px-4 py-3 text-base font-bold leading-7 text-[#333]">{row.label}</h3>
-          <dl className="divide-y divide-[#e8e2dd] px-4">
+        {comparison.rows.map((row) => <section key={row.label} className="overflow-hidden rounded-card border border-stroke bg-surface shadow-card">
+          <h3 className="border-b border-stroke bg-surface-muted px-4 py-3 text-base font-bold leading-7 text-ink">{row.label}</h3>
+          <dl className="divide-y divide-stroke px-4">
             {comparison.columns.map((column, index) => <div key={column} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3 py-3 text-sm leading-7">
-              <dt className="font-bold text-[#333]">{column}</dt>
-              <dd className="text-[#555]">{row.values[index]}</dd>
+              <dt className="font-bold text-ink">{column}</dt>
+              <dd className="text-ink-body">{row.values[index]}</dd>
             </div>)}
           </dl>
         </section>)}
       </div>
     </div>
-    {comparison.note && <p className="mt-3 text-sm leading-7 text-[#665c56]">{comparison.note}</p>}
+    {comparison.note && <p className="mt-3 text-sm leading-7 text-ink-muted">{comparison.note}</p>}
   </div>;
 }
 
