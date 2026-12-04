@@ -1,8 +1,11 @@
 import type { SiteLocale } from "./locales";
+import { dealer } from "./site";
+
+export const carCatalogTitle = `SUZUKI 全車款總覽｜價格比較與 3D 線上賞車｜${dealer.fullName}`;
 
 export const carCatalogContent: Record<SiteLocale, { description: string; browse: string }> = {
   "zh-TW": {
-    description: "查看台灣 SUZUKI 六款車型的建議售價與特色，比較車款，再深入了解規格、空間與用車資訊。",
+    description: "比較台灣 SUZUKI 六款車的建議售價與規格。點選車款進入 3D 線上賞車，360° 旋轉車身、切換車色，從不同角度看外觀。",
     browse: "車款總覽與比較",
   },
   en: {
