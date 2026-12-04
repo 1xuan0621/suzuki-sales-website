@@ -52,19 +52,19 @@ export default async function LocalizedPage({ params }: Props) {
                 href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
+                className="grid h-11 w-11 place-items-center rounded-full bg-[#145DBF] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#0F4C9B]"
                 aria-label="Facebook"
               >
-                <ContactIcon type="facebook" className="h-5 w-5" />
+                f
               </a>
               <a
                 href="https://www.threads.net/@lian____06"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="grid h-11 w-11 place-items-center rounded-full bg-white/15 text-white no-underline ring-1 ring-white/30 transition-colors hover:bg-white/25"
+                className="grid h-11 w-11 place-items-center rounded-full bg-[#000] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#222]"
                 aria-label="Threads"
               >
-                <ContactIcon type="threads" className="h-5 w-5" />
+                @
               </a>
             </div>
           </div>
