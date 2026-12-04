@@ -34,8 +34,8 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             className="relative px-11 pb-[50px] pt-[34px] text-white overflow-hidden lg:py-8 max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5"
             style={{ background: "var(--hero-gradient)" }}
           >
-            <div className="absolute w-[420px] h-[110px] -left-[120px] bottom-12 bg-white/8 skew-x-[-24deg] pointer-events-none max-sm:hidden" />
-            <div className="absolute w-[360px] h-[160px] -right-[100px] top-[88px] bg-white/8 skew-x-[-24deg] pointer-events-none max-sm:hidden" />
+            <div className="absolute w-[420px] h-[110px] -left-[120px] bottom-12 bg-white/[0.05] skew-x-[-24deg] pointer-events-none max-sm:hidden" />
+            <div className="absolute w-[360px] h-[160px] -right-[100px] top-[88px] bg-white/[0.05] skew-x-[-24deg] pointer-events-none max-sm:hidden" />
 
             <div className="relative z-10 flex items-center gap-10 lg:gap-7 xl:gap-9 max-md:flex-col max-md:text-center max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-4 max-sm:text-left">
               {/* 大頭照 */}
@@ -63,32 +63,32 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 </div>
               </div>
 
-              <div className="min-w-0 flex-1 max-sm:contents lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-7 xl:gap-x-8 lg:gap-y-3">
-                <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
+              <div className="min-w-0 flex-1 max-sm:contents lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-7 xl:gap-x-8 lg:gap-y-2">
+                <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:flex lg:flex-col lg:justify-between">
                   <h1
                     className="m-0 text-[clamp(44px,7vw,72px)] leading-none tracking-[0.06em] font-bold lg:text-[52px] xl:text-[58px] max-sm:text-4xl"
                   >
-                    <span className="mb-4 flex items-center gap-3 text-xl leading-snug tracking-normal lg:mb-2.5 lg:gap-2.5 lg:text-[17px] max-md:justify-center max-sm:mb-2 max-sm:justify-start max-sm:gap-2 max-sm:text-sm">
+                    <span className="mb-4 flex items-center gap-3 text-xl leading-snug tracking-normal lg:mb-2.5 lg:h-9 lg:gap-2.5 lg:text-[17px] max-md:justify-center max-sm:mb-2 max-sm:h-auto max-sm:justify-start max-sm:gap-2 max-sm:text-sm">
                       <img
                         src="/suzuki-logo.svg"
                         alt="SUZUKI"
                         width={496}
                         height={332}
-                        className="h-[42px] w-auto shrink-0 brightness-0 invert lg:h-[34px] max-sm:h-[26px]"
+                        className="h-[42px] w-auto shrink-0 brightness-0 invert lg:h-[32px] max-sm:h-[26px]"
                       />
                       <span>台北汽車顧問</span>
                     </span>
                     {dealer.fullName}
                   </h1>
-                  <p className="inline-block mt-[18px] pb-3 border-b-2 border-white/80 text-[19px] tracking-[0.18em] lg:mt-3 lg:border-b-0 lg:pb-0 lg:text-[16px] xl:text-[17px] lg:tracking-[0.14em] lg:whitespace-nowrap max-sm:hidden">
-                    全台購車諮詢 / 台北預約試乘
+                  <p className="inline-block mt-[18px] pb-3 border-b-2 border-white/80 text-[19px] font-medium tracking-[0.18em] lg:mt-3 lg:border-b-0 lg:pb-0 lg:text-[16px] xl:text-[17px] lg:tracking-[0.16em] lg:whitespace-nowrap max-sm:hidden">
+                    全台購車諮詢
                   </p>
                 </div>
 
-                <div className="max-sm:contents lg:col-start-2 lg:row-start-2 lg:self-end lg:border-l lg:border-white/25 lg:pl-7 xl:pl-8">
-                  <p className="mt-3 max-w-[700px] text-balance text-[15px] leading-7 text-white lg:mt-0 lg:max-w-[535px] lg:text-pretty lg:leading-[1.7] max-sm:hidden">{dealer.biography}</p>
-                  <p className="mt-2 max-w-[650px] text-balance text-sm leading-7 text-white/95 lg:mt-1.5 lg:max-w-[535px] lg:text-pretty lg:leading-[1.7] max-sm:hidden">{introduction}</p>
-                  <p className="hidden text-balance text-[15px] leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
+                <div className="max-sm:contents lg:col-start-2 lg:row-start-2 lg:self-end lg:border-l lg:border-white/30 lg:pl-7 xl:pl-8">
+                  <p className="mt-3 max-w-[700px] text-balance text-[15px] font-medium leading-7 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.14)] lg:mt-0 lg:max-w-none lg:text-pretty lg:leading-[1.7] max-sm:hidden">{dealer.biography}</p>
+                  <p className="mt-2 max-w-[650px] text-balance text-[15px] font-medium leading-7 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.14)] lg:mt-1.5 lg:max-w-none lg:text-pretty lg:leading-[1.7] max-sm:hidden">{introduction}</p>
+                  <p className="hidden text-balance text-[15px] font-medium leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
                 </div>
 
                 {/* 社群按鈕 — 僅 logo 小圓 */}
@@ -97,7 +97,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                     href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="grid h-11 w-11 place-items-center rounded-full bg-[#145DBF] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#0F4C9B]"
+                    className="grid h-11 w-11 place-items-center rounded-full bg-[#145DBF] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#0F4C9B] lg:h-9 lg:w-9 lg:text-[15px]"
                     aria-label="Facebook 粉絲專頁"
                   >
                     f
@@ -106,7 +106,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                     href="https://www.threads.net/@lian____06"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="grid h-11 w-11 place-items-center rounded-full bg-[#000] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#222]"
+                    className="grid h-11 w-11 place-items-center rounded-full bg-[#000] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#222] lg:h-9 lg:w-9 lg:text-[15px]"
                     aria-label="Threads"
                   >
                     @
