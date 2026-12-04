@@ -3,6 +3,9 @@ import { pathToFileURL } from "node:url";
 import { chromium } from "@playwright/test";
 
 // Local usage: node scripts/render-car-previews.mjs http://localhost:3000 swift e-vitara
+// The catalog center-crops this taller frame so even its narrowest two-column
+// cards can reveal another 20 CSS pixels of scenery above and below the car.
+const frame = { width: 960, height: 840 };
 const cars = ["swift", "e-vitara", "vitara", "s-cross", "carry", "jimny"];
 export async function renderCarPreviews(baseUrl = "http://localhost:3000", selected = []) {
   const targets = selected.length ? selected : cars;
@@ -17,13 +20,13 @@ export async function renderCarPreviews(baseUrl = "http://localhost:3000", selec
       const section = page.locator(`#${id}-3d`);
       await section.getByRole("button", { name: "車頭", exact: true }).click();
       const canvas = section.locator("canvas");
-      await canvas.evaluate((element) =>
-        Object.assign(element.parentElement.style, { width: "960px", height: "540px" }),
-      );
-      await page.waitForFunction((selector) => {
-        const element = document.querySelector(selector);
-        return element?.width === 960 && element.height === 540 && element.dataset.environment === "urban";
-      }, `#${id}-3d canvas`);
+      await canvas.evaluate((element, { width, height }) => {
+        Object.assign(element.parentElement.style, { width: `${width}px`, height: `${height}px` });
+      }, frame);
+      await page.waitForFunction(({ id, width, height }) => {
+        const element = document.querySelector(`#${id}-3d canvas`);
+        return element?.width === width && element.height === height && element.dataset.environment === "urban";
+      }, { id, ...frame });
 
       const dataUrl = await canvas.evaluate(async (element) => {
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));

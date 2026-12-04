@@ -10,11 +10,13 @@ SWIFT 以台灣現售第四代五門 1.2 輕油電為基準。依 2026.08 台灣
 
 用不同車色與角度核對 SWIFT 的蚌殼引擎蓋、前保桿下緣、五組切削輪輻、後門把手及 C 形尾燈。照片取自 CARNEWS 橘色與 8891 黃灰雙色實車，影片對照台灣原廠廣告與本地媒體道路試駕。資料僅供建模比對。[CARNEWS 試駕](https://www.carnews.com/testdrive/374843)、[8891 試駕](https://c.8891.com.tw/trialrun/suzuki/swift/2314)、[台灣 Suzuki 影片](https://www.youtube.com/watch?v=nDbKPPQql5o)、[U-CAR 試駕影片](https://www.youtube.com/watch?v=igzUAzgwe8U)、[BuyCar 試駕影片](https://www.youtube.com/watch?v=abLsK5dnFOk)
 
+2026-12-05 依台灣 Suzuki 的橘色 360° 外觀、燈組近照與行駛影片，重建 SWIFT 引擎蓋弧度、車門鈑金及前後燈組。車卡從同一個互動模型取景。[台灣 Suzuki SWIFT 外觀](https://www.taiwansuzuki.com.tw/cars/swift) · [行駛中的前側視角](https://www.youtube.com/watch?v=857V9oIK40Y&t=16s) · [車尾燈近照](https://www.youtube.com/watch?v=nDbKPPQql5o&t=7s)
+
 其餘車款以官方影片核對輪拱、尾燈、貨台等外觀細節。[e VITARA](https://www.taiwansuzuki.com.tw/uploads/car_list/video-176708771766.mp4)、[VITARA](https://www.globalsuzuki.com/automobile/lineup/vitara/mp4/movie.mp4)、[S-CROSS](https://www.taiwansuzuki.com.tw/uploads/car_list/174739363551.mp4)、[CARRY](https://www.taiwansuzuki.com.tw/uploads/car_list/175758337647.mp4)
 
-各車款的預設街景由 Three.js 繪製。Jimny 搭配山路觀景點，SWIFT 是紅綠燈路口，CARRY 是市場卸貨區，e VITARA 是充電站，VITARA 是郵局街角，S-CROSS 是河岸拱橋。進入車頁後可旋轉視角或切換其他背景。
+各車款的預設街景由 Three.js 繪製。Jimny 搭配山路觀景點，SWIFT 是紅綠燈路口，CARRY 是市場卸貨區，e VITARA 是充電站，VITARA 是郵局街角，S-CROSS 是河岸拱橋。街景物件延伸至車側及車後，進入車頁後可環繞查看，縮放範圍為 50% 至 200%。
 
-車款總覽與賞車載入畫面共用 `public/images/<車款 ID>-3d.webp`。預覽圖是從實際模型輸出的 960 × 540 WebP，採用各車款進入互動賞車時的街景、預設車色與接地陰影。啟動本機網站後，使用專案的 Playwright Chromium 重新產生有變動的車型。以下指令只更新 SWIFT 與 e VITARA。
+車款總覽與賞車載入畫面共用 `public/images/<車款 ID>-3d.webp`。預覽圖是從實際模型輸出的 960 × 840 WebP，採用各車款進入互動賞車時的街景、預設車色與接地陰影。總覽車卡依寬度從中央取景，上下多保留的街景也可用於手機雙欄版面。啟動本機網站後，使用專案的 Playwright Chromium 重新產生有變動的車型。以下指令只更新 SWIFT 與 e VITARA。
 
 ```sh
 node scripts/render-car-previews.mjs http://localhost:3000 swift e-vitara

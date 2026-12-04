@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { CarId } from "@/data/site";
-import type { Car3DEnvironmentId, Car3DView } from "@/components/car3d/configurations";
+import { maxZoomPercent, minZoomPercent, type Car3DEnvironmentId, type Car3DView } from "@/components/car3d/configurations";
 import type { CarModelHandle } from "../car3d/modelParts";
 import { createShowroomWorld, type ShowroomWorld } from "./environment";
 
@@ -270,7 +270,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
 
   function setZoom(factor: number) {
     if (disposed || failed || !Number.isFinite(factor)) return;
-    const zoom = THREE.MathUtils.clamp(factor, 0.75, 2.0);
+    const zoom = THREE.MathUtils.clamp(factor, minZoomPercent / 100, maxZoomPercent / 100);
     if (zoom === camera.zoom) return;
     camera.zoom = zoom;
     camera.updateProjectionMatrix();
@@ -339,14 +339,21 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     const width = host.clientWidth;
     const height = host.clientHeight;
     if (!renderer || !width || !height) return;
-    const aspect = width / height;
+    // Extend the poster above and below the original 16:9 frame without moving
+    // the camera. The viewer itself always frames the actual display area.
+    const framingHeight = capturePreview ? width * 9 / 16 : height;
+    const aspect = width / framingHeight;
     const footprint = Math.hypot(size.x, size.z);
     const fillFactor = 0.59;
     const halfHeight = fillFactor * Math.max(size.y * 1.15, footprint / Math.max(aspect, 0.9));
     const lensSlope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    camera.aspect = aspect;
     cameraDistance = Math.max(5.4, halfHeight / lensSlope + 0.55);
-    camera.updateProjectionMatrix();
+    if (capturePreview) {
+      camera.setViewOffset(width, framingHeight, 0, (framingHeight - height) / 2, width, height);
+    } else {
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+    }
     const pixelRatio = renderer.getPixelRatio();
     if (canvas.width !== Math.floor(width * pixelRatio) || canvas.height !== Math.floor(height * pixelRatio)) {
       renderer.setSize(width, height, false);

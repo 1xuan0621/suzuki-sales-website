@@ -17,20 +17,37 @@ import { bodywork, panel, stroke } from "./unibody";
 export function createSwift(): CarModelHandle {
   const m = baseMaterials(0xe66421);
   const shell = new THREE.Group();
-  m.clearLens.opacity = 0.10;
-  m.clearLens.roughness = 0.21;
+  m.clearLens.opacity = 0.075;
+  m.clearLens.roughness = 0.18;
+  m.clearLens.envMapIntensity = 0.32;
   const lampBack = m.black.clone();
   lampBack.name = "Swift headlamp housing";
   lampBack.color.setHex(0x222831);
   lampBack.roughness = 0.42;
-  m.paint.roughness = 0.35;
-  m.roofPaint.roughness = 0.35;
-  m.glass.color.setHex(0x303639);
-  m.glass.opacity = 0.91;
-  m.glass.roughness = 0.15;
+  const reflectorPocket = m.steel.clone();
+  reflectorPocket.name = "Swift smoked reflector";
+  reflectorPocket.color.setHex(0x555d62);
+  reflectorPocket.roughness = .42;
+  for (const finish of [m.paint, m.roofPaint]) {
+    finish.roughness = 0.40;
+    finish.metalness = 0.45;
+    finish.envMapIntensity = 0.65;
+    finish.shadowSide = THREE.DoubleSide;
+  }
+  m.glass.color.setHex(0x252a2b);
+  m.glass.opacity = 0.70;
+  m.glass.roughness = 0.19;
+  m.glass.envMapIntensity = 0.19;
   m.alloy.roughness = 0.32;
   const handlePocket = m.paint.clone();
   handlePocket.name = "Swift handle well";
+  const lensGlass = m.glass.clone();
+  lensGlass.name = "Swift projector lens";
+  lensGlass.color.setHex(0x587283);
+  lensGlass.vertexColors = false;
+  lensGlass.transparent = false;
+  lensGlass.depthWrite = true;
+  lensGlass.metalness = .32;
   const car = bodywork(shell, m, {
     // Match the Taiwan showroom's side elevation to the 2,450 mm wheelbase.
     belt: [
@@ -40,10 +57,10 @@ export function createSwift(): CarModelHandle {
       [-0.76, 0.831, 1.013],
       [0.06, 0.828, 0.991],
       [0.82, 0.824, 0.977],
-      [1.12, 0.824, 0.967],
-      [1.38, 0.830, 0.905],
-      [1.68, 0.820, 0.866],
-      [1.93, 0.768, 0.830],
+      [1.12, 0.824, 0.954],
+      [1.38, 0.830, 0.918],
+      [1.68, 0.820, 0.875],
+      [1.93, 0.776, 0.817],
     ],
     floor: 0.205,
     axles: [-1.26, 1.19],
@@ -53,10 +70,10 @@ export function createSwift(): CarModelHandle {
     rim: 0.2032,
     track: 1.480,
     rearTrack: 1.485,
-    opening: 0.344,
+    opening: 0.349,
     angular: false,
     endSweep: [0.237, 0.30],
-    cabin: [[-1.70, -1.353, 0.588, 1.352], [-1.23, -1.02, 0.647, 1.419], [-0.44, -0.38, 0.677, 1.443], [0.28, 0.17, 0.656, 1.435], [
+    cabin: [[-1.78, -1.375, 0.592, 1.365], [-1.23, -1.02, 0.647, 1.419], [-0.44, -0.38, 0.677, 1.443], [0.28, 0.17, 0.656, 1.435], [
       1.044,
       0.413,
       0.598,
@@ -80,10 +97,12 @@ export function createSwift(): CarModelHandle {
     [-0.578, 0.427],
     [-0.611, 0.51],
   ];
-  panel(shell, m.glossBlack, front, grille, [0, 0, 1], 0.007, 0.071, 0.035);
+  // The factory insert is broad and subtly inset under the painted fascia.
+  const grilleSurface = (u: number, v: number, d: number) => front(u * 1.10, .019 + v * .977, d);
+  panel(shell, m.glossBlack, grilleSurface, grille, [0, 0, 1], 0.007, 0.071, 0.035);
   const grilleSlats = m.trim.clone();
   grilleSlats.name = "Swift grille cell";
-  grilleSlats.color.setHex(0x151719);
+  grilleSlats.color.setHex(0x1a1c1e);
   for (let row = 0; row < 4; row++) {
     const v = .344 + row * .108;
     for (let column = -5; column <= 5; column++) {
@@ -93,7 +112,7 @@ export function createSwift(): CarModelHandle {
       panel(
         shell,
         grilleSlats,
-        front,
+        grilleSurface,
         [
           [u - .067, v + .017],
           [u - .042, v + .044],
@@ -109,13 +128,13 @@ export function createSwift(): CarModelHandle {
         .004,
         .04,
       );
-      stroke(shell, grilleSlats, front, [[u + .052, v + .01], [u + .063, v - .025], [u + .04, v - .055]], .004, .012);
+      stroke(shell, grilleSlats, grilleSurface, [[u + .052, v + .01], [u + .063, v - .025], [u + .04, v - .055]], .004, .012);
     }
   }
   panel(
     shell,
     m.black,
-    front,
+    grilleSurface,
     [[-.195, .739], [.195, .739], [.157, .633], [.113, .615], [-.116, .615], [-.16, .633]],
     [0, 0, 1],
     .018,
@@ -123,7 +142,7 @@ export function createSwift(): CarModelHandle {
     .035,
   );
   // The dark lower valance has a rolled lip below a separate inset air slot.
-  const valance = (u: number, v: number, d: number) => front(u, v, d + .018 + .024 * Math.exp(-Math.pow((v - .045) / .033, 2)));
+  const valance = (u: number, v: number, d: number) => front(u, v, d + .009 + .012 * Math.exp(-Math.pow((v - .045) / .06, 2)));
   panel(
     shell,
     m.trim,
@@ -178,7 +197,10 @@ export function createSwift(): CarModelHandle {
   addSuzukiBadge(shell, m.chrome, front(0, 0.866, 0.012), 0.086);
   for (const sign of [-1, 1] as const) {
     const mirror = (pts: Point[]): Point[] => pts.map(([u, v]) => [sign * u, v]);
-    const flank = car.side(sign), optics = car.headlamp(sign), sideGlass = car.cabinSide(sign);
+    const flank = car.side(sign), lens = car.headlamp(sign), sideGlass = car.cabinSide(sign);
+    // The Taiwan headlamp sweeps across the nose to the wing in one shallow wedge.
+    const optics = (u: number, v: number, d: number) =>
+      lens(.723 + (u - .65) * 1.07, .993 + (v - 1) * .755, d);
     const outward: Position = [sign, 0, 1];
     const head: Point[] = [
       [.654, .603],
@@ -205,20 +227,20 @@ export function createSwift(): CarModelHandle {
       .036,
       .023,
     );
-    const optic = (centerU: number, centerV: number, rx: number, ry: number): Point[] =>
-      Array.from({ length: 24 }, (_, i) => [centerU + rx * Math.cos(i * Math.PI / 12), centerV + ry * Math.sin(i * Math.PI / 12)]);
-    panel(shell, m.alloyDark, optics, optic(.867, .799, .062, .065), outward, .011, .002, .015);
-    panel(shell, lampBack, optics, optic(.869, .797, .051, .054), outward, .013, .002, .015);
-    panel(
-      shell,
-      m.silver,
-      optics,
-      [[.856, .794], [.848, .814], [.862, .832], [.883, .824], [.888, .808], [.878, .789]],
-      outward,
-      .015,
-      .008,
-      .016,
-    );
+    // The projector sits high in its own rectangular bezel, above the light guide.
+    panel(shell, lampBack, optics, [[.831,.787],[.834,.903],[.855,.924],[.927,.922],[.944,.897],[.938,.788],[.917,.77],[.849,.77]], outward, .012, .012, .016);
+    const projector: Point[] = Array.from({ length: 24 }, (_, i) => [
+      .897 + .022 * Math.cos(i * Math.PI / 12), .851 + .052 * Math.sin(i * Math.PI / 12),
+    ]);
+    panel(shell, m.steel, optics, projector, outward, .014, .002, .012);
+    const glassDome = (u: number, v: number, d: number) => {
+      const radius = ((u - .897) / .022) ** 2 + ((v - .851) / .052) ** 2;
+      return optics(u, v, d + .009 * Math.max(0, 1 - radius));
+    };
+    panel(shell, lensGlass, glassDome, projector.map(([u, v]) => [
+      .897 + (u - .897) * .74, .851 + (v - .851) * .80,
+    ]), outward, .016, .002, .012);
+    panel(shell, m.silver, glassDome, [[.892,.862],[.896,.873],[.902,.871],[.901,.859]], outward, .018, .004, .01);
     panel(
       shell,
       m.drl,
@@ -242,6 +264,9 @@ export function createSwift(): CarModelHandle {
       .009,
       .02,
     );
+    for (const u of [.759, .798, .837, .876]) {
+      panel(shell, m.silver, optics, [[u,.573],[u+.024,.578],[u+.028,.590],[u+.004,.590]], outward, .014, .002, .012);
+    }
     panel(shell, m.clearLens, optics, head, outward, .018, .028, .022);
     stroke(
       shell,
@@ -252,7 +277,7 @@ export function createSwift(): CarModelHandle {
       .002,
     );
     // The hatch, lamp and rear wing meet on a single wraparound lens.
-    const tail = (u: number, v: number, d: number): Position => {
+    const tailGuide = (u: number, v: number, d: number): Position => {
       if (u <= 1) {
         const p = rear(sign * u, v, 0);
         const a = THREE.MathUtils.smoothstep(u, .56, 1) * Math.PI / 2;
@@ -260,52 +285,47 @@ export function createSwift(): CarModelHandle {
       }
       return flank(-1.93 + (u - 1) * 1.31, .205 + .737 * v, d);
     };
+    // Blend across the tangent between quarter panel and hatch. Optical trim
+    // follows the same curved cover without a kink in the reflected highlight.
+    const tail = (u: number, v: number, d: number): Position => {
+      const a = tailGuide(u - .020, v, d), b = tailGuide(u, v, d), c = tailGuide(u + .020, v, d);
+      return [0, 1, 2].map(i => (a[i] + 2 * b[i] + c[i]) * .25) as Position;
+    };
     const tailOut: Position = [sign, 0, -1];
-    const housing: Point[] = [[.564, .651], [.668, .91], [.735, .959], [.966, .97], [1.145, .982], [1.185, .943], [1.077, .771], [
-      .989,
-      .625,
-    ], [.725, .588]];
-    panel(shell, m.glossBlack, tail, housing, tailOut, .008, .027, .022);
-    panel(
-      shell,
-      m.chrome,
-      tail,
-      [[.622, .681], [.698, .896], [.750, .92], [.962, .931], [1.103, .948], [1.062, .863], [.973, .694], [.736, .650]],
-      tailOut,
-      .012,
-      .02,
-      .023,
-    );
-    panel(shell, lampBack, tail, [[.691, .736], [.754, .856], [.968, .88], [1.056, .896], [.982, .754]], tailOut, .014, .014, .025);
-    panel(
-      shell,
-      m.tailLed,
-      tail,
-      [[.650, .692], [.708, .751], [.93, .768], [1.048, .813], [1.013, .746], [.958, .713], [.759, .680]],
-      tailOut,
-      .018,
-      .008,
-      .023,
-    );
-    panel(
-      shell,
-      m.red,
-      tail,
-      [[.706, .886], [.75, .928], [.971, .947], [1.139, .965], [1.108, .934], [.972, .91], [.804, .889]],
-      tailOut,
-      .017,
-      .008,
-      .025,
-    );
-    for (const u of [.777, .822, .867, .912]) {
-      panel(shell, m.alloy, tail, [[u, .799], [u + .017, .836], [u + .038, .843], [u + .036, .811]], tailOut, .017, .006, .023);
+    // The stacked reflectors are silver in daylight, enclosed by a single red C.
+    const rearLens = (u: number, v: number, d: number) => tail(.98 + (u - .98) * .91, .96 + (v - .96) * 1.14, d);
+    const housing: Point[] = [
+      [.568,.638], [.682,.918], [.720,.961], [.957,.966], [1.136,.971], [1.177,.932],
+      [1.139,.833], [1.024,.637], [.964,.601], [.602,.599],
+    ];
+    panel(shell, m.glossBlack, rearLens, housing, tailOut, .008, .026, .022);
+    panel(shell, m.tailLed, rearLens, [
+      [.598,.685],[.711,.902],[.741,.925],[.966,.931],[1.122,.939],[1.108,.906],
+      [.770,.887],[.741,.854],[.678,.742],[.976,.754],[1.073,.784],[1.046,.734],
+      [.968,.700],[.651,.671],
+    ], tailOut, .015, .012, .021);
+    panel(shell, reflectorPocket, rearLens, [
+      [.738, .812], [.769, .874], [.967, .882], [1.068, .895], [1.044, .852], [.963, .832],
+    ], tailOut, .015, .009, .018);
+    panel(shell, reflectorPocket, rearLens, [
+      [.686, .750], [.715, .791], [.963, .807], [1.037, .822], [1.016, .784], [.955, .762],
+    ], tailOut, .015, .009, .018);
+    // A small bank of faceted optics sits behind the smoked chamber. The
+    // broader clear reversing strip is below the red guide, near the lens base.
+    for (const u of [.818, .855, .892]) {
+      panel(shell, m.steel, rearLens, [
+        [u, .846], [u + .004, .866], [u + .021, .868], [u + .023, .850], [u + .012, .842],
+      ], tailOut, .018, .003, .014);
     }
-    panel(shell, m.clearLens, tail, housing, tailOut, .022, .027, .022);
+    panel(shell, m.steel, rearLens, [
+      [.615, .654], [.637, .677], [.935, .680], [.959, .660], [.927, .650], [.639, .647],
+    ], tailOut, .016, .006, .017);
+    panel(shell, m.clearLens, rearLens, housing, tailOut, .021, .026, .022);
     panel(
       shell,
       m.glossBlack,
       sideGlass,
-      [[0, 0], [.125, .014], [.177, .135], [.164, .590], [.143, .84], [.092, .98], [0, 1]],
+      [[0, 0], [.183, .014], [.214, .135], [.191, .590], [.161, .84], [.107, .98], [0, 1]],
       [sign, 0, 0],
       .006,
       .012,
@@ -316,7 +336,7 @@ export function createSwift(): CarModelHandle {
       shell,
       m.roofPaint,
       sideGlass,
-      [[0, .70], [.105, .775], [.20, .842], [.35, .886], [.80, .897], [.907, .852], [.99, .758], [1, 1], [0, 1]],
+      [[0,.85],[.105,.857],[.20,.878],[.35,.893],[.80,.897],[.907,.86],[.99,.79],[1,1],[0,1]],
       [sign, 0, 0],
       .010,
       .022,
@@ -330,8 +350,8 @@ export function createSwift(): CarModelHandle {
         [[-1.428, 1.025], [-1.406, .934], [-1.364, .832], [-1.222, .743], [-1.059, .624], [-.926, .394], [-.829, .283]],
         [[.840, .981], [.816, .803], [.794, .631], [.763, .411], [.687, .267], [-.249, .267], [-.700, .267], [-.829, .283]],
       ]
-    ) stroke(shell, m.trim, flank, pts as Point[], .0033, .003);
-    for (const [z, y] of [[-.119, .893], [-1.097, .925]]) {
+    ) stroke(shell, m.trim, flank, pts as Point[], .0026, .0027);
+    for (const [z, y] of [[-.130, .864], [-1.094, .893]]) {
       const pocket: Point[] = Array.from(
         { length: 22 },
         (_, i) => [z + .100 * Math.cos(i * Math.PI / 11), y + .032 * Math.sin(i * Math.PI / 11)],
@@ -342,8 +362,8 @@ export function createSwift(): CarModelHandle {
         m.paint,
         flank,
         [[z - .099, y + .006], [z - .082, y + .015], [z + .060, y + .018], [z + .092, y + .011]],
-        .013,
-        .017,
+        .012,
+        .014,
       );
       stroke(shell, m.chrome, flank, [[z - .068, y + .014], [z - .051, y + .014]], .003, .032);
     }
@@ -391,34 +411,20 @@ export function createSwift(): CarModelHandle {
     .004,
   );
   addSuzukiBadge(shell, m.chrome, rear(0, .771, .009), .075, true);
-  panel(
-    shell,
-    m.black,
-    rear,
-    [[-.414, .195], [-.374, .303], [-.30, .323], [.30, .323], [.374, .303], [.414, .195], [.350, .164], [-.350, .164]],
-    [0, 0, -1],
-    .006,
-    .04,
-  );
-  panel(
-    shell,
-    m.black,
-    rear,
-    [[-.947, .016], [-.836, .052], [-.544, .083], [-.217, .087], [.217, .087], [.544, .083], [.836, .052], [.947, .016]],
-    [0, 0, -1],
-    .006,
-    .027,
-  );
-  panel(
-    shell,
-    m.red,
-    rear,
-    [[-.144, .08], [-.127, .145], [.127, .145], [.144, .08], [.11, .05], [-.11, .05]],
-    [0, 0, -1],
-    .013,
-    .02,
-  );
-  for (const sign of [-1, 1]) stroke(shell, m.tailLed, rear, [[sign * .733, .229], [sign * .901, .226]], .010, .010);
+  panel(shell, m.black, rear, [[-.091,.449],[.091,.449],[.069,.424],[-.069,.424]], [0,0,-1], .007, .007);
+  const release = rear(0, .620, .009);
+  box(shell, m.trim, [.034,.026,.018], release, .008);
+  // The plate sits in a body-colour recess; the short black brow houses its lamps.
+  panel(shell, m.trim, rear, [[-.301,.336],[-.261,.349],[.261,.349],[.301,.336],[.255,.321],[-.255,.321]], [0,0,-1], .006,.010);
+  panel(shell, m.trim, rear, [[-.80,.022],[-.48,.052],[.48,.052],[.80,.022],[.69,-.006],[-.69,-.006]], [0,0,-1], .003,.014);
+  panel(shell, m.red, rear, [[-.113,.008],[-.103,.077],[.103,.077],[.113,.008],[.083,-.014],[-.083,-.014]], [0,0,-1], .009,.014);
+  panel(shell, m.chrome, rear, [[-.514,.584],[-.363,.572],[-.363,.544],[-.514,.555]], [0,0,-1], .008, .005);
+  panel(shell, lensGlass, rear, [[-.485,.574],[-.378,.565],[-.378,.553],[-.485,.562]], [0,0,-1], .010, .002);
+  for (const sign of [-1, 1]) {
+    const reflector = [[sign*.592,.207],[sign*.800,.219],[sign*.842,.191],[sign*.617,.176]] as Point[];
+    panel(shell,m.trim,rear,reflector,[0,0,-1],.005,.010);
+    stroke(shell,m.red,rear,[[sign*.632,.197],[sign*.780,.208]],.006,.010);
+  }
   // Stock spoiler has a solid rolled tail and encloses the third stop lamp.
   const lipSections = [[-1.587, .548, 1.347, 1.373], [-1.541, .607, 1.337, 1.388], [-1.422, .626, 1.341, 1.402], [
     -1.291,
@@ -456,10 +462,13 @@ export function createSwift(): CarModelHandle {
       const texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       const badgeMaterial = new THREE.MeshStandardMaterial({ map: texture, roughness: .31, metalness: .38, alphaTest: .4 });
-      const badge = new THREE.Mesh(new THREE.PlaneGeometry(.137, .033), badgeMaterial);
-      badge.position.set(...rear(.42, .773, .011));
-      badge.rotation.y = Math.PI - .085;
-      shell.add(badge);
+      const geometry = new THREE.PlaneGeometry(1, 1, 10, 2);
+      const vertices = geometry.getAttribute("position");
+      for (let i = 0; i < vertices.count; i++) {
+        vertices.setXYZ(i, ...rear(.458 - vertices.getX(i) * .242, .791 + vertices.getY(i) * .058, .007));
+      }
+      geometry.computeVertexNormals();
+      shell.add(new THREE.Mesh(geometry, badgeMaterial));
     }
   }
   const plates = new THREE.Group();
@@ -546,9 +555,9 @@ export function createSwift(): CarModelHandle {
   return {
     model,
     configure(paint, accessories) {
-      m.paint.color.set(paint.hex);
-      handlePocket.color.copy(m.paint.color).multiplyScalar(0.58);
-      m.roofPaint.color.set(paint.secondaryHex ?? paint.hex);
+      m.paint.color.set(paint.hex).multiplyScalar(.65);
+      handlePocket.color.copy(m.paint.color).multiplyScalar(0.43);
+      m.roofPaint.color.set(paint.secondaryHex ?? paint.hex).multiplyScalar(.65);
       stock.visible = !accessories.has("blackWheels");
       black.visible = !stock.visible;
       for (const [id, group] of Object.entries(options)) group.visible = accessories.has(id);

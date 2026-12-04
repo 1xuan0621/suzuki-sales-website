@@ -61,7 +61,7 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
 
   return <div className={styles.catalog}>
     {homeCars.map((car, index) => <article key={car.id} id={car.id} data-car-id={car.id} className={styles.card}>
-      <Image src={carPosters[car.id]} alt={`SUZUKI ${car.cardName}`} width={960} height={540}
+      <Image src={carPosters[car.id]} alt={`SUZUKI ${car.cardName}`}
         loading={index === 0 ? "eager" : "lazy"}
         sizes="(min-width: 1180px) 354px, (min-width: 1024px) 31vw, (min-width: 360px) 46vw, 90vw" className={styles.photo} />
       <div className={styles.footer}>

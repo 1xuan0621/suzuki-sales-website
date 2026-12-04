@@ -22,6 +22,14 @@ export class StreetGeometry {
     this.pieces.push(piece);
   }
 
+  /** Place a street segment around the car; its local -Z points away from the car. */
+  atBearing(degrees: number, draw: (street: StreetGeometry) => void) {
+    const start = this.pieces.length;
+    draw(this);
+    const radians = THREE.MathUtils.degToRad(degrees);
+    for (let i = start; i < this.pieces.length; i++) this.pieces[i].rotateY(radians);
+  }
+
   box(color: number, size: XYZ, at: XYZ, rotation?: XYZ) {
     this.add(color, new THREE.BoxGeometry(...size), at, rotation);
   }

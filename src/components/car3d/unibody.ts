@@ -160,7 +160,16 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
     const i = s.belt.findIndex((p) => p[0] >= z);
     const lo = s.belt[Math.max(i < 0 ? s.belt.length - 1 : i - 1, 0)], hi = s.belt[i < 0 ? s.belt.length - 1 : i];
     const t = hi === lo ? 0 : (z - lo[0]) / (hi[0] - lo[0]);
-    return { width: lerp(lo[1], hi[1], t), height: lerp(lo[2], hi[2], t) };
+    if (!compactHatch || lo === hi) return { width: lerp(lo[1], hi[1], t), height: lerp(lo[2], hi[2], t) };
+    // A continuous tangent along the hatchback shoulder also carries through the bonnet.
+    const prev = s.belt[Math.max(0, i - 2)], next = s.belt[Math.min(s.belt.length - 1, i + 1)];
+    const span = hi[0] - lo[0];
+    function interpolate(axis: 1 | 2) {
+      const a = (hi[axis] - prev[axis]) / (hi[0] - prev[0]) * span;
+      const b = (next[axis] - lo[axis]) / (next[0] - lo[0]) * span;
+      return lerp(lo[axis], hi[axis], t * t * (3 - 2 * t)) + t * (1 - t) * ((1 - t) * a - t * b);
+    }
+    return { width: interpolate(1), height: interpolate(2) };
   };
   const smoothEnd = (distance: number) => 1 - THREE.MathUtils.smoothstep(distance, 0, 0.86);
   const sweep = (z: number) => s.endSweep[0] * smoothEnd(z - first) - s.endSweep[1] * smoothEnd(last - z);
@@ -190,17 +199,20 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
     const sill = 0.067 * Math.pow(1 - v, 2.8);
     const swage = (s.angular ? 0.041 : 0.029) * Math.exp(-Math.pow((v - 0.707 - 0.07 * Math.sin(z * 1.52)) / 0.105, 2));
     const archDistance = Math.min(...s.axles.map((a) => Math.abs(z - a)));
-    const archCrown = Math.exp(-Math.pow(archDistance / 0.48, 4));
-    const sillScoop = 0.27 + 0.17 * Math.pow(Math.min(1, Math.abs((z + 0.20) / 1.17)), 2);
-    const shoulderHeight = 0.74 - 0.095 * Math.pow(Math.min(1, Math.abs((z + 0.12) / 1.35)), 2);
-    const sillEnd = THREE.MathUtils.smoothstep(z, -.99, -.81) * (1 - THREE.MathUtils.smoothstep(z, .65, .87));
-    const creaseY = .289 + .066 * Math.pow(Math.abs((z + .09) / .93), 3);
-    const sillFold = sillEnd * .035 * Math.exp(-Math.pow((y - creaseY) / .047, 2));
+    const sillEnd = THREE.MathUtils.smoothstep(z, -1.05, -0.68) * (1 - THREE.MathUtils.smoothstep(z, .50, .91));
+    const rocker = .267 + .105 * Math.pow(Math.abs((z + .10) / .93), 2.6);
+    // Keep the broad door stamping convex. Only the rising rocker and the wheel lip
+    // turn the highlight back; a deep horizontal trough distorts the entire door.
+    const archDistanceY = Math.hypot(archDistance, y - s.tire);
+    const archLip = Math.exp(-Math.pow((archDistanceY - s.opening - .022) / .040, 2));
     const x = compactHatch
-      ? width - 0.055 * Math.pow(v, 4) - 0.080 * Math.pow(1 - v, 2.7) +
-        0.036 * Math.exp(-Math.pow((v - shoulderHeight) / 0.195, 2)) -
-        0.082 * Math.exp(-Math.pow((v - sillScoop) / 0.185, 2)) * Math.exp(-Math.pow((z + 0.11) / 1.12, 4)) +
-        0.048 * archCrown * Math.sin(Math.PI * v) + sillFold
+      ? width - .044 * Math.pow(v, 4) - .060 * Math.pow(1 - v, 2.7)
+        + .035 * Math.exp(-Math.pow((v - .68 - .025 * Math.cos(z * 1.72)) / .235, 2))
+        + .008 * Math.exp(-Math.pow((height - y - .045) / .038, 2))
+        + .024 * Math.exp(-Math.pow(archDistance / .57, 4)) * waist
+        + .009 * archLip * THREE.MathUtils.smoothstep(y, s.floor, s.tire + .025)
+        + sillEnd * (.016 * Math.exp(-Math.pow((y - rocker) / .045, 2))
+          - .045 * Math.exp(-Math.pow((y - rocker - .102) / .13, 2)))
       : width - shoulder - sill + 0.027 * waist + flange + swage -
         0.046 * Math.exp(-Math.pow((v - 0.34 - 0.055 * Math.sin(z * 1.62)) / 0.159, 2)) * Math.exp(-Math.pow(z / 1.20, 4)) +
         0.026 * Math.exp(-Math.pow(archDistance / 0.49, 4)) * Math.sin(Math.PI * v);
@@ -218,20 +230,13 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
     }
     return (lo + hi) / 2;
   };
-  // The Swift bonnet crowns above the front wheels, then rolls below the
-  // headlamp tips at its centre. The rear deck steps down into the hatch.
-  const deckRise = (u: number, z: number) => {
-    const crown = 0.06 * Math.sqrt(Math.max(0, 1 - Math.pow(u, 4)));
-    if (!compactHatch) return crown;
-    const center = Math.pow(Math.max(0, 1 - u * u), 1.25);
-    const shoulder = 0.016 * Math.exp(-Math.pow((Math.abs(u) - .68) / .20, 2) - Math.pow((z - 1.40) / .46, 2));
-    return crown + shoulder - center * .095 * THREE.MathUtils.smoothstep(z, 1.53, last);
-  };
+  // The Swift clamshell has one shallow crown from the cowl to its leading seam.
+  const deckRise = (u: number) => (compactHatch ? .047 : .060) * Math.sqrt(Math.max(0, 1 - Math.pow(u, 4)));
   const deck: Surface = (u, z, d) => {
     const { height } = beltAt(z);
     const edge = side(1)(z, height, 0);
     const middleZ = z + 0.023 * (smoothEnd(z - first) - smoothEnd(last - z));
-    return [u * edge[0], height + deckRise(u, z) + d, lerp(middleZ, edge[2], corner(u))];
+    return [u * edge[0], height + deckRise(u) + d, lerp(middleZ, edge[2], corner(u))];
   };
   const face = (end: Side): Surface => (u, v, d) => {
     const z = end === 1 ? last : first;
@@ -240,23 +245,27 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
     const middleZ = z - end * (0.080 * Math.pow(1 - v, 3) + 0.023 * Math.pow(v, 6));
     // Press the number-plate pocket and hatch release into the rear bumper
     // rather than laying a plate over a continuous flat wall.
+    const pocketWidth = .54 - .072 * Math.min(1, ((v - .234) / .14) ** 2);
     const tailRecess = compactHatch && end === -1
-      ? 0.038 * Math.exp(-Math.pow(u / 0.51, 6) - Math.pow((v - 0.225) / 0.128, 4)) +
-        0.021 * Math.exp(-Math.pow(u / 0.56, 6) - Math.pow((v - 0.485) / 0.072, 2))
+      ? .071 * (1 - THREE.MathUtils.smoothstep(Math.abs(u), pocketWidth - .075, pocketWidth))
+          * THREE.MathUtils.smoothstep(v, .103, .159) * (1 - THREE.MathUtils.smoothstep(v, .311, .364)) +
+        0.043 * Math.exp(-Math.pow(u / .60, 6) - Math.pow((v - .485) / .074, 2)) +
+        Math.exp(-Math.pow(u / .68, 6)) * Math.sin(Math.PI * v) * (
+          .042 * Math.exp(-Math.pow((v - .90) / .13, 2))
+          - .064 * Math.exp(-Math.pow((v - .695) / .205, 2))
+        )
       : 0;
     // The Swift bumper turns sharply at the ledge below each lamp. Its diagonal
     // return sweeps up from the grille to the outer corner of the bumper.
-    const span = THREE.MathUtils.smoothstep(Math.abs(u), .36, .78) * (1 - THREE.MathUtils.smoothstep(Math.abs(u), .925, 1));
-    const ledge = .205 + .175 * THREE.MathUtils.smoothstep(Math.abs(u), .44, .88);
+    const span = THREE.MathUtils.smoothstep(Math.abs(u), .35, .57) * (1 - THREE.MathUtils.smoothstep(Math.abs(u), .90, 1));
+    const ledge = .195 + .10 * THREE.MathUtils.smoothstep(Math.abs(u), .46, .90);
     const frontFold = compactHatch && end === 1
-      ? span * (
-        .090 * Math.max(0, 1 - Math.abs(v - ledge) / .135) -
-        .076 * Math.exp(-Math.pow((v - ledge - .125) / .102, 2))
-      )
+      ? span * (.021 * Math.exp(-Math.pow((v - ledge) / .095, 2))
+        - .038 * Math.exp(-Math.pow((v - ledge - .17) / .14, 2)))
       : 0;
     return [
       u * edge[0] + Math.pow(u, 5) * d,
-      y + deckRise(u, z) * v,
+      y + deckRise(u) * v,
       lerp(middleZ, edge[2], corner(u)) + end * d + tailRecess + frontFold,
     ];
   };
@@ -265,7 +274,7 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
   const lensGuide = (sign: Side): Surface => (u, v, d) => {
     const shoulder = beltAt(last).height;
     if (u <= 1) {
-      const crown = deckRise(u, last);
+      const crown = deckRise(u);
       const targetY = lerp(s.floor, shoulder, v) + 0.025 * v * (1 - THREE.MathUtils.smoothstep(u, 0.70, 1));
       const heightFraction = (targetY - s.floor) / (shoulder - s.floor + crown);
       const point = face(1)(sign * u, heightFraction, 0);
@@ -290,9 +299,23 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
       return result;
     };
   };
+  // Include the arch tangents explicitly. The painted cutout and its black return
+  // must use identical vertices at the steep sides of each wheel opening.
+  const hatchStations: number[] = [];
+  if (compactHatch) {
+    for (let i = 0; i <= 144; i++) hatchStations.push(lerp(first, last, i / 144));
+    for (const axle of s.axles) {
+      for (const sign of sides) {
+        for (const fraction of [.90, .94, .965, .98, .987, .994, 1, 1.01]) {
+          hatchStations.push(sideStation(axle + sign * s.opening * fraction));
+        }
+      }
+    }
+    hatchStations.sort((a,b) => a - b);
+  }
   for (const sign of sides) {
     const sheet = side(sign);
-    const span = (u: number) => lerp(first, last, u);
+    const span = (u: number) => compactHatch ? hatchStations[Math.round(u * (hatchStations.length - 1))] : lerp(first, last, u);
     function skinCoordinates(u: number, v: number): Point {
       const z = span(u);
       return [z, lerp(archY(realSideZ(z)), beltAt(z).height, v)];
@@ -311,7 +334,7 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
       g,
       m.paint,
       (u, v) => sheet(...skinCoordinates(u, v), 0),
-      192,
+      compactHatch ? hatchStations.length - 1 : 192,
       compactHatch ? 54 : 23,
       [sign, 0, 0],
       compactHatch ? skinNormal : undefined,
@@ -326,7 +349,7 @@ export function bodywork(g: THREE.Group, m: BaseFinishes, s: ShellSpec) {
         p[0] -= sign * v * 0.20;
         return p;
       },
-      176,
+      compactHatch ? hatchStations.length - 1 : 176,
       1,
       [0, -1, 0],
     );

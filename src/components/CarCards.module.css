@@ -1,4 +1,4 @@
-/* Two rows of 16:9 photos share the height available below the site header. */
+/* Keep the catalog width responsive to the available desktop height. */
 @media (min-width: 1024px) {
   .catalogBody { max-width: clamp(54rem, calc(266.66svh - 50rem), 100%); }
 }
@@ -11,6 +11,7 @@
 
 .card {
   position: relative;
+  container-type: inline-size;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--color-stroke);
@@ -30,8 +31,8 @@
 .photo {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
+  height: calc(56.25cqw + 40px);
+  object-fit: cover;
 }
 
 .footer {

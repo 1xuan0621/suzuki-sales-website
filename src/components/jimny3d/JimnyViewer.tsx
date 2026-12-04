@@ -8,6 +8,8 @@ import {
   car3DConfigs,
   defaultCarEnvironment,
   jimnyCustomPaint,
+  maxZoomPercent,
+  minZoomPercent,
   shortColorLabel,
   views,
   type Car3DAccessoryOption,
@@ -22,7 +24,7 @@ import styles from "./JimnyViewer.module.css";
 
 type ViewerStatus = "idle" | "loading" | "ready" | "failed";
 const emptyParts: ReadonlySet<string> = new Set();
-const zoomSteps = [75, 80, 100, 120, 140, 160, 180, 200];
+const zoomSteps = [minZoomPercent, 60, 75, 80, 100, 120, 140, 160, 180, maxZoomPercent];
 
 export interface Car3DViewerProps {
   carId: CarId;
@@ -61,8 +63,8 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
 
   function stepZoom(dir: -1 | 1) {
     const target = dir > 0
-      ? zoomSteps.find((s) => s > zoomPercent) ?? 200
-      : [...zoomSteps].reverse().find((s) => s < zoomPercent) ?? 75;
+      ? zoomSteps.find((s) => s > zoomPercent) ?? maxZoomPercent
+      : [...zoomSteps].reverse().find((s) => s < zoomPercent) ?? minZoomPercent;
     scene.current?.setZoom(target / 100);
   }
 
@@ -270,7 +272,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
                 <button
                   type="button"
                   aria-label={t("縮小")}
-                  disabled={!ready || zoomPercent <= 75}
+                  disabled={!ready || zoomPercent <= minZoomPercent}
                   onClick={() => stepZoom(-1)}
                 >
                   −
@@ -286,7 +288,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
                 <button
                   type="button"
                   aria-label={t("放大")}
-                  disabled={!ready || zoomPercent >= 200}
+                  disabled={!ready || zoomPercent >= maxZoomPercent}
                   onClick={() => stepZoom(1)}
                 >
                   ＋

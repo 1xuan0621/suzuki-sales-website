@@ -38,6 +38,9 @@ export const jimnyCustomPaint: Car3DPaintOption = {
   defaultAccessoryId: jimnyPaints[0].defaultHeartWheels ? "heartWheels" : undefined,
 };
 
+export const minZoomPercent = 50;
+export const maxZoomPercent = 200;
+
 export const defaultCarEnvironment: Car3DEnvironmentId = "urban";
 
 function roadEnvironments(streetLabel: string): Car3DEnvironmentOption[] {
