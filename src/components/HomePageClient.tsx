@@ -31,16 +31,16 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           {/* ═══════ HERO — 大頭照 + 資訊 ═══════ */}
           <section
             data-entry="hero"
-            className="relative px-11 pb-[50px] pt-[34px] text-white overflow-hidden max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5"
+            className="relative px-11 pb-[50px] pt-[34px] text-white overflow-hidden lg:py-8 max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5"
             style={{ background: "var(--hero-gradient)" }}
           >
             <div className="absolute w-[420px] h-[110px] -left-[120px] bottom-12 bg-white/8 skew-x-[-24deg] pointer-events-none max-sm:hidden" />
             <div className="absolute w-[360px] h-[160px] -right-[100px] top-[88px] bg-white/8 skew-x-[-24deg] pointer-events-none max-sm:hidden" />
 
-            <div className="relative z-10 flex items-center gap-10 max-md:flex-col max-md:text-center max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-4 max-sm:text-left">
+            <div className="relative z-10 flex items-center gap-10 lg:gap-7 xl:gap-9 max-md:flex-col max-md:text-center max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-4 max-sm:text-left">
               {/* 大頭照 */}
               <div className="flex-shrink-0">
-                <div className="w-[140px] h-[140px] max-sm:w-[84px] max-sm:h-[84px] rounded-full border-4 border-white/70 shadow-[0_8px_24px_rgba(0,0,0,0.18)] overflow-hidden bg-white/10">
+                <div className="w-[140px] h-[140px] lg:w-[132px] lg:h-[132px] max-sm:w-[84px] max-sm:h-[84px] rounded-full border-4 border-white/70 shadow-[0_8px_24px_rgba(0,0,0,0.18)] overflow-hidden bg-white/10">
                   <img
                     src="/images/avatar.jpg"
                     alt={dealer.fullName}
@@ -63,34 +63,36 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 </div>
               </div>
 
-              <div className="flex-1 max-sm:contents">
-                <div>
+              <div className="min-w-0 flex-1 max-sm:contents lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-7 xl:gap-x-8 lg:gap-y-3">
+                <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
                   <h1
-                    className="m-0 text-[clamp(44px,7vw,72px)] leading-none tracking-[0.06em] font-bold max-sm:text-4xl"
+                    className="m-0 text-[clamp(44px,7vw,72px)] leading-none tracking-[0.06em] font-bold lg:text-[52px] xl:text-[58px] max-sm:text-4xl"
                   >
-                    <span className="mb-4 flex items-center gap-3 text-xl leading-snug tracking-normal max-md:justify-center max-sm:mb-2 max-sm:justify-start max-sm:gap-2 max-sm:text-sm">
+                    <span className="mb-4 flex items-center gap-3 text-xl leading-snug tracking-normal lg:mb-2.5 lg:gap-2.5 lg:text-[17px] max-md:justify-center max-sm:mb-2 max-sm:justify-start max-sm:gap-2 max-sm:text-sm">
                       <img
                         src="/suzuki-logo.svg"
                         alt="SUZUKI"
                         width={496}
                         height={332}
-                        className="h-[42px] w-auto shrink-0 brightness-0 invert max-sm:h-[26px]"
+                        className="h-[42px] w-auto shrink-0 brightness-0 invert lg:h-[34px] max-sm:h-[26px]"
                       />
                       <span>台北汽車顧問</span>
                     </span>
                     {dealer.fullName}
                   </h1>
-                  <p className="inline-block mt-[18px] pb-3 border-b-2 border-white/80 text-[19px] tracking-[0.18em] max-sm:hidden">
+                  <p className="inline-block mt-[18px] pb-3 border-b-2 border-white/80 text-[19px] tracking-[0.18em] lg:mt-3 lg:border-b-0 lg:pb-0 lg:text-[16px] xl:text-[17px] lg:tracking-[0.14em] lg:whitespace-nowrap max-sm:hidden">
                     全台購車諮詢 / 台北預約試乘
                   </p>
                 </div>
 
-                <p className="mt-3 max-w-[700px] text-balance text-[15px] leading-7 text-white max-sm:hidden">{dealer.biography}</p>
-                <p className="mt-2 max-w-[650px] text-balance text-sm leading-7 text-white/95 max-sm:hidden">{introduction}</p>
-                <p className="hidden text-balance text-[15px] leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
+                <div className="max-sm:contents lg:col-start-2 lg:row-start-2 lg:self-end lg:border-l lg:border-white/25 lg:pl-7 xl:pl-8">
+                  <p className="mt-3 max-w-[700px] text-balance text-[15px] leading-7 text-white lg:mt-0 lg:max-w-[535px] lg:text-pretty lg:leading-[1.7] max-sm:hidden">{dealer.biography}</p>
+                  <p className="mt-2 max-w-[650px] text-balance text-sm leading-7 text-white/95 lg:mt-1.5 lg:max-w-[535px] lg:text-pretty lg:leading-[1.7] max-sm:hidden">{introduction}</p>
+                  <p className="hidden text-balance text-[15px] leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
+                </div>
 
                 {/* 社群按鈕 — 僅 logo 小圓 */}
-                <div className="mt-4 flex justify-end gap-2 md:mt-0 max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-end">
+                <div className="mt-4 flex justify-end gap-2 md:mt-0 lg:col-start-2 lg:row-start-1 lg:self-start lg:justify-self-end max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-end">
                   <a
                     href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
                     target="_blank"
@@ -115,7 +117,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           </section>
 
           {/* ═══════ 聯絡資訊 3 欄 ═══════ */}
-          <section aria-label="聯絡資訊" data-entry="hero" className="w-[calc(100%-88px)] mx-auto mt-[34px] grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:grid-cols-1 max-sm:gap-[14px]">
+          <section aria-label="聯絡資訊" data-entry="hero" className="w-[calc(100%-88px)] mx-auto mt-[34px] lg:mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:grid-cols-1 max-sm:gap-[14px]">
             <article className="flex min-w-0 items-center gap-3 p-4 bg-surface border border-stroke rounded-card shadow-card border-l-5 border-l-brand">
               <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-brand text-white">
                 <ContactIcon type="phone" />

@@ -29,25 +29,27 @@ export default async function LocalizedPage({ params }: Props) {
   const contactCard = "flex min-w-0 items-center gap-3 rounded-card border border-stroke border-l-5 bg-surface p-4 shadow-card";
   const contactAction = "mt-2 inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-control border px-3 py-2 text-sm font-bold no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-4";
   return <LocalizedShell locale={locale} hero={
-    <section data-entry="hero" className="relative overflow-hidden px-11 pb-[50px] pt-[34px] text-white max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5" style={{ background: "var(--hero-gradient)" }}>
+    <section data-entry="hero" className="relative overflow-hidden px-11 pb-[50px] pt-[34px] text-white lg:py-8 max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5" style={{ background: "var(--hero-gradient)" }}>
       <div aria-hidden="true" className="pointer-events-none absolute bottom-12 -left-[120px] h-[110px] w-[420px] skew-x-[-24deg] bg-white/8 max-sm:hidden" />
       <div aria-hidden="true" className="pointer-events-none absolute top-[88px] -right-[100px] h-[160px] w-[360px] skew-x-[-24deg] bg-white/8 max-sm:hidden" />
-      <div className="relative z-10 flex items-center gap-10 max-md:flex-col max-md:gap-6 max-md:text-center max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-4 max-sm:text-left">
-        <Image src="/images/avatar.jpg" alt={dealer.fullName} width={180} height={180} priority className="h-[140px] w-[140px] shrink-0 rounded-full border-4 border-white/70 object-cover object-top shadow-[0_8px_24px_rgba(0,0,0,0.18)] max-sm:h-[84px] max-sm:w-[84px]" />
-        <div className="min-w-0 flex-1 max-sm:contents">
-          <div>
+      <div className="relative z-10 flex items-center gap-10 lg:gap-7 xl:gap-9 max-md:flex-col max-md:gap-6 max-md:text-center max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-4 max-sm:text-left">
+        <Image src="/images/avatar.jpg" alt={dealer.fullName} width={180} height={180} priority className="h-[140px] w-[140px] shrink-0 rounded-full border-4 border-white/70 object-cover object-top shadow-[0_8px_24px_rgba(0,0,0,0.18)] lg:h-[132px] lg:w-[132px] max-sm:h-[84px] max-sm:w-[84px]" />
+        <div className="min-w-0 flex-1 max-sm:contents lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-7 xl:gap-x-8 lg:gap-y-2.5">
+          <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-start">
             <p className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.15em] text-white/90 max-md:justify-center max-sm:justify-start">
               <img src="/suzuki-logo.svg" alt="" aria-hidden="true" width={496} height={332} className="h-[28px] w-auto shrink-0 brightness-0 invert max-sm:h-[22px]" />
               <span>{t("SUZUKI · TAIPEI, TAIWAN")}</span>
             </p>
-            <h1 className="mt-3 whitespace-nowrap text-[clamp(22px,3.8vw,44px)] font-black leading-tight tracking-tight max-sm:mt-1.5 max-sm:whitespace-normal">{t("Your Suzuki in Taiwan.")}</h1>
-            <p className="mt-[16px] inline-block border-b-2 border-white/80 pb-2.5 text-base font-bold sm:text-lg max-sm:hidden">{t("Your car advisor,")}{" "}<span lang="zh-TW">{dealer.fullName}</span></p>
+            <h1 className="mt-3 whitespace-nowrap text-[clamp(22px,3.8vw,44px)] font-black leading-tight tracking-tight lg:mt-2 lg:text-[30px] xl:text-[36px] max-sm:mt-1.5 max-sm:whitespace-normal">{t("Your Suzuki in Taiwan.")}</h1>
+            <p className="mt-[16px] inline-block border-b-2 border-white/80 pb-2.5 text-base font-bold sm:text-lg lg:mt-2 lg:border-b-0 lg:pb-0 lg:text-[16px] max-sm:hidden">{t("Your car advisor,")}{" "}<span lang="zh-TW">{dealer.fullName}</span></p>
           </div>
-          <p className="mt-3 max-w-[650px] text-[15px] leading-7 text-white max-md:mx-auto max-sm:col-span-2 max-sm:mt-0">{t("I'm")}{" "}<span lang="zh-TW">{dealer.name}</span>{t(", a car sales advisor since 2018. I worked at Mazda before joining Suzuki in 2025.")}</p>
-          <p className="mt-2 max-w-[650px] text-sm leading-7 text-white/95 max-md:mx-auto max-sm:hidden">{t("Based in Taipei, serving buyers across Taiwan. Visits and test drives in Beitou are by appointment; delivery is arranged individually.")}</p>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-between">
-            <a href="#cars" className="inline-flex min-h-11 items-center gap-2 rounded-control bg-surface px-5 py-2.5 text-sm font-bold text-brand no-underline shadow-card transition-colors hover:bg-brand-soft">{t("Explore the models ↓")}</a>
-            <div className="flex items-center gap-2">
+          <div className="max-sm:contents lg:col-start-2 lg:row-start-2 lg:row-span-2 lg:self-end lg:border-l lg:border-white/25 lg:pl-7 xl:pl-8">
+            <p className="mt-3 max-w-[650px] text-[15px] leading-7 text-white lg:mt-0 lg:max-w-none lg:text-pretty lg:text-[14.5px] lg:leading-[1.7] max-md:mx-auto max-sm:col-span-2 max-sm:mt-0">{t("I'm")}{" "}<span lang="zh-TW">{dealer.name}</span>{t(", a car sales advisor since 2018. I worked at Mazda before joining Suzuki in 2025.")}</p>
+            <p className="mt-2 max-w-[650px] text-sm leading-7 text-white/95 lg:mt-1.5 lg:max-w-none lg:text-pretty lg:leading-[1.7] max-md:mx-auto max-sm:hidden">{t("Based in Taipei, serving buyers across Taiwan. Visits and test drives in Beitou are by appointment; delivery is arranged individually.")}</p>
+          </div>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 lg:contents max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-between">
+            <a href="#cars" className="inline-flex min-h-11 items-center gap-2 rounded-control bg-surface px-5 py-2.5 text-sm font-bold text-brand no-underline shadow-card transition-colors hover:bg-brand-soft lg:col-start-1 lg:row-start-3 lg:mt-2 lg:self-end lg:justify-self-start">{t("Explore the models ↓")}</a>
+            <div className="flex items-center gap-2 lg:col-start-2 lg:row-start-1 lg:self-start lg:justify-self-end">
               <a
                 href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
                 target="_blank"
