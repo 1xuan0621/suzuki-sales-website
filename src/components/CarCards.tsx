@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { homeCars } from "@/data/site";
 import { carVersions } from "@/data/content";
+import { showroomLinks } from "@/data/car-catalog";
 import { englishCars } from "@/data/english";
 import type { SiteLocale } from "@/data/locales";
 import { translator } from "@/data/translations";
@@ -67,7 +68,8 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
           </p>
         </div>
         <div className={styles.actions}>
-          {chinese && <Link className={styles.showroom} href={`/cars/${car.id}#${car.id}-3d`} aria-label={`${car.cardName} 3D 賞車`}>3D 賞車</Link>}
+          <Link className={styles.showroom} href={`${prefix}/cars/${car.id}#${car.id}-3d`} prefetch={false}
+            aria-label={showroomLinks[locale].model(car.cardName)}>{showroomLinks[locale].short}</Link>
           <CarCompareButton car={car} labelName={car.cardName} locale={locale} compact />
         </div>
       </div>

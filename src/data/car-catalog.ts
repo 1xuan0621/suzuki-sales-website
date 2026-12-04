@@ -18,3 +18,10 @@ export const carCatalogContent: Record<SiteLocale, { description: string; browse
     browse: "전체 차종 보기·비교",
   },
 };
+
+export const showroomLinks = {
+  "zh-TW": { short: "3D 賞車", model: (name: string) => `${name} 3D 賞車` },
+  en: { short: "View in 3D", model: (name: string) => `View ${name} in 3D` },
+  ja: { short: "3Dで見る", model: (name: string) => `${name}を3Dで見る` },
+  ko: { short: "3D 보기", model: (name: string) => `${name} 3D로 보기` },
+} satisfies Record<SiteLocale, { short: string; model: (name: string) => string }>;

@@ -129,7 +129,7 @@ function disposeMeshes(scene: THREE.Scene) {
 
 export interface CarSceneOptions {
   carId: CarId;
-  carName: string;
+  canvasLabel: string;
   createModel: () => CarModelHandle;
   initialEnvironment: Car3DEnvironmentId;
   capturePreview?: boolean;
@@ -141,11 +141,11 @@ export interface CarSceneOptions {
 }
 
 export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
-  const { carId, carName, initialEnvironment, capturePreview = false, onFailure, onOrbit, onReset, onZoom } = options;
+  const { carId, canvasLabel, initialEnvironment, capturePreview = false, onFailure, onOrbit, onReset, onZoom } = options;
   const canvas = document.createElement("canvas");
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
-  canvas.setAttribute("aria-label", `${carName} 3D 車身視角，可拖曳上下左右 360 度旋轉，滾輪或雙指縮放，支援方向鍵操作`);
+  canvas.setAttribute("aria-label", canvasLabel);
   Object.assign(canvas.style, {
     display: "block", width: "100%", height: "100%", touchAction: "none",
     cursor: "grab", outlineOffset: "-4px",

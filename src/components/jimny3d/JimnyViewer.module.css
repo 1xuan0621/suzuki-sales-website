@@ -427,6 +427,8 @@
 }
 
 .chipName {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.69rem;
   font-weight: 700;
   line-height: 1.1;
@@ -555,11 +557,12 @@
 .partLabel {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   gap: 3px;
   font-size: 0.76rem;
   font-weight: 750;
   color: #212c25;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .partPill[data-active="true"] .partLabel {
@@ -679,6 +682,11 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .envPills:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 16px;
   }
 
   .envPills button {

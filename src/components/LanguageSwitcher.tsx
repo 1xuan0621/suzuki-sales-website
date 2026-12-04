@@ -54,9 +54,10 @@ export default function LanguageSwitcher() {
           else search.delete("car");
         }
         // Keep only sections shared by all four languages.
-        const sharedAnchors = paths?.["zh-TW"] === "/"
+        const carPath = paths?.["zh-TW"];
+        const sharedAnchors = carPath === "/"
           ? ["#cars", "#contact", "#faq"]
-          : paths?.["zh-TW"].startsWith("/cars/") ? ["#pricing", "#specifications", "#test-drive"] : [];
+          : carPath?.startsWith("/cars/") ? ["#pricing", "#specifications", "#test-drive", `#${carPath.slice("/cars/".length)}-3d`] : [];
         const hash = sharedAnchors.includes(window.location.hash) ? window.location.hash : "";
         setSuffix(paths ? (search.size ? `?${search}` : "") + hash : "");
         setOpen(!open);

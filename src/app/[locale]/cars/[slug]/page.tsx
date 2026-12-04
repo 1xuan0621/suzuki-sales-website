@@ -14,6 +14,9 @@ import { carCatalogNavigation, localizedRoutes } from "@/data/locales";
 import { cars, eVitaraPriceSource, getCar } from "@/data/site";
 import { carSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
 import CarCompareButton from "@/components/CarCompareButton";
+import LocalizedCarShowroom from "@/components/car3d/LocalizedCarShowroom";
+import { getShowroomLabels } from "@/data/showroom-labels";
+import { showroomLinks } from "@/data/car-catalog";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -64,6 +67,10 @@ export default async function LocalizedCarPage({ params }: Props) {
         </div>)}
       </div>
     </div>
+
+    {!!car.detail.colors?.length && <LocalizedCarShowroom key={`${locale}/${car.id}`} carId={car.id}
+      carName={car.name} colors={car.detail.colors} sourceUrl={car.detail.sourceUrl}
+      openLabel={showroomLinks[locale].model(car.name)} labels={getShowroomLabels(locale, car.id)} />}
 
     <ArticleSection id="pricing" title={t("Taiwan versions and prices")}>
       <div className="overflow-x-auto"><table className="w-full text-left"><caption className="sr-only">{car.name}{" "}{t("recommended Taiwan prices in New Taiwan dollars")}</caption><thead><tr className="border-b border-[#ddd]"><th scope="col" className="py-3 pr-4">{t("Version")}</th><th scope="col" className="py-3">{t("Starting price")}</th></tr></thead><tbody>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { createTranslate } from "@/lib/format-message";
 import type { CarId, ColorOption } from "@/data/site";
 import {
   CAR_COLOR_CHANGED_EVENT,
@@ -33,9 +34,12 @@ export interface Car3DViewerProps {
   carName: string;
   colors: ColorOption[];
   sourceUrl: string;
+  labels?: Record<string, string>;
 }
 
-export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3DViewerProps) {
+export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels }: Car3DViewerProps) {
+  const t = createTranslate(labels ?? {});
+  const canvasLabel = t("{model} 3D 車身視角，可拖曳上下左右 360 度旋轉，滾輪或雙指縮放，支援方向鍵操作", { model: carName });
   const config = car3DConfigs[carId];
   const sectionId = `${carId}-3d`;
   const titleId = `${carId}-3d-title`;
@@ -83,7 +87,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
         if (cancelled) return;
         scene.current = mountCarScene(element, {
           carId,
-          carName,
+          canvasLabel,
           createModel,
           initialEnvironment: defaultCarEnvironment,
           capturePreview,
@@ -118,7 +122,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
       scene.current?.dispose();
       scene.current = null;
     };
-  }, [attempt, carId, carName]);
+  }, [attempt, carId, canvasLabel]);
 
   useEffect(() => {
     if (ready) {
@@ -199,7 +203,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
     <section id={sectionId} aria-labelledby={titleId} className={styles.viewer}>
       <header className={styles.header}>
         <div className={styles.titleRow}>
-          <h2 id={titleId}>{carName} 3D 線上賞車</h2>
+          <h2 id={titleId}>{t("{model} 3D 線上賞車", { model: carName })}</h2>
           <span className={`${styles.activePaintPill} ${effectivePaint.custom ? styles.activePaintPillCustom : ""}`}>
             <i
               aria-hidden="true"
@@ -209,10 +213,10 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                   : effectivePaint.hex,
               }}
             />
-            <span>{effectivePaint.name}</span>
+            <span>{t(effectivePaint.name)}</span>
           </span>
         </div>
-        <div role="group" aria-label="賞車場景" className={styles.envPills}>
+        <div role="group" aria-label={t("賞車場景")} className={styles.envPills}>
           {config.environments.map((item) => (
             <button
               key={item.id}
@@ -221,7 +225,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
               aria-pressed={environmentId === item.id}
               onClick={() => setEnvironmentId(item.id)}
             >
-              {item.label}
+              {t(item.label)}
             </button>
           ))}
         </div>
@@ -233,7 +237,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
             {!ready && (
               <Image
                 src={carPosters[carId]}
-                alt={`${carName} 原車 3D 外觀預覽`}
+                alt={t("{model} 原車 3D 外觀預覽", { model: carName })}
                 fill
                 sizes="(max-width: 860px) 92vw, 760px"
                 className={styles.poster}
@@ -242,18 +246,18 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
             <div ref={host} className={styles.surface} />
 
             {ready && (
-              <div role="group" aria-label={`原車與${config.compareModLabel}比較`} className={styles.compare}>
+              <div role="group" aria-label={t("原車與{modified}比較", { modified: t(config.compareModLabel) })} className={styles.compare}>
                 <button type="button" aria-pressed={original} onClick={() => setShowStock(true)}>
-                  原車
+                  {t("原車")}
                 </button>
                 <button
                   type="button"
-                  aria-label={config.compareModLabel}
+                  aria-label={t(config.compareModLabel)}
                   aria-pressed={!original}
                   disabled={!modCount}
                   onClick={() => setShowStock(false)}
                 >
-                  {config.compareModLabel} <span>{modCount}</span>
+                  {t(config.compareModLabel)} <span>{modCount}</span>
                 </button>
               </div>
             )}
@@ -262,20 +266,20 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
               <div className={styles.loadStatus} role="status">
                 {status === "failed" ? (
                   <>
-                    3D 載入失敗
+                    {t("3D 載入失敗")}
                     <button type="button" onClick={() => setAttempt((value) => value + 1)}>
-                      重試
+                      {t("重試")}
                     </button>
                   </>
                 ) : (
-                  "載入 3D 中…"
+                  t("載入 3D 中…")
                 )}
               </div>
             )}
           </div>
 
           <div className={styles.dock}>
-            <div role="group" aria-label="模型視角" className={styles.dockGroup}>
+            <div role="group" aria-label={t("模型視角")} className={styles.dockGroup}>
               {views.map((item) => (
                 <button
                   key={item.id}
@@ -284,16 +288,16 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                   aria-pressed={view === item.id}
                   onClick={() => chooseView(item.id)}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </button>
               ))}
             </div>
 
             <div className={styles.dockRight}>
-              <div role="group" aria-label="模型縮放" className={styles.controlCluster}>
+              <div role="group" aria-label={t("模型縮放")} className={styles.controlCluster}>
                 <button
                   type="button"
-                  aria-label="縮小"
+                  aria-label={t("縮小")}
                   disabled={!ready || zoomPercent <= 75}
                   onClick={() => stepZoom(-1)}
                 >
@@ -301,7 +305,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                 </button>
                 <button
                   type="button"
-                  aria-label="重設縮放"
+                  aria-label={t("重設縮放")}
                   disabled={!ready}
                   onClick={() => scene.current?.setZoom(1)}
                 >
@@ -309,7 +313,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                 </button>
                 <button
                   type="button"
-                  aria-label="放大"
+                  aria-label={t("放大")}
                   disabled={!ready || zoomPercent >= 200}
                   onClick={() => stepZoom(1)}
                 >
@@ -323,37 +327,37 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                 disabled={!ready}
                 onClick={resetAllView}
               >
-                重設
+                {t("重設")}
               </button>
             </div>
           </div>
         </div>
 
-        <aside aria-label={`${carName} 外觀設定`} className={styles.settings} data-panel={panel}>
-          <div role="group" aria-label="設定項目" className={styles.mobileTabs}>
+        <aside aria-label={t("{model} 外觀設定", { model: carName })} className={styles.settings} data-panel={panel}>
+          <div role="group" aria-label={t("設定項目")} className={styles.mobileTabs}>
             <button
               type="button"
-              aria-label="車色選擇"
+              aria-label={t("車色選擇")}
               aria-pressed={panel === "colors"}
               onClick={() => setPanel("colors")}
             >
-              車身顏色
+              {t("車身顏色")}
             </button>
             <button
               type="button"
-              aria-label="配件選擇"
+              aria-label={t("配件選擇")}
               aria-pressed={panel === "parts"}
               onClick={() => setPanel("parts")}
             >
-              {config.accessoriesTitle}{parts.size > 0 ? ` (${parts.size})` : ""}
+              {t(config.accessoriesTitle)}{parts.size > 0 ? ` (${parts.size})` : ""}
             </button>
           </div>
 
-          <div role="group" aria-label="車身顏色" className={styles.colorSection}>
+          <div role="group" aria-label={t("車身顏色")} className={styles.colorSection}>
             <div className={styles.settingTitle}>
-              <h3>車身顏色</h3>
+              <h3>{t("車身顏色")}</h3>
               <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
-                官方車色 ↗
+                {t("官方車色")} ↗
               </a>
             </div>
 
@@ -365,7 +369,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                     key={color.name}
                     type="button"
                     disabled={!ready}
-                    aria-label={color.name}
+                    aria-label={t(color.name)}
                     aria-pressed={selected}
                     onClick={() => selectPaint(color)}
                   >
@@ -378,7 +382,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                           : color.hex,
                       }}
                     />
-                    <span className={styles.chipName}>{shortColorLabel(color.name)}</span>
+                    <span className={styles.chipName}>{t(shortColorLabel(color.name))}</span>
                   </button>
                 );
               })}
@@ -388,7 +392,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
               <button
                 type="button"
                 disabled={!ready}
-                aria-label={`${jimnyCustomPaint.name}特製`}
+                aria-label={t("{color}特製", { color: t(jimnyCustomPaint.name) })}
                 aria-pressed={effectivePaint.custom === true}
                 className={styles.customColorPill}
                 onClick={() => selectPaint(jimnyCustomPaint)}
@@ -400,15 +404,15 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                 >
                   ♥
                 </span>
-                <strong>{jimnyCustomPaint.name}</strong>
-                <span className={styles.customTag}>特製</span>
+                <strong>{t(jimnyCustomPaint.name)}</strong>
+                <span className={styles.customTag}>{t("特製")}</span>
               </button>
             )}
           </div>
 
           <div className={styles.partsSection}>
             <div className={styles.settingTitle}>
-              <h3>{config.accessoriesTitle}</h3>
+              <h3>{t(config.accessoriesTitle)}</h3>
               {parts.size > 0 && (
                 <button
                   type="button"
@@ -419,7 +423,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                     setShowStock(false);
                   }}
                 >
-                  清除
+                  {t("清除")}
                 </button>
               )}
             </div>
@@ -435,14 +439,14 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl }: Car3D
                   >
                     <input
                       type="checkbox"
-                      aria-label={part.label}
+                      aria-label={t(part.label)}
                       checked={active}
                       disabled={!ready}
                       onChange={() => togglePart(part)}
                     />
                     <span className={styles.partLabel}>
                       {part.custom && <em className={styles.heartIcon} aria-hidden="true">♥</em>}
-                      {part.label}
+                      {t(part.label)}
                     </span>
                     <span className={styles.switchTrack} aria-hidden="true">
                       <span className={styles.switchThumb} />
