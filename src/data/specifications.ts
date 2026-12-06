@@ -8,27 +8,27 @@ type SpecificationFacts = Record<string, SpecificationValue>;
 // identifiers are kept once in the facts below, shared by every language.
 const templates = {
   electricPowertrain: {
-    "zh-TW": "動力系統：純電馬達 ({batteryKwh}kWh 電池)",
+    "zh-TW": "動力系統：純電馬達（{batteryKwh} kWh 電池）",
     en: "Powertrain: electric motors with a {batteryKwh} kWh battery",
   },
   electricDrive: {
-    "zh-TW": "驅動方式：{frontDrive} 前驅 / {allWheelDrive} 四驅",
+    "zh-TW": "驅動方式：{frontDrive} 前驅／{allWheelDrive} 四驅",
     en: "Drive: {frontDrive} front-wheel drive or {allWheelDrive} all-wheel drive",
   },
   electricRange: {
-    "zh-TW": "續航里程：{frontDrive} 約 {frontRangeKm}km / {allWheelDrive} 約 {allWheelRangeKm}km ({rangeStandard})",
+    "zh-TW": "續航里程：{frontDrive} 約 {frontRangeKm} km／{allWheelDrive} 約 {allWheelRangeKm} km（{rangeStandard} 測試值）",
     en: "{rangeStandard} range: approximately {frontRangeKm} km ({frontDrive}) or {allWheelRangeKm} km ({allWheelDrive})",
   },
   chargingConnections: {
-    "zh-TW": "充電介面：AC {acConnector} ({acStandard}) / DC {dcConnector}",
+    "zh-TW": "充電介面：AC {acConnector}（{acStandard}）／DC {dcConnector}",
     en: "Charging: AC {acConnector} ({acStandard}) and DC {dcConnector}",
   },
   fastCharging: {
-    "zh-TW": "DC 快充：{chargeStartPercent}%→{chargeEndPercent}% 約 {chargeMinutes} 分鐘（室溫開發目標）",
+    "zh-TW": "DC 快充：{chargeStartPercent}%→{chargeEndPercent}% 約 {chargeMinutes} 分鐘（原廠室溫測試目標值）",
     en: "DC fast charging: {chargeStartPercent}%–{chargeEndPercent}% in approximately {chargeMinutes} minutes (room-temperature development target)",
   },
   threeCylinderHybrid: {
-    "zh-TW": "引擎：{engineLitres}L 直列三缸 + {hybridVolts}V HYBRID輕油電",
+    "zh-TW": "引擎：{engineLitres}L 直列三缸 + {hybridVolts}V 輕油電",
     en: "Engine: {engineLitres}L three-cylinder petrol with {hybridVolts}V mild hybrid",
   },
   fourCylinderPetrol: {
@@ -36,7 +36,7 @@ const templates = {
     en: "Engine: {engineLitres}L four-cylinder petrol",
   },
   directInjectionHybrid: {
-    "zh-TW": "引擎：{engineLitres}L {engineName} 缸內直噴渦輪 + {hybridVolts}V輕油電",
+    "zh-TW": "引擎：{engineLitres}L {engineName} 缸內直噴渦輪 + {hybridVolts}V 輕油電",
     en: "Engine: {engineLitres}L {engineName} direct-injection turbo with {hybridVolts}V mild hybrid",
   },
   turboHybrid: {
@@ -56,7 +56,7 @@ const templates = {
     en: "Torque: {torqueKgm} kgm at {torqueRpmStart}–{torqueRpmEnd} rpm",
   },
   officialFuelEconomy: {
-    "zh-TW": "油耗：{fuelEconomyKml} km/L (官方能源效率標示)",
+    "zh-TW": "油耗：{fuelEconomyKml} km/L（官方能源效率標示）",
     en: "Official fuel economy: {fuelEconomyKml} km/L",
   },
   fuelEconomy: {
@@ -68,11 +68,11 @@ const templates = {
     en: "Dimensions (L × W × H): {dimensionsMm} mm",
   },
   foldingBoot: {
-    "zh-TW": "行李箱：{bootLitres}L (後座傾倒 {expandedBootLitres}L)",
+    "zh-TW": "行李廂：{bootLitres} L（後座傾倒 {expandedBootLitres} L）",
     en: "Boot: {bootLitres} L; {expandedBootLitres} L with the rear seats folded",
   },
   maximumBoot: {
-    "zh-TW": "行李箱：{bootLitres}L (最大 {expandedBootLitres}L)",
+    "zh-TW": "行李廂：{bootLitres} L（最大 {expandedBootLitres} L）",
     en: "Boot: {bootLitres} L; maximum {expandedBootLitres} L",
   },
   fullSpeedSafety: {
@@ -84,15 +84,15 @@ const templates = {
     en: "Driver assistance and safety: {assistance} and {airbags} SRS airbags",
   },
   surroundCameraSafety: {
-    "zh-TW": "安全：{assistance} + {cameraDegrees}°環景 + {airbags} SRS 氣囊",
+    "zh-TW": "安全：{assistance} + {cameraDegrees}° 環景 + {airbags} SRS 氣囊",
     en: "Driver assistance and safety: {assistance}, {cameraDegrees}° camera and {airbags} SRS airbags",
   },
   partTimeDrive: {
-    "zh-TW": "驅動：Part-time {driveSystem} 加力箱 ({driveModes})",
+    "zh-TW": "驅動：分時四驅 {driveSystem} 加力箱（{driveModes}）",
     en: "Drive: part-time {driveSystem} with a transfer case ({driveModes})",
   },
   allWheelDrive: {
-    "zh-TW": "驅動：{driveSystem} 適時四輪傳動 ({driveModes})",
+    "zh-TW": "驅動：{driveSystem} 適時四輪傳動（{driveModes}）",
     en: "Drive: {driveSystem} four-wheel drive ({driveModes})",
   },
   frontWheelDrive: {
@@ -100,11 +100,11 @@ const templates = {
     en: "Drive: {driveSystem} front-wheel drive",
   },
   ladderFrame: {
-    "zh-TW": "底盤：階梯式大樑 (Ladder Frame)",
+    "zh-TW": "底盤：階梯式大樑底盤（Ladder Frame）",
     en: "Chassis: ladder frame",
   },
   wirelessTouchscreen: {
-    "zh-TW": "座艙：{screenInches} 吋觸控螢幕，支援無線 {phonePlatformA} / {phonePlatformB}",
+    "zh-TW": "座艙：{screenInches} 吋觸控螢幕，支援無線 {phonePlatformA}／{phonePlatformB}",
     en: "Cabin: {screenInches}-inch touchscreen with wireless {phonePlatformA} and {phonePlatformB}",
   },
   payload: {
@@ -112,7 +112,7 @@ const templates = {
     en: "Payload: {payloadKg} kg",
   },
   threeSideCargoBed: {
-    "zh-TW": "貨台：{cargoDimensionsMm} mm (三邊可開)",
+    "zh-TW": "貨台：{cargoDimensionsMm} mm（三邊可開）",
     en: "Cargo bed (L × W × H): {cargoDimensionsMm} mm, with three opening sides",
   },
   warranty: {
@@ -140,9 +140,14 @@ const specifications: Record<CarId, {
 }> = {
   "e-vitara": {
     facts: {
+      // Taiwan Suzuki e VITARA spec sheet (2026.10) & model page, reviewed 2026-12-06:
+      // https://www.taiwansuzuki.com.tw/uploads/car_list/179204855427.pdf
+      // https://www.taiwansuzuki.com.tw/cars/eVITARA
       batteryKwh: 61,
       frontDrive: "2WD",
       allWheelDrive: "ALLGRIP-e",
+      frontMotorKw: 128,
+      rearMotorKw: 47.6,
       frontRangeKm: 516,
       allWheelRangeKm: 444,
       rangeStandard: "NEDC",
@@ -152,13 +157,13 @@ const specifications: Record<CarId, {
       chargeMinutes: 45,
       chargeStartPercent: 10,
       chargeEndPercent: 80,
-      // Taiwan Suzuki e VITARA page, reviewed 2026-11-01:
-      // https://www.taiwansuzuki.com.tw/cars/eVITARA
+      seats: 5,
+      dimensionsMm: [4275, 1800, 1635],
       bootLitres: 238,
       slidForwardBootLitres: 306,
       rearSeatSlideMm: 160,
     },
-    rows: ["electricPowertrain", "electricDrive", "electricRange", "chargingConnections", "fastCharging"],
+    rows: ["electricPowertrain", "electricDrive", "electricRange", "chargingConnections", "fastCharging", "dimensions"],
   },
   swift: {
     facts: {
@@ -198,31 +203,42 @@ const specifications: Record<CarId, {
   },
   vitara: {
     facts: {
+      // Taiwan Suzuki VITARA specification sheet (2026.10), reviewed 2026-12-06:
+      // https://www.taiwansuzuki.com.tw/uploads/car_list/179204924427.pdf
       ...boosterjetHybridFacts,
+      seats: 5,
+      dimensionsMm: [4170, 1775, 1600],
       driveSystem: "ALLGRIP",
       driveModes: ["Auto", "Sport", "Snow", "Lock"],
       fuelEconomyKml: 17.4,
       bootLitres: 375,
       expandedBootLitres: 710,
     },
-    rows: ["directInjectionHybrid", "power", "torqueRange", "allWheelDrive", "officialFuelEconomy", "maximumBoot", "safety"],
+    rows: ["directInjectionHybrid", "power", "torqueRange", "allWheelDrive", "officialFuelEconomy", "dimensions", "maximumBoot", "safety"],
   },
   "s-cross": {
     facts: {
+      // Taiwan Suzuki S-CROSS specification sheet (2026.09), reviewed 2026-12-06:
+      // https://www.taiwansuzuki.com.tw/uploads/car_list/179015081377.pdf
       ...boosterjetHybridFacts,
+      seats: 5,
+      dimensionsMm: [4305, 1785, 1585],
       fuelEconomyKml: 19.1,
       bootLitres: 440,
       expandedBootLitres: 1230,
       driveSystem: "2WD",
       cameraDegrees: 360,
     },
-    rows: ["turboHybrid", "power", "torqueRange", "officialFuelEconomy", "foldingBoot", "frontWheelDrive", "surroundCameraSafety"],
+    rows: ["turboHybrid", "power", "torqueRange", "officialFuelEconomy", "dimensions", "foldingBoot", "frontWheelDrive", "surroundCameraSafety"],
   },
   carry: {
     facts: {
-      // Taiwan Suzuki CARRY brochure p. 6, reviewed 2026-11-01:
+      // Taiwan Suzuki CARRY brochure p. 6 & spec sheet, reviewed 2026-12-06:
       // https://www.taiwansuzuki.com.tw/uploads/car_list/169336217741.pdf
+      // https://www.taiwansuzuki.com.tw/uploads/car_list/169336257999.pdf
       driveSystem: "RWD",
+      seats: 2,
+      dimensionsMm: [4195, 1765, 1905],
       engineLitres: 1.5,
       powerPs: 96.6,
       powerRpm: 5600,
@@ -234,7 +250,7 @@ const specifications: Record<CarId, {
       warrantyYears: 3,
       warrantyKm: 100000,
     },
-    rows: ["fourCylinderPetrol", "power", "torque", "payload", "threeSideCargoBed", "fuelEconomy", "warranty"],
+    rows: ["fourCylinderPetrol", "power", "torque", "payload", "threeSideCargoBed", "dimensions", "fuelEconomy", "warranty"],
   },
 };
 
@@ -258,9 +274,9 @@ function formatFact(key: string, value: SpecificationValue, locale: Specificatio
   }
   if (typeof value === "string") return value;
   const separator = key === "dimensionsMm" || key === "cargoDimensionsMm"
-    ? locale === "zh-TW" ? " x " : " × "
+    ? " × "
     : key === "driveModes"
-      ? locale === "zh-TW" ? "/" : " / "
+      ? locale === "zh-TW" ? "／" : " / "
       : locale === "zh-TW" ? " + " : ", ";
   return value.map((part) => typeof part === "number" ? numberFormat.format(part) : part).join(separator);
 }

@@ -1,5 +1,3 @@
-export const editorialReviewedAt = "2026-09-08";
-
 // Community discussions inform the questions; factual guidance uses primary sources.
 // Owner work orders support only their explicitly labelled historical case, not maintenance rules.
 // Research scope and discussion links: docs/BUYING_CONTENT_RESEARCH.md.

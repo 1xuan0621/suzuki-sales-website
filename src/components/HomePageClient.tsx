@@ -141,7 +141,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
               </div>
               <div className="min-w-0 flex-1">
                 <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-line">
-                  @{dealer.line}
+                  {dealer.line}
                 </h2>
                 <a
                   href={lineHref}
@@ -212,15 +212,13 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             </div>
           </section>
 
-          {/* 服務項目卡片暫不顯示；原始資料保留於 site.ts。 */}
-
           {/* ═══════ 交車照片 — Carousel ═══════ */}
           <section className="w-[calc(100%-88px)] mx-auto mt-[34px] pt-[34px] border-t border-stroke max-sm:w-[calc(100%-28px)] max-sm:mt-5">
             <div className="flex items-end justify-between gap-5 mb-5 max-sm:flex-col max-sm:items-start">
               <div>
                 <p className="m-0 text-ink-muted text-[15px] font-bold">真實交車紀錄</p>
                 <h2 className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">
-                  每一位車主的笑容，都是我最大的動力
+                  交車日實拍，謝謝每位車主的信任
                 </h2>
               </div>
             </div>
@@ -244,7 +242,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
               <div>
                 <p className="m-0 text-ink-muted text-[15px] font-bold">快速諮詢</p>
                 <h2 tabIndex={-1} id="contact-heading" className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">
-                  留下需求，我將盡快與您聯繫
+                  留下聯絡方式，鈺漣會盡快回覆你
                 </h2>
               </div>
             </div>
@@ -254,10 +252,18 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 <div className="flex-shrink-0 grid place-items-center w-16 h-16 rounded-full bg-brand text-white text-[30px] font-extrabold mx-auto">
                   ✓
                 </div>
-                <h3 className="text-2xl font-bold text-ink">需求已收件</h3>
+                <h3 className="text-2xl font-bold text-ink">已收到你的訊息</h3>
                 <p className="text-ink-muted">
-                  我會盡快與你聯繫！也可以直接加 LINE
+                  我會盡快聯繫你；若預約試乘，會再跟你確認車款與時段。
                 </p>
+                <a
+                  href={lineHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block py-1 text-sm font-bold text-line underline underline-offset-4 hover:text-line-hover"
+                >
+                  想更快回覆？直接加 LINE →
+                </a>
               </div>
             ) : (
               <div className="grid grid-cols-[280px_1fr] gap-[34px] items-stretch max-lg:grid-cols-1">
@@ -286,7 +292,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                       value={form.name}
                       onChange={(e) => update("name", e.target.value)}
                       className="w-full h-12 px-4 border border-stroke-strong rounded-control bg-surface font-normal text-ink placeholder:text-ink-muted font-inherit outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all"
-                      placeholder="請輸入您的姓名"
+                      placeholder="請輸入姓名或稱呼"
                     />
                   </label>
                   <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold text-ink max-sm:grid-cols-1 max-sm:gap-1.5">
@@ -299,7 +305,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                       onChange={(e) => update("contact", e.target.value)}
                       type="tel"
                       className="w-full h-12 px-4 border border-stroke-strong rounded-control bg-surface font-normal text-ink placeholder:text-ink-muted font-inherit outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-all"
-                      placeholder="請輸入手機號碼"
+                      placeholder="請輸入台灣手機號碼（09xxxxxxxx）"
                     />
                   </label>
                   <label className="grid grid-cols-[120px_1fr] gap-[18px] items-center font-extrabold text-ink max-sm:grid-cols-1 max-sm:gap-1.5">
@@ -380,7 +386,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
 
           <footer className="py-[26px] px-6 text-ink-muted text-center text-sm">
             {privacyNotice}
-            © 2026 Suzuki 汽車顧問 {dealer.fullName}｜凱騰鈴木北投所
+            © 2026 SUZUKI 汽車顧問 {dealer.fullName}｜凱騰鈴木北投所
           </footer>
         </main>
       </SiteFrameShell>

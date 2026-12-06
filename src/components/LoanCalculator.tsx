@@ -251,14 +251,14 @@ export default function LoanCalculator() {
             </div>
 
             <div className="flex justify-between text-[14px]">
-              <span className="text-ink-muted">總繳金額</span>
+              <span className="text-ink-muted">總支出（含頭期款）</span>
               <span className="font-extrabold text-ink tabular-nums">
                 {monthlyPayment > 0 ? Math.round(monthlyPayment * months + effectiveDownPayment).toLocaleString() : "—"} 元
               </span>
             </div>
           </div>
 
-          <p className="mt-5 text-left text-xs leading-6 text-ink-muted">本息平均攤還，未含手續費；實際利率與條件依核貸結果。</p>
+          <p className="mt-5 text-left text-xs leading-6 text-ink-muted">採本息平均攤還試算，未含手續費、保險與領牌費；實際利率依銀行核貸結果。</p>
         </div>
       </div>
     </section>

@@ -18,7 +18,7 @@ export const ownerExperiences: Partial<Record<CarId, OwnerExperience>> = {
   swift: {
     title: "通勤與雙人出遊，Swift 車主怎麼說？",
     context: "2024 年購入第四代 Swift · 使用 3 個月、3,600 公里",
-    summary: "這位車主以通勤與雙人出遊為主，累積市區、國道和山路經驗後，喜歡 Swift 的操控、駕駛視野與輔助系統，也滿意油耗表現；部分路面的胎噪、風切聲與硬塑膠內裝，則是他提到的取捨。",
+    summary: "這位車主以通勤與雙人出遊為主，開過市區、國道和山路後，喜歡 Swift 的操控、駕駛視野與輔助系統，也滿意油耗表現；另外也提醒，部分路面的胎噪、風切聲和硬塑膠內裝需要實際體驗看看能不能接受。",
     source: {
       name: "Mobile01",
       author: "DeNASTARS",
@@ -28,9 +28,9 @@ export const ownerExperiences: Partial<Record<CarId, OwnerExperience>> = {
     },
   },
   jimny: {
-    title: "喜歡內裝風格，也在意晃動：Jimny 車主的取捨",
+    title: "喜歡硬派內裝，也在意晃動：Jimny 車主實開心得",
     context: "作者自述購入 2025 年車 · 2026 年 2 月心得，屬改款前版本",
-    summary: "作者喜歡 Jimny 的硬派內裝線條，也能接受自己行駛國道時的隔音感受；較不滿意的是隨身物品的收納、轉彎時明顯的車身晃動，以及頭枕舒適度。賞車時，可帶常用的水壺與隨身包試放，讓同行家人坐後座試乘，確認自己是否能接受這些取捨。",
+    summary: "作者喜歡 Jimny 的硬派內裝線條，也能接受自己開國道時的隔音表現；比較不滿意的是隨身物品收納偏少、過彎車身晃動明顯，以及頭枕舒適度。賞車時可以帶平常的水壺和隨身包試放，也讓同行家人坐後座試乘看看合不合拍。",
     source: {
       name: "PTT car 板",
       author: "Muilie",
@@ -42,7 +42,7 @@ export const ownerExperiences: Partial<Record<CarId, OwnerExperience>> = {
   vitara: {
     title: "四驅與日常空間，Vitara 一年車主心得",
     context: "Vitara Hybrid ALLGRIP · 2025 年發表的一年使用心得",
-    summary: "作者以四驅與 6AT 為選車重點，使用一年後認為空間符合需求，也能接受隔音表現；硬塑膠內裝則是家人注意到的取捨。他也記錄了自己的車在約 3,000 公里時搖臂蓋滲油、由原廠保固更換的經過。看車時，可把內裝、乘坐感受與保養安排一起納入考量。",
+    summary: "作者當初看中四驅和 6AT 變速箱，開了一年後覺得空間夠用、隔音也能接受；家人比較在意的是硬塑膠內裝質感。他也記錄了自己的車在約 3,000 公里時搖臂蓋滲油、由原廠保固更換的經過。賞車時不妨把內裝質感、乘坐感受和後續保養據點一起列入考量。",
     source: {
       name: "Mobile01",
       author: "delica222675",

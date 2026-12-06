@@ -14,7 +14,7 @@ export default function VisitPage() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({ "@context": "https://schema.org", ...breadcrumbSchema("/visit/beitou", "台北北投到店資訊") }) }} />
     <p className="mb-2 text-xs font-bold tracking-wide text-brand">台北賞車 · 先預約再出發</p>
     <h1 className="max-w-4xl text-4xl font-black leading-tight text-ink sm:text-5xl">SUZUKI 台北到店賞車與試乘</h1>
-    <p className="mt-5 max-w-3xl text-[15px] leading-8 text-ink-body">在凱騰鈴木北投所賞車與試乘，現場提供免費停車位。外縣市買家也可先透過 LINE 詢價、討論車款與交車安排。</p>
+    <p className="mt-5 max-w-3xl text-[15px] leading-8 text-ink-body">在凱騰鈴木北投所賞車與試乘，現場提供免費停車位。住在外縣市也能先透過 LINE 詢價、討論車款與跨縣市交車安排。</p>
     <div className="mt-6"><ContactLinks entry="visit" /></div>
     <div className={styles.cards}>
       <section>
@@ -35,7 +35,7 @@ export default function VisitPage() {
         <div className={styles.rows}>
           <p><strong>汽車顧問：</strong>{dealer.fullName}</p>
           <p><strong>顧問手機：</strong><a data-entry="visit" href={`tel:${dealer.phone.replace(/\D/g, "")}`} className="underline underline-offset-4">{dealer.phone}</a></p>
-          <p><strong>LINE：</strong><a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">@{dealer.line}</a></p>
+          <p><strong>LINE ID：</strong><a data-entry="visit" href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{dealer.line}</a></p>
         </div>
       </section>
     </div>
@@ -53,7 +53,7 @@ export default function VisitPage() {
         </figure>
         <div className="space-y-4">
           <p>導航搜尋「凱騰鈴木北投所」，入口在承德路六段337號。</p>
-          <p>停放位置可詢問現場人員；需要協助上下車，可在預約時告知。</p>
+          <p>現場提供免費停車位，抵達後由現場人員引導停放；有長輩同行或需要協助上下車，預約時先跟鈺漣說一聲就行。</p>
         </div>
       </div>
     </ArticleSection>
@@ -72,7 +72,7 @@ export default function VisitPage() {
     <ArticleSection title="預約與到店流程">
       <ol className="list-decimal space-y-3 pl-5">
         <li>用 LINE 傳想看的車款、日期與同行人數，預約展示或試乘車。</li>
-        <li>收到鈺漣回覆的車款與時段後再出發，需攜帶的資料會在預約時說明。</li>
+        <li>收到鈺漣回覆確認車款與時段後再出發，試駕要帶駕照或其他資料會在預約時先提醒你。</li>
         <li>常用的嬰兒車、行李或安全座椅可一起帶來，家人坐好後直接試放。</li>
       </ol>
     </ArticleSection>

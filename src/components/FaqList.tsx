@@ -48,7 +48,7 @@ export default function FaqList({ items, defaultOpenId }: { items: FaqItem[]; de
       </summary>
       <div className="space-y-4 border-t border-stroke bg-page px-5 py-5 text-[15px] leading-8 text-ink-body sm:px-6">
         <p>{item.answer}</p>
-        {item.table && <p className="text-xs text-ink-muted sm:hidden">比較表可左右滑動，查看完整配備差異。</p>}
+        {item.table && <p className="text-xs text-ink-muted sm:hidden">表格可左右滑動，查看完整內容。</p>}
         {item.table && <div role="region" aria-label={item.table.caption} tabIndex={0} className="overflow-x-auto rounded-control border border-stroke bg-surface">
           <table className="w-full min-w-[510px] text-left text-sm leading-7">
             <caption className="border-b border-stroke bg-page px-4 py-3 text-left font-medium text-ink-body">{item.table.caption}</caption>

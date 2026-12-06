@@ -12,7 +12,7 @@ const categoryLabels = {
   selection: "選車指南",
   jimny: "Jimny 專題",
   ownership: "保養與使用",
-  insurance: "保險專區",
+  insurance: "車險與事故處理",
 };
 
 function GuideCards({ items, heading: Heading = "h3", introductory = false }: {

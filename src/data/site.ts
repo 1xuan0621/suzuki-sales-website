@@ -17,9 +17,7 @@ export const dealer = {
   biography: "我是鈺漣，從 2018 年開始做汽車業務，曾在 Mazda 馬自達服務多年，2025 年起在 Suzuki 服務。",
   phone: "0987-629-773",
   line: "ke030",
-  email: "",
   location: "凱騰鈴木 Suzuki 北投所｜台北市北投區承德路六段337號",
-  brandColor: "#e30016",
 } as const;
 
 export interface ColorOption {
@@ -48,7 +46,6 @@ export interface Car {
   subtitle: string;
   description: string;
   price: string;
-  highlights: string[];
   detail: CarDetail;
 }
 
@@ -64,11 +61,10 @@ export const cars: Car[] = [
     name: "eVitara",
     cardName: "eVitara",
     subtitle: "純電休旅",
-    description: "純電休旅，前驅／四驅雙版本",
+    description: "前驅／四驅可選，支援快充",
     price: `${eVitaraVersions[0].priceTwd / 10000} 萬起`,
-    highlights: ["純電行駛", "2WD 續航 516km (NEDC)", "ALLGRIP-e 四驅"],
     detail: {
-      tagline: "Type 1 慢充、CCS1 快充",
+      tagline: "純電休旅，支援 Type 1 慢充與 CCS1 快充",
       specs: [
         ...getCarSpecifications("e-vitara"),
         `售價：${eVitaraVersions.map((version) => `${version.name} ${version.priceTwd / 10000} 萬`).join(" / ")}`,
@@ -100,13 +96,12 @@ export const cars: Car[] = [
     name: "Swift",
     cardName: "Swift",
     subtitle: "靈活小車",
-    description: "日本進口，輕油電小車",
+    description: "日本進口，免插電輕油電",
     price: "73 萬起",
-    highlights: ["24.5km/L 油耗", "日本進口", "車高 1,480mm"],
     detail: {
-      tagline: "都會精靈，靈巧省油",
+      tagline: "日本進口輕油電小車，好停又省油",
       specs: getCarSpecifications("swift"),
-      whoFor: "一至兩人通勤、重視小車尺寸與停車便利的買家",
+      whoFor: "一至兩人通勤、重視小巧車身與好停車的人",
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/swift",
       specUrl: "https://www.taiwansuzuki.com.tw/uploads/car_list/178781313014.pdf",
       promotion: {
@@ -132,13 +127,12 @@ export const cars: Car[] = [
     name: "Jimny",
     cardName: "Jimny",
     subtitle: "硬派越野",
-    description: "經典越野，升級主動安全",
+    description: "三門四驅，升級 ACC 主動安全",
     price: "84.9 萬起",
-    highlights: ["ALLGRIP PRO", "ACC 主動巡航", "DSBS II"],
     detail: {
-      tagline: "為征服荒野而生",
+      tagline: "方正三門四驅，2026 升級主動安全與 9 吋車機",
       specs: getCarSpecifications("jimny"),
-      whoFor: "一至兩人出遊、喜歡方正外型與四驅機能的買家",
+      whoFor: "一至兩人通勤出遊、喜歡方正外型與真四驅的人",
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/jimny",
       specUrl: "https://www.taiwansuzuki.com.tw/uploads/car_list/178382615010.pdf",
       images: ["jimny", "jimny-side", "jimny-int"],
@@ -167,9 +161,8 @@ export const cars: Car[] = [
     subtitle: "都會休旅",
     description: "ALLGRIP 四驅，渦輪動力",
     price: "104 萬起",
-    highlights: ["ALLGRIP 四輪傳動", "1.4L BOOSTERJET", "48V 輕油電"],
     detail: {
-      tagline: "型動新生，智慧升級",
+      tagline: "1.4L 渦輪輕油電搭 ALLGRIP 四驅，通勤露營都適合",
       specs: getCarSpecifications("vitara"),
       whoFor: "通勤之外也有戶外行程、需要四驅的小家庭",
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/vitara",
@@ -200,9 +193,8 @@ export const cars: Car[] = [
     subtitle: "跨界休旅",
     description: "48V 輕油電，寬敞行李廂",
     price: "98 萬起",
-    highlights: ["440L 行李廂", "48V 輕油電", "6 SRS 氣囊"],
     detail: {
-      tagline: "跨界全能，唯我電能",
+      tagline: "48V 輕油電家庭休旅，440L 寬敞行李廂與 360° 環景",
       specs: getCarSpecifications("s-cross"),
       whoFor: "常載家人、嬰兒車與旅行行李的家庭",
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/s-cross",
@@ -230,9 +222,8 @@ export const cars: Car[] = [
     subtitle: "商用貨車",
     description: "頭家首選，載重 915kg",
     price: "49.9 萬起",
-    highlights: ["載重 915kg", "1.5L 引擎", "三邊開啟貨台"],
     detail: {
-      tagline: "拼大生意，就選 Carry",
+      tagline: "三邊可開貨台、載重 915 kg，頭家實用工作車",
       specs: getCarSpecifications("carry"),
       whoFor: "創業頭家、自營商、物流運輸業者",
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/carry",
@@ -258,15 +249,6 @@ export const cars: Car[] = [
 // Evidence and limitations: docs/JIMNY_CONTENT_RESEARCH_2026-10-07.md.
 export const homeCarOrder: CarId[] = ["jimny", "swift", "carry", "e-vitara", "vitara", "s-cross"];
 export const homeCars = homeCarOrder.map((id) => cars.find((car) => car.id === id)!);
-
-export const services = [
-  { title: "新車介紹", desc: "掌握 Suzuki 全車系最新資訊與價格", icon: "📖" },
-  { title: "車款比較", desc: "比較車身尺寸、載物空間與動力", icon: "⚖️" },
-  { title: "預約試乘", desc: "預約台北北投所賞車與試乘", icon: "🚗", href: "/visit/beitou" },
-  { title: "購車諮詢", desc: "車色、報價、付款與交車安排", icon: "💬" },
-  { title: "貸款試算", desc: "計算頭期款、每月付款與總支出", icon: "💰", href: "#loan-calculator" },
-  { title: "交車服務", desc: "跨縣市交車可洽詢，地點與費用另約", icon: "🔑", href: "/guides/first-car#paperwork" },
-] as const;
 
 export const usageOptions = [
   "市區通勤代步",

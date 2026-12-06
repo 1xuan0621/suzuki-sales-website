@@ -4,7 +4,7 @@ export const emergencyFaqs: FaqItem[] = [
   {
     id: "parked-hit-and-run",
     question: "車停著被撞，對方跑了、找不到車牌，還能出險嗎？",
-    answer: "找不到車牌仍可能申請丙式理賠，條件是由警方或保險公司查證確為車對車碰撞。先報警，保留車損、停車位置與行車紀錄器檔案，請停車場保存監視器影像；再通知承保公司勘車。只有刮痕、無法查明原因的車損，不屬於這項例外。",
+    answer: "就算沒記到車牌，丙式車體險仍有機會申請理賠，前提是警方或保險公司能查證這確實是「車撞車」造成的。第一時間先報警，拍下車損、停車位置並保存行車紀錄器，同時請停車場協助保留監視器畫面，再通知保險公司勘車。但如果只是單純刮痕、查不出原因，就不符合這項例外。",
     reviewedAt: "2026-10-13",
     sourceIds: ["autoInsuranceCurrent", "carClaimProcess"],
     links: [{ href: "/guides/car-accident-insurance#coverage-scenarios", label: "看不同事故要確認的保障" }],
@@ -39,7 +39,7 @@ export const emergencyFaqs: FaqItem[] = [
   {
     id: "flood-insurance-coverage",
     question: "有保乙式，颱風淹水、車子泡水就一定會賠嗎？",
-    answer: "乙式主險不含颱風、洪水或因雨積水車損，要有相應天災附約；純電車則看電動車保單的天災保障。泡水或涉水熄火後不要再發動。先撤到安全處，再拍水位與車況、通知保險公司，安排拖吊檢查。",
+    answer: "乙式主險不含颱風、洪水或因雨積水車損，必須另外加保天災附約；純電車則看電動車保單的天災保障。如果車子泡水或涉水熄火，千萬不要再發動！先撤到安全處，再拍水位與車況、通知保險公司並安排拖吊檢查。",
     reviewedAt: "2026-10-13",
     sourceIds: ["autoInsuranceCurrent", "carCoverage", "floodClaim"],
     links: [{ href: "/guides/roadside-emergencies#flooding", label: "看涉水、淹水與熄火的處理方式" }],
@@ -47,7 +47,7 @@ export const emergencyFaqs: FaqItem[] = [
   {
     id: "friend-driving-accident",
     question: "車借朋友開出事故，保險會賠嗎？會向朋友追償嗎？",
-    answer: "車體險即使先賠車主，也可能向不在被保險人範圍內的朋友追償。重點看保單的駕駛限制及有無「許可使用免追償」附約；免追償不會把原本不保的事故變成承保。出險時提供實際駕駛與事故資料，不要改報車主開車。",
+    answer: "車體險就算先賠車主，之後也可能向不在保單範圍內的朋友追償。關鍵要看保單的駕駛限制及有沒有加保「許可使用免追償」附約；不過免追償只是免除向朋友追討，原本不在理賠範圍的事故一樣不會賠。出險時要據實報實際駕駛人，別改報成車主自己開。",
     reviewedAt: "2026-10-13",
     sourceIds: ["autoInsuranceCurrent", "carCoverage"],
     links: [{ href: "/guides/car-accident-insurance#coverage-scenarios", label: "確認車損、對方損失與保單限制" }],

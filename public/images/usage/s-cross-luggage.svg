@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none">
   <title>S-CROSS 行李試放順序</title>
-  <desc>以通用行李箱輪廓說明：先看開口，再看底面，最後確認尾門關閉。非比例繪製，箱體不代表保證可放的物品。</desc>
+  <desc>以通用行李廂輪廓說明：先看開口，再看底面，最後確認尾門關閉。非比例繪製，箱體不代表保證可放的物品。</desc>
   <rect width="640" height="480" fill="#f5f6f2"/>
   <text x="320" y="48" font-family="Arial, 'PingFang TC', 'Noto Sans TC', sans-serif" font-size="32" font-weight="700" text-anchor="middle" fill="#33412c">先坐好家人，再試放行李</text>
   <rect x="116" y="324" width="44" height="61" rx="9" fill="#535a4d"/>

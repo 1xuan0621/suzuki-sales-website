@@ -82,12 +82,16 @@ export default async function CarPage({ params }: Props) {
       <ul className="list-disc space-y-2 pl-5">{content.considerations.map((text) => <li key={text}>{text}</li>)}</ul>
     </ArticleSection>
     {ownerExperience && <OwnerExperienceSection content={ownerExperience} />}
-    <ArticleSection id="test-drive" title={focus ? `${car.name} 台北北投賞車與試乘怎麼預約？` : "到店賞車與試乘觀察清單"}>
+    <ArticleSection id="test-drive" title={`${car.name} 台北北投試乘，建議現場試這些`}>
       <ul className="list-disc space-y-2 pl-5">{content.testDrive.map((text) => <li key={text}>{text}</li>)}</ul>
+      <p><Link href="/visit/beitou" className="font-bold text-brand underline underline-offset-4 hover:text-brand-hover">預約北投所賞車與試乘（現場免費停車）→</Link></p>
     </ArticleSection>
     <ArticleSection title="購車方案">
       <PromotionNotice promotion={car.detail.promotion} />
-      {focus && <p>{focus.priceNote} <Link href="/guides/first-car#contract" className="font-medium text-brand underline underline-offset-4 hover:text-brand-hover">購車報價單逐項核對清單</Link></p>}
+      {focus && <>
+        <p>{focus.priceNote}</p>
+        <p><Link href="/guides/first-car#contract" className="font-bold text-brand underline underline-offset-4 hover:text-brand-hover">查看購車報價單逐項核對清單 →</Link></p>
+      </>}
       <ReferenceDetails>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-brand">
           <a href={car.detail.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-brand-hover">官方車款介紹</a>

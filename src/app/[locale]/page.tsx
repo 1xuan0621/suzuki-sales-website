@@ -87,7 +87,7 @@ export default async function LocalizedPage({ params }: Props) {
       <article className={`${contactCard} border-l-line-badge`}>
         <div aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-line-badge text-[11px] font-extrabold text-white">{t("LINE")}</div>
         <div className="min-w-0 flex-1">
-          <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-line">@{dealer.line}</h2>
+          <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-line">{dealer.line}</h2>
           <a href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer" className={`${contactAction} border-line text-line hover:bg-line hover:text-white`}>{t("Add on LINE")}</a>
         </div>
       </article>

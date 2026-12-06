@@ -100,8 +100,6 @@ export function localizedSiteSchema(locale: ForeignLocale) {
   };
 }
 
-export const englishSiteSchema = localizedSiteSchema("en");
-
 export const homeSchema = {
   "@context": "https://schema.org", "@type": "ItemList", name: "SUZUKI 車款介紹",
   itemListElement: homeCars.map((car, index) => ({ "@type": "ListItem", position: index + 1, name: `SUZUKI ${car.name}`, url: `${siteUrl}/cars/${car.id}` })),

@@ -161,7 +161,7 @@ export default function CompareBar({ locale = "zh-TW", showContactActions = true
                 onClick={() => setPickerOpen((value) => !value)}
                 className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-full border border-dashed border-brand/60 bg-brand-soft px-3 text-xs font-bold text-brand hover:border-brand sm:text-sm"
               >
-                ＋ {chinese ? "再加第 3 台" : "+ Add 3rd model"}
+                ＋ {copy.addThird}
               </button>
             )}
           </div>
@@ -172,7 +172,7 @@ export default function CompareBar({ locale = "zh-TW", showContactActions = true
         </div>
         {(pickerOpen || selected.length === 1) && selected.length < 3 && (
           <div id={selectionId} className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-stroke pt-2">
-            <span className="text-xs font-semibold text-ink-muted">{chinese ? "點選加入比較：" : "Quick add:"}</span>
+            <span className="text-xs font-semibold text-ink-muted">{copy.quickAdd}</span>
             {remainingCars.map((car) => (
               <button
                 key={car.id}
@@ -181,7 +181,7 @@ export default function CompareBar({ locale = "zh-TW", showContactActions = true
                 className="inline-flex min-h-8 cursor-pointer items-center gap-1 rounded-full border border-stroke bg-surface px-2.5 py-1 text-xs font-bold text-ink hover:border-brand hover:bg-brand-soft hover:text-brand"
               >
                 <span>＋ {car.name}</span>
-                <span className="font-normal text-ink-muted">{car.price}</span>
+                <span className="font-normal text-ink-muted">{chinese ? car.price : `NT$ ${Math.round(Number(car.price.replace(/[^0-9.]/g, "")) * 10000).toLocaleString("en-US")}`}</span>
               </button>
             ))}
           </div>
