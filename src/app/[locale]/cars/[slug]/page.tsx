@@ -67,7 +67,7 @@ export default async function LocalizedCarPage({ params }: Props) {
       </div>
       <div className="grid grid-cols-2 gap-3" aria-label={t("{model} photos", { model: car.name })}>
         {images.slice(0, 3).map((name, index) => <div key={name} className={`relative overflow-hidden rounded-card border border-stroke bg-surface shadow-card ${index === 0 ? "col-span-2 aspect-[4/3]" : "aspect-[4/3]"}`}>
-          <Image src={`/images/${name}.jpg`} alt={t(index === 2 ? "SUZUKI {model} interior" : index === 1 ? "SUZUKI {model} exterior detail" : "SUZUKI {model} exterior", { model: car.name })} fill sizes={index === 0 ? "(min-width: 1024px) 500px, 90vw" : "(min-width: 1024px) 250px, 43vw"} className="object-contain" />
+          <Image src={`/images/${name}.jpg`} alt={t(index === 2 ? "SUZUKI {model} interior" : index === 1 ? "SUZUKI {model} exterior detail" : "SUZUKI {model} exterior", { model: car.name })} fill sizes={index === 0 ? "(min-width: 1024px) 500px, 90vw" : "(min-width: 1024px) 250px, 43vw"} loading={index === 0 ? "eager" : undefined} fetchPriority={index === 0 ? "high" : undefined} className="object-contain" />
         </div>)}
       </div>
     </div>

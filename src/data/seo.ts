@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { homeCars, dealer, type Car } from "./site";
 import { siteUrl, showroom, carPages, carVersions, type Guide } from "./content";
-import { languagePaths, localeForPath, siteLocales, type ForeignLocale, type SiteLocale } from "./locales";
+import { alternateLanguagePaths, localeForPath, siteLocales, type ForeignLocale, type SiteLocale } from "./locales";
 import { englishCars, englishVersionName } from "./english";
 import { translator } from "./translations";
 
@@ -10,11 +10,15 @@ const personId = `${siteUrl}/#advisor`;
 const websiteId = `${siteUrl}/#website`;
 const openGraphLocales: Record<SiteLocale, string> = { "zh-TW": "zh_TW", en: "en_TW", ja: "ja_JP", ko: "ko_KR" };
 const advisorTitles: Record<SiteLocale, string> = { "zh-TW": "SUZUKI 汽車顧問", en: "SUZUKI Sales Advisor", ja: "SUZUKI カーアドバイザー", ko: "SUZUKI 자동차 구매 상담" };
+const advisorSocialUrls = [
+  "https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW",
+  "https://www.threads.net/@lian____06",
+];
 
 export function pageMetadata(path: string, title: string, description: string, image = "/og-image.png", article = false): Metadata {
   const url = new URL(path, siteUrl).toString();
   const locale = localeForPath(path);
-  const paths = languagePaths(path);
+  const paths = alternateLanguagePaths(path);
   const languages = paths ? Object.fromEntries(Object.entries(paths).map(([locale, localizedPath]) => [locale, new URL(localizedPath, siteUrl).toString()])) : undefined;
   return {
     title, description, alternates: { canonical: url, ...(languages ? { languages } : {}) },
@@ -32,6 +36,7 @@ export const siteSchema = {
       url: `${siteUrl}/`, image: `${siteUrl}/images/avatar.jpg`,
       telephone: `+886${dealer.phone.replace(/\D/g, "").slice(1)}`,
       description: dealer.biography,
+      sameAs: advisorSocialUrls,
       worksFor: { "@id": businessId },
     },
     {
@@ -85,7 +90,7 @@ export function localizedSiteSchema(locale: ForeignLocale) {
       {
         "@type": "Person", "@id": personId, name: dealer.fullName, alternateName: dealer.name, jobTitle: advisorTitles[locale],
         url, image: `${siteUrl}/images/avatar.jpg`, telephone: `+886${dealer.phone.replace(/\D/g, "").slice(1)}`,
-        description: text.biography, worksFor: { "@id": businessId },
+        description: text.biography, sameAs: advisorSocialUrls, worksFor: { "@id": businessId },
       },
       {
         ...siteSchema["@graph"][2], name: text.showroom,
@@ -152,7 +157,7 @@ export function guideSchema(guide: Guide) {
       {
         "@type": "Article", "@id": `${url}#article`, headline: guide.title, description: guide.description,
         url, mainEntityOfPage: url, author: { "@id": personId }, publisher: { "@id": personId },
-        dateModified: guide.updatedAt, inLanguage: "zh-TW", image: `${siteUrl}/og-image.png`,
+        datePublished: guide.publishedAt, dateModified: guide.updatedAt, inLanguage: "zh-TW", image: `${siteUrl}${guide.image ?? "/og-image.png"}`,
       }, {
         "@type": "BreadcrumbList",
         itemListElement: [

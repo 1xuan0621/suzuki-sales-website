@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { contentRoutes, siteUrl } from "../../src/data/content";
-import { localizedRoutes, languagePaths, localeForPath } from "../../src/data/locales";
+import { localizedRoutes, alternateLanguagePaths, localeForPath } from "../../src/data/locales";
 
 test("published pages are readable, indexable and match the sitemap", async ({ request }) => {
   const routes = [...contentRoutes, ...localizedRoutes];
@@ -15,8 +15,8 @@ test("published pages are readable, indexable and match the sitemap", async ({ r
     expect(new URL((canonical[0] || "").match(/href="([^"]+)"/)![1]).href).toBe(siteUrl + route.path);
     expect(html).not.toMatch(/<meta[^>]*name="robots"[^>]*noindex/);
     const alternateLinks = html.match(/<link[^>]*rel="alternate"[^>]*hreflang="[^"]+"[^>]*>/gi) || [];
-    const paths = languagePaths(route.path);
-    expect(alternateLinks, route.path).toHaveLength(paths ? 4 : 0);
+    const paths = alternateLanguagePaths(route.path);
+    expect(alternateLinks, route.path).toHaveLength(paths ? Object.keys(paths).length : 0);
     for (const [locale, path] of Object.entries(paths || {})) {
       const alternate = alternateLinks.find((link) => link.match(/hreflang="([^"]+)"/i)?.[1] === locale);
       const href = alternate?.match(/\shref="([^"]+)"/i)?.[1];
@@ -28,7 +28,7 @@ test("published pages are readable, indexable and match the sitemap", async ({ r
   expect(xml.match(/<loc>/g)).toHaveLength(routes.length);
   for (const route of routes) {
     expect(xml).toContain(`<loc>${siteUrl}${route.path}</loc>`);
-    const paths = languagePaths(route.path);
+    const paths = alternateLanguagePaths(route.path);
     for (const [locale, path] of Object.entries(paths || {})) expect(xml).toContain(`hreflang="${locale}" href="${siteUrl}${path}"`);
   }
 });

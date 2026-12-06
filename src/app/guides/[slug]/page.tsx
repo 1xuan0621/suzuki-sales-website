@@ -15,7 +15,7 @@ export function generateStaticParams() { return guides.map(({ slug }) => ({ slug
 export async function generateMetadata({ params }: Props) {
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
-  return pageMetadata(`/guides/${guide.slug}`, guideTitle(guide), guide.description, "/og-image.png", true);
+  return pageMetadata(`/guides/${guide.slug}`, guideTitle(guide), guide.description, guide.image ?? "/og-image.png", true);
 }
 
 export default async function GuidePage({ params }: Props) {

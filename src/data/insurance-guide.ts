@@ -16,6 +16,7 @@ export const accidentInsuranceGuide: Guide = {
     ],
     notice: "有立即危險，先撤離並向警消求助；不要為了拍照或放警示牌留在車道。有人受傷或不確定能否移車，依警消指示處理。",
   },
+  publishedAt: "2026-10-13",
   updatedAt: "2026-11-01",
   reviewedAt: "2026-10-13",
   sourceIds: ["freewayAccident", "accidentHandling", "accidentPhotos", "accidentRules", "freewayTowing", "insurance", "autoInsuranceCurrent", "carClaimProcess", "carCoverage", "repairContract", "accidentDocuments", "accidentAssessment", "evInsurance", "service"],

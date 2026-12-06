@@ -30,8 +30,10 @@ export interface Guide {
   description: string;
   introduction: string;
   emergency?: { steps: GuidePoint[]; notice: string };
+  publishedAt: string;
   updatedAt: string;
   reviewedAt: string;
+  image?: string;
   sourceIds: ContentSourceId[];
   sourceNote?: string;
   relatedSlugs: string[];
@@ -74,8 +76,10 @@ export const firstCarGuide: Guide = {
   title: "第一次買 Suzuki，從看車到開回家",
   description: "第一次買車不用先背熟規格。鈺漣陪你從用車需求與預算開始，弄懂 Suzuki 試乘、購車菜單、訂金、貸款保險和交車當天要確認的事。",
   introduction: "第一次買車，先分開算交車前的自備款與每月養車費。試乘帶家人與常用行李；訂車時，把版本、配件、總價和交期寫進明細。",
+  publishedAt: "2026-09-09",
   updatedAt: "2026-11-01",
   reviewedAt: guideReviewedAt,
+  image: "/images/swift.jpg",
   sourceIds: ["consumer", "loan", "insurance", "registration", "service", "swift", "jimny", "eVitara"],
   relatedSlugs: ["suv-selection", "car-maintenance"],
   sections: [
@@ -299,6 +303,7 @@ export const tradeInGuide: Guide = {
   title: "換一台 Suzuki，舊車和新車怎麼接上？",
   description: "舊車還能開，現在換 Suzuki 值不值得？鈺漣帶你分開看舊車估價、新車報價與減稅，算出要補的錢，再安排交車和舊車交接。",
   introduction: "換車要另外準備多少錢，就是「新車自備款」扣掉「舊車實際拿回來的錢」。如果舊車還有貸款，先扣掉結清金額與費用；再對好舊車款入帳、新車付款與交接日期，避免卡到資金或中間沒車開。",
+  publishedAt: "2026-09-08",
   updatedAt: "2026-11-01",
   reviewedAt: guideReviewedAt,
   sourceIds: ["consumer", "tradeInTax", "registration", "service", "eVitara"],
@@ -492,7 +497,9 @@ const suvSelectionGuide: Guide = {
   title: "家庭休旅怎麼選？先試家人、行李和停車位",
   description: "小家庭一定需要休旅車嗎？從安全座椅、嬰兒車、長輩上下車、後座舒適度到停車條件，用五個步驟縮小選擇。",
   introduction: "常帶嬰兒車與行李，優先看 S-Cross；想要四驅的家庭休旅，可從 Vitara 開始。接著用家人試坐、行李容量與車位空間，選出適合每天使用的車。",
+  publishedAt: "2026-09-11",
   updatedAt: "2026-11-01", reviewedAt: "2026-09-11",
+  image: "/images/s-cross.jpg",
   sourceIds: ["swift", "vitara", "sCross", "jimny", "eVitara"],
   sourceNote: "試坐與比較清單為本站依用車需求整理；乘坐舒適度沒有統一排名，車型配置以台灣版本為準。",
   relatedSlugs: ["powertrain-choice", "first-car"],
@@ -628,6 +635,7 @@ const maintenanceGuide: Guide = {
   title: "第一次汽車保養怎麼準備？週期、工單與日常檢查",
   description: "Suzuki 保養該看 5,000 還是 10,000 公里？學會核對台灣適用年式手冊與使用條件，再用匿名 Swift 歷史工單分清檢查、更換與費用。",
   introduction: "保養單分成三類看：到期保養、故障維修、自選清潔。先看各項材料與工資，再決定要做哪些；輪胎、煞車等安全項目則依檢查結果處理。",
+  publishedAt: "2026-09-11",
   updatedAt: "2026-11-01", reviewedAt: "2026-10-16",
   sourceIds: ["service", "suzukiAfterSales", "repairContract", "tirePressure", "swiftMaintenanceCase2023"],
   sourceNote: "本次未取得可確認適用各台灣年式 Suzuki 的完整保養表，因此不列統一換油公里數、耗材更換週期或保固結論；請依自己的隨車手冊、保養與保證文件核對。公開車主工單僅用於歷史案例判讀，不能取代原廠規範或當次報價。",
@@ -807,7 +815,9 @@ const powertrainGuide: Guide = {
   title: "汽油、輕油電、油電與純電怎麼選？從里程和充電開始",
   description: "一年開不多就不適合油電嗎？先分清輕油電、一般油電與純電，再用年里程、實際價差、能源費和充電時間評估。",
   introduction: "想省油又維持加油習慣，可先看輕油電或一般油電；有固定充電位置，再把純電車納入比較。用一年開多少公里、每年省多少能源費，算出多付的車價幾年能回收。",
+  publishedAt: "2026-09-11",
   updatedAt: "2026-11-01", reviewedAt: "2026-09-11",
+  image: "/images/e-vitara.jpg",
   sourceIds: ["swift", "vitara", "sCross", "eVitara", "fit", "energyLabel"],
   sourceNote: "費用範例全部為假設值，展示計算方式；不是現行油價、電價、實測油耗或 Suzuki 報價。各車型的充電、保養與保固依台灣版本資料確認。",
   relatedSlugs: ["suv-selection", "car-maintenance"],
@@ -1036,6 +1046,7 @@ export const licensePlateGuide: Guide = {
   title: "新車車牌怎麼選？選號費用、競標與領牌期限",
   description: "順編、一般選號與競標差在哪？整理自用小型車選號費、英文與數字查詢、跨區領牌、委託代辦，以及付款前一定要確認的期限。",
   introduction: "不挑號碼可領順編號牌；想指定號碼，可選一般選號或競標。自用小型車一般選號基本費 2,000 元，網路轉帳成功後，須在次日起第二個工作日收件截止前完成領牌。",
+  publishedAt: "2026-09-20",
   updatedAt: "2026-11-01",
   reviewedAt: "2026-11-01",
   sourceIds: ["platePortal", "plateRules", "plateSelection", "plateAuction", "plateCosts"],

@@ -8,7 +8,7 @@ export type { Guide } from "./guides";
 export const siteUrl = "https://suzuki-taipei.com";
 const startingPrice = (id: CarId) => cars.find((car) => car.id === id)!.price;
 export const homeContent = {
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-06",
   title: "SUZUKI 台北購車與試乘諮詢｜汽車顧問張鈺漣",
   description: "SUZUKI 台北汽車顧問張鈺漣（凱騰鈴木北投所），提供 Jimny、Swift、Carry、eVitara、Vitara、S-Cross 售價比較、3D 賞車、貸款試算與全台購車諮詢，預約北投試乘免費停車。",
   introduction: "外縣市也能遠端詢價、協助安排跨縣市交車。想看實車或試乘，歡迎預約凱騰鈴木北投所，或先用 LINE 聊聊車款與預算。",
@@ -44,7 +44,7 @@ export const showroom = {
     note: "下車後沿行人穿越道過街，認明「凱騰鈴木北投」招牌與337號門牌。",
   },
   reviewedAt: "2026-09-08",
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-06",
   title: "SUZUKI 台北到店賞車與試乘｜北投所交通及預約｜張鈺漣",
   description: "預約 SUZUKI 凱騰鈴木北投所（台北市北投區承德路六段337號）賞車與試乘，現場免費停車。查看營業時間、公車轉乘與預約方式，外縣市也能先用 LINE 諮詢。",
 };
@@ -67,11 +67,10 @@ export interface CarPageContent {
   };
 }
 
-const carDates = { updatedAt: "2026-11-01", specsReviewedAt: contentReviewedAt, pricesReviewedAt: "2026-09-08" };
+const carDates = { updatedAt: "2026-12-06", specsReviewedAt: contentReviewedAt, pricesReviewedAt: "2026-09-08" };
 export const carPages: Record<CarId, CarPageContent> = {
   swift: {
     ...carDates,
-    updatedAt: "2026-11-18",
     specsReviewedAt: "2026-09-20",
     pricesReviewedAt: "2026-09-20",
     description: `SUZUKI Swift 台灣建議售價 ${startingPrice("swift")}，日本進口 1.2L 輕油電不用插電、油耗 24.5 km/L。查看機械車位尺寸、後座行李廂空間與 3D 車色，向鈺漣預約台北北投試乘或線上詢價。`,
@@ -89,7 +88,6 @@ export const carPages: Record<CarId, CarPageContent> = {
   },
   jimny: {
     ...carDates,
-    updatedAt: "2026-11-18",
     specsReviewedAt: "2026-09-20",
     pricesReviewedAt: "2026-09-20",
     description: `SUZUKI Jimny 2026 改款建議售價 ${startingPrice("jimny")}。對照 2024 型錄了解 ACC、DSBS II 與 9 吋車機升級，查看三門四座日常空間與 3D 改裝預覽，向鈺漣詢問報價、交期與台北北投試乘。`,
@@ -107,7 +105,6 @@ export const carPages: Record<CarId, CarPageContent> = {
   },
   "e-vitara": {
     ...carDates,
-    updatedAt: "2026-11-01",
     description: `SUZUKI eVitara 純電休旅 ${startingPrice("e-vitara")}（2WD／ALLGRIP-e 四驅），支援 Type 1 慢充與 CCS1 快充。查看續航、充電時間與 3D 外觀，全台購車諮詢與台北北投試乘預約。`,
     introduction: "eVitara 是純電休旅，提供 2WD 前驅與 ALLGRIP-e 四驅。家裡或公司能充電，日常使用最省心；如果以公共快充為主，可先看看通勤沿途有哪些 CCS1 快充站。",
     considerations: ["跑高速、開冷氣或滿載都會比較耗電；開長途時看車上剩餘電量，提早安排沿途快充站最安心。"],
@@ -117,7 +114,6 @@ export const carPages: Record<CarId, CarPageContent> = {
   },
   vitara: {
     ...carDates,
-    updatedAt: "2026-11-01",
     description: `SUZUKI Vitara 台灣建議售價 ${startingPrice("vitara")}，1.4L 渦輪 48V 輕油電搭 ALLGRIP 四驅。查看四驅模式、與 S-Cross 空間比較及 3D 車色，向鈺漣預約台北北投試乘或線上詢價。`,
     introduction: "1.4L 渦輪搭配 48V 輕油電，不用外接充電。Vitara 的 ALLGRIP 四驅提供四種行車模式，適合想兼顧日常通勤與戶外出遊的人。",
     considerations: ["想要四驅可優先看 Vitara；以家庭載物為主，可一起比較 S-Cross。"],
@@ -127,7 +123,6 @@ export const carPages: Record<CarId, CarPageContent> = {
   },
   "s-cross": {
     ...carDates,
-    updatedAt: "2026-11-01",
     description: `SUZUKI S-Cross 台灣建議售價 ${startingPrice("s-cross")}，1.4L 渦輪 48V 輕油電、430–440 L 行李廂與 360° 環景。查看家庭載物實測、與 Vitara 比較及 3D 外觀，預約台北北投試乘。`,
     introduction: "S-Cross 搭載 1.4L 渦輪與 48V 輕油電，採前輪驅動。430–440 L 行李廂與 6／4 分離後座適合家庭採買、接送與旅行，停車時也有 360° 環景輔助。",
     considerations: ["以通勤和家庭載物為主可先看 S-Cross；需要 ALLGRIP 四驅則看 Vitara。"],
@@ -137,7 +132,6 @@ export const carPages: Record<CarId, CarPageContent> = {
   },
   carry: {
     ...carDates,
-    updatedAt: "2026-11-01",
     description: `SUZUKI Carry 商用貨車 ${startingPrice("carry")}，載重 915 kg、三邊可開大貨台。查看貨台尺寸算法、公司購車流程與 3D 載貨示意，全台購車諮詢與台北北投賞車預約。`,
     introduction: "Carry 的貨台可從左、右與後方開啟，搬長料、箱貨或園藝工具更方便。選工作車，除了貨台，也別漏了每天坐的駕駛室與上下貨動線。",
     considerations: ["連同貨箱、工具和設備若超過 915 kg 核定載重，建議分趟運送或改看載重更大的貨車。"],
@@ -164,7 +158,7 @@ export function carVersions(id: CarId) {
 
 export const contentRoutes = [
   { path: "/", updatedAt: homeContent.updatedAt, title: homeContent.title },
-  { path: "/cars", updatedAt: "2026-11-01", title: carCatalogTitle },
+  { path: "/cars", updatedAt: "2026-12-06", title: carCatalogTitle },
   ...cars.map((car) => ({ path: `/cars/${car.id}`, updatedAt: carPages[car.id].updatedAt, title: carTitle(car.id) })),
   { path: "/visit/beitou", updatedAt: showroom.updatedAt, title: showroom.title },
   { path: "/guides", updatedAt: guideIndex.updatedAt, title: guideIndex.title },

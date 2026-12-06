@@ -114,6 +114,7 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
             fill
             sizes={fullscreen ? (zoomed ? "200vw" : "100vw") : "(max-width: 544px) calc(100vw - 32px), 512px"}
             loading="eager"
+            fetchPriority={!fullscreen && index === 0 ? "high" : undefined}
             draggable={false}
             className={bottomCropRatio ? "select-none object-cover object-bottom" : fullscreen ? "select-none object-contain" : "select-none object-contain lg:object-cover"}
             onLoad={() => setLoadedImages((previous) => previous.includes(`${currentImage}-${fullscreen}`) ? previous : [...previous, `${currentImage}-${fullscreen}`])}

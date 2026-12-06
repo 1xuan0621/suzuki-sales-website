@@ -3,6 +3,7 @@ import { cars, dealer } from "./site";
 export const foreignLocales = ["en", "ja", "ko"] as const;
 export type ForeignLocale = typeof foreignLocales[number];
 export type SiteLocale = "zh-TW" | ForeignLocale;
+export type AlternateLocale = SiteLocale | "x-default";
 export const siteLocales = ["zh-TW", ...foreignLocales] as const;
 
 export const languageOptions = [
@@ -46,11 +47,11 @@ const routeTitles = {
 export const localizedRoutes = foreignLocales.flatMap((locale) => {
   const titles = routeTitles[locale];
   return [
-    { path: `/${locale}`, title: titles.home, updatedAt: "2026-11-01" },
-    { path: `/${locale}/cars`, title: titles.catalog, updatedAt: "2026-11-01" },
-    ...cars.map((car) => ({ path: `/${locale}/cars/${car.id}`, title: titles.car(car.name), updatedAt: "2026-11-01" })),
-    { path: `/${locale}/visit/beitou`, title: titles.visit, updatedAt: "2026-11-01" },
-    { path: `/${locale}/faq`, title: titles.faq, updatedAt: "2026-11-01" },
+    { path: `/${locale}`, title: titles.home, updatedAt: "2026-12-06" },
+    { path: `/${locale}/cars`, title: titles.catalog, updatedAt: "2026-12-06" },
+    ...cars.map((car) => ({ path: `/${locale}/cars/${car.id}`, title: titles.car(car.name), updatedAt: "2026-12-06" })),
+    { path: `/${locale}/visit/beitou`, title: titles.visit, updatedAt: "2026-12-01" },
+    { path: `/${locale}/faq`, title: titles.faq, updatedAt: "2026-12-01" },
   ].map((route) => ({ ...route, title: `${route.title} | ${dealer.fullName}` }));
 });
 
@@ -68,4 +69,9 @@ export function languagePaths(path: string): Record<SiteLocale, string> | undefi
   const englishPath = `/en${suffix}`;
   if (!englishRoutes.some((route) => route.path === englishPath)) return undefined;
   return { "zh-TW": chinesePath, en: englishPath, ja: `/ja${suffix}`, ko: `/ko${suffix}` };
+}
+
+export function alternateLanguagePaths(path: string): Record<AlternateLocale, string> | undefined {
+  const paths = languagePaths(path);
+  return paths ? { ...paths, "x-default": paths["zh-TW"] } : undefined;
 }

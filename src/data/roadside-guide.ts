@@ -16,6 +16,7 @@ export const roadsideEmergenciesGuide: Guide = {
     ],
     notice: "泡水或涉水熄火後不要重啟；冒煙、起火先遠離車輛並撥打 119。",
   },
+  publishedAt: "2026-10-13",
   updatedAt: "2026-11-01",
   reviewedAt: "2026-10-13",
   sourceIds: ["freewayAccident", "freewayTowing", "tyreBlowout", "tyrePuncture", "tyreRepairSafety", "overheatingSafety", "jumpStartSafety", "wrongFuel", "floodVehicle", "vehicleFire", "evEmergency", "evBatteryFire", "evInsurance", "service"],
