@@ -1,11 +1,10 @@
 import type { CarId, ColorOption } from "@/data/site";
 
-import { accessories as jimnyAccessories, customColors as jimnyPaints, environments as jimnyEnvironments } from "../jimny3d/configuration";
-export { views } from "../jimny3d/configuration";
+import { accessories as jimnyAccessories } from "../jimny3d/configuration";
 
 export type Car3DView = "front" | "side" | "rear" | "roof";
 
-export type Car3DEnvironmentId = "trail" | "sand" | "urban" | "studio";
+export type Car3DEnvironmentId = "urban" | "studio";
 
 export interface Car3DPaintOption extends ColorOption {
   custom?: boolean;
@@ -16,7 +15,6 @@ export interface Car3DAccessoryOption {
   id: string;
   label: string;
   view: Car3DView;
-  custom?: boolean;
   mount?: "roofCargo";
 }
 
@@ -34,8 +32,10 @@ export interface Car3DConfig {
 }
 
 export const jimnyCustomPaint: Car3DPaintOption = {
-  ...jimnyPaints[0],
-  defaultAccessoryId: jimnyPaints[0].defaultHeartWheels ? "heartWheels" : undefined,
+  name: "櫻花嫩粉",
+  hex: "#f6b6cb",
+  custom: true,
+  defaultAccessoryId: "pinkRims",
 };
 
 export const minZoomPercent = 50;
@@ -46,7 +46,6 @@ export const defaultCarEnvironment: Car3DEnvironmentId = "urban";
 function roadEnvironments(streetLabel: string): Car3DEnvironmentOption[] {
   return [
     { id: "urban", label: streetLabel },
-    { id: "trail", label: "郊區山路" },
     { id: "studio", label: "棚拍" },
   ];
 }
@@ -54,7 +53,7 @@ function roadEnvironments(streetLabel: string): Car3DEnvironmentOption[] {
 export const car3DConfigs: Record<CarId, Car3DConfig> = {
   jimny: {
     defaultColorName: "軍綠",
-    environments: jimnyEnvironments,
+    environments: roadEnvironments("山間觀景台"),
     accessories: jimnyAccessories,
     accessoriesTitle: "改裝配件",
     compareModLabel: "改裝版",
@@ -113,11 +112,7 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
   },
   carry: {
     defaultColorName: "白",
-    environments: [
-      { id: "urban", label: "市場卸貨區" },
-      { id: "sand", label: "沙地峽谷" },
-      { id: "studio", label: "棚拍" },
-    ],
+    environments: roadEnvironments("市場卸貨區"),
     accessories: [
       { id: "openGates", label: "三邊全開", view: "rear" },
       { id: "cargoLoad", label: "載貨示意", view: "rear" },

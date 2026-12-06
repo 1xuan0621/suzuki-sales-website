@@ -135,13 +135,11 @@ export interface CarSceneOptions {
   capturePreview?: boolean;
   onReady: () => void;
   onFailure: () => void;
-  onOrbit?: () => void;
-  onReset?: () => void;
   onZoom?: (factor: number) => void;
 }
 
 export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
-  const { carId, canvasLabel, initialEnvironment, capturePreview = false, onFailure, onOrbit, onReset, onZoom } = options;
+  const { carId, canvasLabel, initialEnvironment, capturePreview = false, onFailure, onZoom } = options;
   const canvas = document.createElement("canvas");
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
@@ -174,16 +172,8 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
   let groundY = 0;
   let lastFrameTime = 0;
   let lastZoomPercent = 100;
-  let presetActive = true;
 
   const reducedMotion = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-  function notifyOrbited() {
-    if (presetActive) {
-      presetActive = false;
-      onOrbit?.();
-    }
-  }
 
   function dispose() {
     if (disposed) return;
@@ -402,7 +392,6 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       if (Math.hypot(dx, dy) < 3) return;
       drag.active = true;
       canvas.style.cursor = "grabbing";
-      notifyOrbited();
     }
     // Direct 1:1 cursor tracking coalesced to VSync: zero rubber-band lag, zero React re-renders.
     const nextAngle = drag.startAngle - dx * 260 / Math.max(240, canvas.clientWidth);
@@ -456,28 +445,30 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     setZoom(camera.zoom * Math.exp(-THREE.MathUtils.clamp(pixels, -250, 250) * sensitivity));
   }, activeGestureOptions);
 
+  function setView(view: Car3DView) {
+    endDrag();
+    const preset = viewPresets[view];
+    goalAngle = angle + normalizeAngleDelta(angle, preset.angle);
+    goalElevation = preset.elevation;
+    requestDraw();
+  }
+
+  function resetView() {
+    setView("front");
+    setZoom(1);
+  }
+
   canvas.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {
       goalAngle -= 15;
-      notifyOrbited();
     } else if (event.key === "ArrowRight") {
       goalAngle += 15;
-      notifyOrbited();
     } else if (event.key === "ArrowUp") {
       goalElevation = THREE.MathUtils.clamp(goalElevation + THREE.MathUtils.degToRad(10), MIN_ELEVATION, MAX_ELEVATION);
-      notifyOrbited();
     } else if (event.key === "ArrowDown") {
       goalElevation = THREE.MathUtils.clamp(goalElevation - THREE.MathUtils.degToRad(10), MIN_ELEVATION, MAX_ELEVATION);
-      notifyOrbited();
     } else if (event.key === "r" || event.key === "R" || event.key === "Home") {
-      presetActive = true;
-      goalAngle = angle + normalizeAngleDelta(angle, viewPresets.front.angle);
-      goalElevation = viewPresets.front.elevation;
-      setZoom(1);
-      event.preventDefault();
-      onReset?.();
-      requestDraw();
-      return;
+      resetView();
     } else {
       return;
     }
@@ -560,22 +551,8 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
   }
 
   return {
-    setView(view: Car3DView) {
-      endDrag();
-      presetActive = true;
-      const preset = viewPresets[view];
-      goalAngle = angle + normalizeAngleDelta(angle, preset.angle);
-      goalElevation = preset.elevation;
-      requestDraw();
-    },
-    resetView() {
-      endDrag();
-      presetActive = true;
-      goalAngle = angle + normalizeAngleDelta(angle, viewPresets.front.angle);
-      goalElevation = viewPresets.front.elevation;
-      setZoom(1);
-      requestDraw();
-    },
+    setView,
+    resetView,
     setZoom,
     setEnvironment(envId: Car3DEnvironmentId) {
       if (!world || disposed || failed) return;

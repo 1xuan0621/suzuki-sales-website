@@ -1,6 +1,6 @@
 import "server-only";
 
-import { car3DConfigs, jimnyCustomPaint, shortColorLabel, views } from "@/components/car3d/configurations";
+import { car3DConfigs, jimnyCustomPaint, shortColorLabel } from "@/components/car3d/configurations";
 import type { ForeignLocale } from "./locales";
 import { getCar, type CarId } from "./site";
 
@@ -20,12 +20,11 @@ const controls: Translations = {
   "3D 載入失敗": { en: "Couldn't load the 3D model", ja: "3Dモデルを読み込めませんでした", ko: "3D 모델을 불러올 수 없습니다" },
   "重試": { en: "Try again", ja: "再試行", ko: "다시 시도" },
   "載入 3D 中…": { en: "Loading 3D model…", ja: "3Dモデルを読み込み中…", ko: "3D 모델 불러오는 중…" },
-  "模型視角": { en: "Camera angle", ja: "視点を選択", ko: "시점 선택" },
   "模型縮放": { en: "Model zoom", ja: "表示倍率", ko: "모델 확대 및 축소" },
   "縮小": { en: "Zoom out", ja: "縮小", ko: "축소" },
   "放大": { en: "Zoom in", ja: "拡大", ko: "확대" },
   "重設縮放": { en: "Reset zoom", ja: "倍率を戻す", ko: "배율 초기화" },
-  "重設": { en: "Reset view", ja: "視点を戻す", ko: "시점 초기화" },
+  "重設視角": { en: "Reset view", ja: "視点を戻す", ko: "시점 초기화" },
   "{model} 外觀設定": { en: "{model} appearance settings", ja: "{model}の外観設定", ko: "{model} 외관 설정" },
   "設定項目": { en: "Appearance options", ja: "外観の設定項目", ko: "외관 설정 항목" },
   "車色選擇": { en: "Choose a body color", ja: "ボディカラーを選ぶ", ko: "차체 색상 선택" },
@@ -36,19 +35,12 @@ const controls: Translations = {
 };
 
 const options: Translations = {
-  "車頭": { en: "Front", ja: "正面", ko: "전면" },
-  "車側": { en: "Side", ja: "側面", ko: "측면" },
-  "車尾": { en: "Rear", ja: "後方", ko: "후면" },
-  "車頂": { en: "Top", ja: "上方", ko: "위에서" },
   "山間觀景台": { en: "Mountain lookout", ja: "峠の展望台", ko: "산길 전망대" },
   "市區路口": { en: "City intersection", ja: "街の交差点", ko: "도심 교차로" },
   "市場卸貨區": { en: "Market loading bay", ja: "市場の荷降ろし場", ko: "시장 하역장" },
   "充電站": { en: "Charging station", ja: "充電スタンド", ko: "충전소" },
   "郵局": { en: "Post office", ja: "郵便局", ko: "우체국" },
   "河畔拱橋": { en: "Riverside bridge", ja: "川辺のアーチ橋", ko: "강변 아치교" },
-  "郊區山路": { en: "Mountain road", ja: "山道", ko: "산길" },
-  "越野山路": { en: "Off-road trail", ja: "オフロード", ko: "오프로드" },
-  "沙地峽谷": { en: "Desert canyon", ja: "砂漠の峡谷", ko: "사막 협곡" },
   "棚拍": { en: "Studio", ja: "スタジオ", ko: "스튜디오" },
   "改裝版": { en: "Custom", ja: "カスタム", ko: "커스텀" },
   "加裝後": { en: "Equipped", ja: "装着後", ko: "장착 후" },
@@ -61,7 +53,7 @@ const options: Translations = {
   "舉升兩吋": { en: "2-inch lift", ja: "2インチリフトアップ", ko: "2인치 리프트업" },
   "燻黑頭燈": { en: "Smoked headlights", ja: "スモークヘッドライト", ko: "스모크 헤드램프" },
   "後尾門樓梯": { en: "Rear ladder", ja: "リアラダー", ko: "후면 사다리" },
-  "愛心輪框": { en: "Heart wheels", ja: "ハート柄ホイール", ko: "하트 휠" },
+  "粉色輪框": { en: "Pink rim accents", ja: "ピンクのリムライン", ko: "핑크 림 라인" },
   "運動尾翼": { en: "Sport spoiler", ja: "スポーツスポイラー", ko: "스포츠 스포일러" },
   "空力套件": { en: "Aero kit", ja: "エアロキット", ko: "에어로 키트" },
   "車頂置物架": { en: "Roof rack", ja: "ルーフラック", ko: "루프 랙" },
@@ -116,7 +108,6 @@ export function getShowroomLabels(locale: ForeignLocale, carId: CarId): Record<s
   const optionKeys = [
     config.accessoriesTitle,
     config.compareModLabel,
-    ...views.map(view => view.label),
     ...config.environments.map(environment => environment.label),
     ...config.accessories.map(accessory => accessory.label),
   ];

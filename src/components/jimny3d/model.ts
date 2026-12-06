@@ -28,10 +28,10 @@ function roundedPath(points: Point[], radius: number) {
   return shape;
 }
 
-function extrude(shape: THREE.Shape, depth: number, bevel = 0, bevelSegments = 2, curveSegments = 4) {
+function extrude(shape: THREE.Shape, depth: number, bevel = 0) {
   return new THREE.ExtrudeGeometry(shape, {
     depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel,
-    bevelSegments, curveSegments,
+    bevelSegments: 2, curveSegments: 4,
   });
 }
 
@@ -154,27 +154,6 @@ function createSpareCoverTexture() {
   return texture;
 }
 
-function heartPoints(scale: number, steps = 12, ccw = true): THREE.Vector2[] {
-  const pts: THREE.Vector2[] = [];
-  for (let i = 0; i < steps; i++) {
-    const t = ccw
-      ? ((steps - i) / steps) * Math.PI * 2
-      : (i / steps) * Math.PI * 2;
-    const x = (16 * Math.pow(Math.sin(t), 3)) / 16 * scale;
-    const y = (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16 * scale;
-    pts.push(new THREE.Vector2(x, y));
-  }
-  return pts;
-}
-
-function heartShape(scale: number, holeScale = 0) {
-  const shape = new THREE.Shape(heartPoints(scale, 14, true));
-  if (holeScale > 0) {
-    shape.holes.push(new THREE.Path(heartPoints(holeScale, 12, false)));
-  }
-  return shape;
-}
-
 function materials() {
   const glass = finish("window glass", 0x303b40, 0.16, 0.26);
   glass.transparent = true;
@@ -190,6 +169,9 @@ function materials() {
     roughness: 0.36,
     metalness: 0.22,
   });
+  const alloy = finish("graphite alloy", 0x6a7072, 0.34, 0.55);
+  const rimLip = alloy.clone();
+  rimLip.name = "wheel rim lip";
   return {
     paint: finish("paint", 0x455238, 0.36, 0.22),
     roofPaint: finish("roof paint", 0x455238, 0.36, 0.22),
@@ -199,16 +181,13 @@ function materials() {
     black: finish("black recesses", 0x121618, 0.76),
     tire: finish("rubber", 0x25282a, 0.88),
     tread: finish("tire shoulder", 0x292c2d, 0.89),
-    alloy: finish("graphite alloy", 0x6a7072, 0.34, 0.55),
+    alloy,
+    rimLip,
     chrome: finish("brushed silver", 0xc4cbd0, 0.24, 0.63),
     lens: finish("headlight glass", 0xdce9eb, 0.15, 0.30),
     amber: finish("amber lenses", 0xf79a32, 0.31, 0.16),
     red: finish("red lenses", 0xb93037, 0.27, 0.19),
     spareLogo,
-    heartPink: finish("pastel pink alloy", 0xf27da8, 0.22, 0.36),
-    heartDeepPink: finish("rose berry alloy", 0xd93e7a, 0.20, 0.42),
-    heartPearl: finish("pearl blush alloy", 0xfff4f8, 0.18, 0.32),
-    heartRoseChrome: finish("rose chrome", 0xf9bfd4, 0.16, 0.68),
   };
 }
 type Finishes = ReturnType<typeof materials>;
@@ -257,7 +236,7 @@ function makeWheel(m: Finishes, spare = false) {
   disk(wheel, m.edge, 0.142, 0.012, [0, 0, 0.077]);
   part(wheel, surfaceOfRevolution([
     [0.188, 0.055], [0.196, 0.098], [0.193, 0.110], [0.183, 0.114], [0.171, 0.107], [0.165, 0.080],
-  ]), m.alloy);
+  ]), m.rimLip);
   const spoke = roundedPath([
     [-0.039, 0.039], [-0.042, 0.086], [-0.061, 0.151], [-0.059, 0.177],
     [-0.031, 0.178], [-0.015, 0.113], [0.010, 0.106], [0.034, 0.175],
@@ -282,85 +261,13 @@ function makeWheel(m: Finishes, spare = false) {
   return wheel;
 }
 
-/** Custom multi-heart alloy wheel inspired by JDM/4x4 heart-cutout rims (31 sculpted 3D hearts per wheel). */
-function makeHeartWheel(m: Finishes) {
-  const wheel = new THREE.Group();
-  addTireShell(wheel, m);
-  // Inner backing & dark barrel for sharp heart silhouette contrast.
-  disk(wheel, m.trim, 0.200, 0.024, [0, 0, -0.082]);
-  disk(wheel, m.edge, 0.129, 0.019, [0, 0, -0.100]);
-  disk(wheel, m.black, 0.068, 0.035, [0, 0, -0.114]);
-  disk(wheel, m.black, 0.195, 0.11, [0, 0, 0.014]);
-  disk(wheel, m.trim, 0.140, 0.010, [0, 0, 0.072]);
-
-  // Glossy pearl-blush deep-dish outer rim lip & rose-chrome accent ring.
-  part(wheel, surfaceOfRevolution([
-    [0.188, 0.055], [0.197, 0.098], [0.195, 0.112], [0.184, 0.116], [0.171, 0.109], [0.165, 0.080],
-  ]), m.heartPearl);
-  ring(wheel, m.heartRoseChrome, 0.172, 0.004, [0, 0, 0.111]);
-
-  // 5 primary open-frame pastel pink heart spokes radiating from the hub (lightweight low-poly for 60-120fps).
-  const mainHeart = extrude(heartShape(0.056, 0.031), 0.015, 0.002, 1, 1);
-  // 5 medium nested pearl hearts tucked between the main spokes, each topped with an inner rose heart.
-  const nestedPearlHeart = extrude(heartShape(0.024), 0.013, 0, 1, 1);
-  const nestedRoseHeart = extrude(heartShape(0.013), 0.008, 0, 1, 1);
-  // 10 mini beadlock hearts ringing the outer rim lip.
-  const beadlockHeart = extrude(heartShape(0.0125), 0.008, 0, 1, 1);
-  // 5 rose-chrome heart lug nuts around the hub.
-  const lugHeart = extrude(heartShape(0.011), 0.010, 0, 1, 1);
-
-  for (let i = 0; i < 5; i++) {
-    const angle = (i * Math.PI * 2) / 5;
-    const midAngle = angle + Math.PI / 5;
-
-    // Primary open heart spoke pointing inward toward the hub.
-    const spokeHolder = new THREE.Group();
-    spokeHolder.rotation.z = angle;
-    part(spokeHolder, mainHeart, m.heartPink, [0, 0.114, 0.095]);
-    // Thin structural bridge tying each heart tip into the hub collar.
-    box(spokeHolder, m.heartPink, [0.016, 0.044, 0.013], [0, 0.068, 0.101], 0.003);
-    wheel.add(spokeHolder);
-
-    // Secondary nested double-heart between spokes.
-    const midHolder = new THREE.Group();
-    midHolder.rotation.z = midAngle;
-    part(midHolder, nestedPearlHeart, m.heartPearl, [0, 0.130, 0.095]);
-    part(midHolder, nestedRoseHeart, m.heartDeepPink, [0, 0.130, 0.106]);
-    box(midHolder, m.heartRoseChrome, [0.010, 0.038, 0.010], [0, 0.156, 0.098], 0.002);
-    wheel.add(midHolder);
-
-    // Heart-shaped lug nut.
-    const lugHolder = new THREE.Group();
-    lugHolder.rotation.z = angle;
-    part(lugHolder, lugHeart, m.heartRoseChrome, [0, 0.042, 0.112]);
-    wheel.add(lugHolder);
-  }
-
-  // 10 mini beadlock hearts evenly spaced around the outer lip.
-  for (let i = 0; i < 10; i++) {
-    const angle = (i * Math.PI * 2) / 10;
-    const lipHolder = new THREE.Group();
-    lipHolder.rotation.z = angle;
-    part(lipHolder, beadlockHeart, m.heartDeepPink, [0, 0.184, 0.112]);
-    wheel.add(lipHolder);
-  }
-
-  // Glossy pearl center cap with a raised deep-rose heart emblem.
-  disk(wheel, m.heartPearl, 0.058, 0.016, [0, 0, 0.106]);
-  ring(wheel, m.heartRoseChrome, 0.035, 0.003, [0, 0, 0.115]);
-  const centerHeart = extrude(heartShape(0.023), 0.009, 0.0018);
-  part(wheel, centerHeart, m.heartDeepPink, [0, 0.002, 0.114]);
-
-  return wheel;
-}
-
 const axlePositions = [-1.16, 1.09];
 const archOuter: Point[] = [[-0.475, 0.46], [-0.455, 0.651], [-0.316, 0.829], [-0.239, 0.864],
   [0.239, 0.864], [0.316, 0.829], [0.455, 0.651], [0.475, 0.46]];
 const archInner: Point[] = [[-0.394, 0.445], [-0.378, 0.605], [-0.274, 0.746], [-0.215, 0.771],
   [0.215, 0.771], [0.274, 0.746], [0.378, 0.605], [0.394, 0.445]];
 
-function body(group: THREE.Group, axles: THREE.Group, stockWheels: THREE.Group, heartWheels: THREE.Group, m: Finishes) {
+function body(group: THREE.Group, axles: THREE.Group, m: Finishes) {
   const outline: Point[] = [[-1.635, 1.048], [-1.60, 1.10], [0.72, 1.10], [1.59, 1.064],
     [1.63, 1.03], [1.63, 0.584], [1.49, 0.548]];
   for (const axle of [...axlePositions].reverse()) {
@@ -370,9 +277,6 @@ function body(group: THREE.Group, axles: THREE.Group, stockWheels: THREE.Group, 
   part(group, atSide(sideProfile(outline, 0.026), -0.726, 1.452, 0, 0.011), m.paint);
   box(group, m.black, [1.15, 0.18, 2.79], [0, 0.487, -0.04], 0.047);
   const rim = makeWheel(m);
-  rim.position.y = 0.347;
-  const heartRim = makeHeartWheel(m);
-  heartRim.position.y = 0.347;
   for (const axle of axlePositions) {
     rod(axles, m.black, [-0.70, 0.344, axle], [0.70, 0.344, axle], 0.052);
     const differential = part(axles, new THREE.SphereGeometry(0.112, 16, 10), m.trim, [0.06, 0.344, axle]);
@@ -381,12 +285,7 @@ function body(group: THREE.Group, axles: THREE.Group, stockWheels: THREE.Group, 
       const wheel = rim.clone();
       wheel.position.set(side * 0.713, 0.347, axle);
       wheel.rotation.y = side * Math.PI / 2;
-      stockWheels.add(wheel);
-
-      const customWheel = heartRim.clone();
-      customWheel.position.set(side * 0.713, 0.347, axle);
-      customWheel.rotation.y = side * Math.PI / 2;
-      heartWheels.add(customWheel);
+      axles.add(wheel);
 
       // The liner turns inward from the flared wheel opening and hides the body behind the tyre.
       const liner = archInner.map(([z, y]): Point => [axle + z, y + 0.014]);
@@ -838,9 +737,7 @@ interface Assemblies {
   sprung: THREE.Group;
   springs: THREE.Group;
   stockLights: THREE.Group;
-  stockWheels: THREE.Group;
-  heartWheels: THREE.Group;
-  options: Record<Exclude<JimnyAccessoryId, "lift" | "heartWheels">, THREE.Group>;
+  options: Record<Exclude<JimnyAccessoryId, "lift" | "pinkRims">, THREE.Group>;
 }
 
 const assemblies = new WeakMap<THREE.Group, Assemblies>();
@@ -850,10 +747,8 @@ export function createJimny() {
   const finishes = materials();
   const source = new THREE.Group();
   const axleParts = new THREE.Group();
-  const stockWheelParts = new THREE.Group();
-  const heartWheelParts = new THREE.Group();
   const stockLightParts = new THREE.Group();
-  body(source, axleParts, stockWheelParts, heartWheelParts, finishes);
+  body(source, axleParts, finishes);
   cabin(source, finishes);
   front(source, stockLightParts, finishes);
   rear(source, finishes);
@@ -880,21 +775,16 @@ export function createJimny() {
     sprung.add(option);
   }
 
-  const axles = batchParts(axleParts, "axles");
-  const stockWheels = batchParts(stockWheelParts, "factory wheels");
-  const heartWheels = batchParts(heartWheelParts, "custom heart wheels");
-  heartWheels.visible = false;
+  const axles = batchParts(axleParts, "wheels and axles");
 
   const model = new THREE.Group();
   model.name = "Jimny";
-  model.add(sprung, axles, stockWheels, heartWheels, springs);
+  model.add(sprung, axles, springs);
   assemblies.set(model, {
     finishes,
     sprung,
     springs,
     stockLights,
-    stockWheels,
-    heartWheels,
     options,
   });
   return model;
@@ -918,9 +808,7 @@ export function configureJimny(
   parts.sprung.position.y = lift;
   parts.springs.scale.y = (suspensionTravel + lift) / suspensionTravel;
   parts.stockLights.visible = !accessories.has("lights");
-  const useHearts = accessories.has("heartWheels");
-  parts.stockWheels.visible = !useHearts;
-  parts.heartWheels.visible = useHearts;
+  parts.finishes.rimLip.color.set(accessories.has("pinkRims") ? 0xe398b0 : parts.finishes.alloy.color);
   for (const id of ["rack", "steps", "lights", "ladder"] as const) {
     parts.options[id].visible = accessories.has(id);
   }

@@ -11,11 +11,9 @@ import {
   maxZoomPercent,
   minZoomPercent,
   shortColorLabel,
-  views,
   type Car3DAccessoryOption,
   type Car3DEnvironmentId,
   type Car3DPaintOption,
-  type Car3DView,
 } from "@/components/car3d/configurations";
 import { carPosters } from "../car3d/posters";
 import { loadCarBuilder } from "../car3d/models";
@@ -51,7 +49,6 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
   const [parts, setParts] = useState<ReadonlySet<string>>(emptyParts);
   const [showStock, setShowStock] = useState(false);
   const [environmentId, setEnvironmentId] = useState<Car3DEnvironmentId>(defaultCarEnvironment);
-  const [view, setView] = useState<Car3DView | null>("front");
   const [zoom, setZoom] = useState(1);
   const [panel, setPanel] = useState<"colors" | "parts">("colors");
 
@@ -94,11 +91,8 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
           onFailure: () => {
             if (!cancelled) setStatus("failed");
           },
-          onOrbit: () => setView(null),
-          onReset: () => setView("front"),
           onZoom: setZoom,
         });
-        setView("front");
         setZoom(1);
       } catch {
         if (!cancelled) setStatus("failed");
@@ -131,16 +125,6 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
     if (ready) scene.current?.setEnvironment(environmentId);
   }, [ready, environmentId]);
 
-  function chooseView(next: Car3DView) {
-    setView(next);
-    scene.current?.setView(next);
-  }
-
-  function resetAllView() {
-    setView("front");
-    scene.current?.resetView();
-  }
-
   function selectPaint(next: Car3DPaintOption) {
     const prevDefaultAcc = paint.defaultAccessoryId;
     setPaint(next);
@@ -167,7 +151,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
         }
       }
       next.add(part.id);
-      chooseView(part.view);
+      scene.current?.setView(part.view);
     }
     setParts(next);
     setShowStock(false);
@@ -206,108 +190,89 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
       </header>
 
       <div className={styles.columns}>
-        <div className={styles.preview}>
-          <div className={styles.stage}>
-            {!ready && (
-              <Image
-                src={carPosters[carId]}
-                alt={t("{model} 原車 3D 外觀預覽", { model: carName })}
-                fill
-                sizes="(max-width: 860px) 92vw, 760px"
-                className={styles.poster}
-              />
-            )}
-            <div ref={host} className={styles.surface} />
+        <div className={styles.stage}>
+          {!ready && (
+            <Image
+              src={carPosters[carId]}
+              alt={t("{model} 原車 3D 外觀預覽", { model: carName })}
+              fill
+              sizes="(max-width: 860px) 92vw, 760px"
+              className={styles.poster}
+            />
+          )}
+          <div ref={host} className={styles.surface} />
 
-            {ready && (
-              <div role="group" aria-label={t("原車與{modified}比較", { modified: t(config.compareModLabel) })} className={styles.compare}>
-                <button type="button" aria-pressed={original} onClick={() => setShowStock(true)}>
-                  {t("原車")}
-                </button>
-                <button
-                  type="button"
-                  aria-label={t(config.compareModLabel)}
-                  aria-pressed={!original}
-                  disabled={!modCount}
-                  onClick={() => setShowStock(false)}
-                >
-                  {t(config.compareModLabel)} <span>{modCount}</span>
-                </button>
-              </div>
-            )}
-
-            {!ready && (
-              <div className={styles.loadStatus} role="status">
-                {status === "failed" ? (
-                  <>
-                    {t("3D 載入失敗")}
-                    <button type="button" onClick={() => setAttempt((value) => value + 1)}>
-                      {t("重試")}
-                    </button>
-                  </>
-                ) : (
-                  t("載入 3D 中…")
-                )}
-              </div>
-            )}
-          </div>
-
-          <div className={styles.dock}>
-            <div role="group" aria-label={t("模型視角")} className={styles.dockGroup}>
-              {views.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  disabled={!ready}
-                  aria-pressed={view === item.id}
-                  onClick={() => chooseView(item.id)}
-                >
-                  {t(item.label)}
-                </button>
-              ))}
-            </div>
-
-            <div className={styles.dockRight}>
-              <div role="group" aria-label={t("模型縮放")} className={styles.controlCluster}>
-                <button
-                  type="button"
-                  aria-label={t("縮小")}
-                  disabled={!ready || zoomPercent <= minZoomPercent}
-                  onClick={() => stepZoom(-1)}
-                >
-                  −
-                </button>
-                <button
-                  type="button"
-                  aria-label={t("重設縮放")}
-                  disabled={!ready}
-                  onClick={() => scene.current?.setZoom(1)}
-                >
-                  {zoomPercent}%
-                </button>
-                <button
-                  type="button"
-                  aria-label={t("放大")}
-                  disabled={!ready || zoomPercent >= maxZoomPercent}
-                  onClick={() => stepZoom(1)}
-                >
-                  ＋
-                </button>
-              </div>
-
+          {ready && modCount > 0 && (
+            <div role="group" aria-label={t("原車與{modified}比較", { modified: t(config.compareModLabel) })} className={styles.compare}>
+              <button type="button" aria-pressed={original} onClick={() => setShowStock(true)}>
+                {t("原車")}
+              </button>
               <button
                 type="button"
-                className={styles.resetButton}
-                disabled={!ready}
-                onClick={resetAllView}
+                aria-label={t(config.compareModLabel)}
+                aria-pressed={!original}
+                onClick={() => setShowStock(false)}
               >
-                {t("重設")}
+                {t(config.compareModLabel)} <span>{modCount}</span>
               </button>
             </div>
-          </div>
+          )}
+
+          {!ready && (
+            <div className={styles.loadStatus} role="status">
+              {status === "failed" ? (
+                <>
+                  {t("3D 載入失敗")}
+                  <button type="button" onClick={() => setAttempt((value) => value + 1)}>
+                    {t("重試")}
+                  </button>
+                </>
+              ) : (
+                t("載入 3D 中…")
+              )}
+            </div>
+          )}
         </div>
 
         <aside aria-label={t("{model} 外觀設定", { model: carName })} className={styles.settings} data-panel={panel}>
+          <div className={styles.viewControls}>
+            <div role="group" aria-label={t("模型縮放")} className={styles.zoomControls}>
+              <button
+                type="button"
+                aria-label={t("縮小")}
+                disabled={!ready || zoomPercent <= minZoomPercent}
+                onClick={() => stepZoom(-1)}
+              >
+                −
+              </button>
+              <button
+                type="button"
+                aria-label={t("重設縮放")}
+                title={t("重設縮放")}
+                disabled={!ready}
+                onClick={() => scene.current?.setZoom(1)}
+              >
+                {zoomPercent}%
+              </button>
+              <button
+                type="button"
+                aria-label={t("放大")}
+                disabled={!ready || zoomPercent >= maxZoomPercent}
+                onClick={() => stepZoom(1)}
+              >
+                +
+              </button>
+            </div>
+            <button
+              type="button"
+              className={styles.resetButton}
+              disabled={!ready}
+              onClick={() => scene.current?.resetView()}
+            >
+              <span aria-hidden="true">↺</span>{t("重設視角")}
+            </button>
+          </div>
+
           <div role="group" aria-label={t("設定項目")} className={styles.mobileTabs}>
             <button
               type="button"
@@ -373,11 +338,9 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
               >
                 <span
                   aria-hidden="true"
-                  className={styles.customChip}
-                  style={{ background: `radial-gradient(circle at 32% 28%, #ffe3ee, ${jimnyCustomPaint.hex} 68%, #e48cab)` }}
-                >
-                  ♥
-                </span>
+                  className={styles.chip}
+                  style={{ background: jimnyCustomPaint.hex }}
+                />
                 <strong>{t(jimnyCustomPaint.name)}</strong>
                 <span className={styles.customTag}>{t("特製")}</span>
               </button>
@@ -408,7 +371,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
                 return (
                   <label
                     key={part.id}
-                    className={`${styles.partPill} ${part.custom ? styles.partPillCustom : ""}`}
+                    className={styles.partPill}
                     data-active={active}
                   >
                     <input
@@ -418,10 +381,7 @@ export default function Car3DViewer({ carId, carName, colors, sourceUrl, labels 
                       disabled={!ready}
                       onChange={() => togglePart(part)}
                     />
-                    <span className={styles.partLabel}>
-                      {part.custom && <em className={styles.heartIcon} aria-hidden="true">♥</em>}
-                      {t(part.label)}
-                    </span>
+                    <span className={styles.partLabel}>{t(part.label)}</span>
                     <span className={styles.switchTrack} aria-hidden="true">
                       <span className={styles.switchThumb} />
                     </span>

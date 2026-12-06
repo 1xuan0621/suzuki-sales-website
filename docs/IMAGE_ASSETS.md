@@ -2,7 +2,7 @@
 
 ## 全車系 3D 外觀與預覽
 
-中、英、日、韓文的六款車頁皆提供 Three.js 互動賞車。Jimny 保留三門車體、客製粉色、愛心輪框與舉升等改裝。另五款各有獨立模型，色票取自 `src/data/site.ts`。車漆與配件為螢幕模擬，建模參考台灣 Suzuki 公開外觀照片、車型尺寸與輪圈資料。2026-12-01 核對 [SWIFT](https://www.taiwansuzuki.com.tw/cars/swift)、[e VITARA](https://www.taiwansuzuki.com.tw/cars/eVITARA)、[VITARA](https://www.taiwansuzuki.com.tw/cars/vitara)、[S-CROSS](https://www.taiwansuzuki.com.tw/cars/s-cross) 與 [CARRY](https://www.taiwansuzuki.com.tw/cars/carry)。
+中、英、日、韓文的六款車頁皆提供 Three.js 互動賞車。Jimny 保留三門車體、客製粉色車漆、原有輪圈外緣的粉色點綴與舉升等改裝。另五款各有獨立模型，色票取自 `src/data/site.ts`。車漆與配件為螢幕模擬，建模參考台灣 Suzuki 公開外觀照片、車型尺寸與輪圈資料。2026-12-01 核對 [SWIFT](https://www.taiwansuzuki.com.tw/cars/swift)、[e VITARA](https://www.taiwansuzuki.com.tw/cars/eVITARA)、[VITARA](https://www.taiwansuzuki.com.tw/cars/vitara)、[S-CROSS](https://www.taiwansuzuki.com.tw/cars/s-cross) 與 [CARRY](https://www.taiwansuzuki.com.tw/cars/carry)。
 
 2026-12-01 以台灣型錄與影片比對 Jimny 的備胎硬殼、輪圈與燈具。八種官方車色於 2026-11-30 核對，雙色車使用黑頂。舉升配件將車身升高 0.0508 m，輪胎保持接地。[台灣 Suzuki Jimny](https://www.taiwansuzuki.com.tw/cars/jimny)、[型錄](https://www.taiwansuzuki.com.tw/uploads/car_list/178393344534.pdf)、[官方影片](https://www.taiwansuzuki.com.tw/uploads/car_list/178287999166.mp4)
 

@@ -18,7 +18,6 @@ export async function renderCarPreviews(baseUrl = "http://localhost:3000", selec
       const url = new URL(`/cars/${id}?preview3d=1#${id}-3d`, baseUrl);
       await page.goto(url.href);
       const section = page.locator(`#${id}-3d`);
-      await section.getByRole("button", { name: "車頭", exact: true }).click();
       const canvas = section.locator("canvas");
       await canvas.evaluate((element, { width, height }) => {
         Object.assign(element.parentElement.style, { width: `${width}px`, height: `${height}px` });
