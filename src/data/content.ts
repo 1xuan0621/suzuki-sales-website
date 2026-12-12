@@ -88,6 +88,7 @@ export const carPages: Record<CarId, CarPageContent> = {
   },
   jimny: {
     ...carDates,
+    updatedAt: "2026-12-12",
     specsReviewedAt: "2026-09-20",
     pricesReviewedAt: "2026-09-20",
     description: `SUZUKI Jimny 2026 改款建議售價 ${startingPrice("jimny")}。對照 2024 型錄了解 ACC、DSBS II 與 9 吋車機升級，查看三門四座日常空間與 3D 改裝預覽，向鈺漣詢問報價、交期與台北北投試乘。`,

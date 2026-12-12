@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContentShell from "@/components/ContentShell";
@@ -63,6 +64,23 @@ export default async function GuidePage({ params }: Props) {
           {section.paragraphs.length > 0 && <div className="mt-4 space-y-3 text-base leading-8 text-ink-body">
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>}
+          {section.figure && <figure className="mt-5 overflow-hidden rounded-card border border-stroke bg-surface">
+            <Image
+              src={section.figure.src}
+              overrideSrc={section.figure.src}
+              alt={section.figure.alt}
+              width={section.figure.width}
+              height={section.figure.height}
+              sizes="(min-width: 856px) 768px, (min-width: 640px) calc(100vw - 88px), calc(100vw - 48px)"
+              className="h-auto w-full"
+            />
+            <figcaption className="flex flex-wrap items-center justify-between gap-x-4 border-t border-stroke px-4 py-2 text-sm leading-6 text-ink-muted">
+              <span>{section.figure.caption}</span>
+              <a href={section.figure.src} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4 hover:text-brand-hover">
+                查看大圖<span className="sr-only">（另開分頁）</span>
+              </a>
+            </figcaption>
+          </figure>}
           {section.comparison && <div className="mt-5"><GuideComparison comparison={section.comparison} /></div>}
           {section.options && <div className="mt-5"><GuideOptions options={section.options} /></div>}
           {section.points && <div className="mt-5"><GuideChecklist points={section.points} /></div>}

@@ -27,6 +27,9 @@ export default function CarUsageSection({ content }: { content: CarUsageContent 
         <Image src={content.image.src} alt={content.image.alt} width={content.image.width} height={content.image.height} sizes="(min-width: 1024px) 470px, (min-width: 640px) 80vw, 85vw" className="h-auto w-full" />
         <figcaption className="border-t border-[#e0e3d9] px-4 py-3 text-xs leading-6 text-[#5c6456]">
           <span className="font-bold text-[#3d4935]">示意圖｜</span>{content.image.caption}
+          {content.image.source && <a href={content.image.source.href} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm font-medium text-brand underline underline-offset-4 hover:text-brand-hover">
+            {content.image.source.label}<span className="sr-only">（另開分頁）</span>
+          </a>}
         </figcaption>
       </figure>
     </div>

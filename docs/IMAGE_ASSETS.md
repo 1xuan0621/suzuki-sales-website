@@ -1,5 +1,20 @@
 # 圖片素材紀錄
 
+## 2026-12-12｜Jimny 歷代車型、三門與五門圖解
+
+兩張插畫以內建 imagegen 繪製，原尺寸 1536 × 1024，以 WebP 品質 86 壓縮。圖說註明為 AI 示意圖，辨識外觀時可參考，尺寸以文字標示為準。
+
+- `public/images/guides/jimny-four-generations.webp`（334,252 bytes）依 [Suzuki 日本年表](https://www.suzuki.co.jp/car/jimny/special/history/)選用 1970 LJ10、1981 SJ30、1998 JB23 和 2018 JB64。
+- `public/images/guides/jimny-sierra-nomade.webp`（230,618 bytes）比較日本 [Sierra JB74](https://www.suzuki.co.jp/car/jimny/special/history/jb74.html) 與 [Nomade JC74](https://www.suzuki.co.jp/car/jimny/special/history/jc74.html)。車長與軸距各差 34 公分。四人乘坐時，[Nomade 行李廂地板長 59 公分](https://www.suzuki.co.jp/car/jimny_nomade/interior/)，[原廠發表資料](https://www.suzuki.co.jp/release/a/2025/0130/)列出與 Sierra 相差 35 公分，可推算日規 Sierra 約為 24 公分。
+
+台灣 Jimny 車頁沿用原有座位示意圖，另連至[台灣 Suzuki 後車廂尺寸圖](https://www.taiwansuzuki.com.tw/uploads/car_list/image-178288017972.jpg)。原廠標示後車廂深度為 240 mm，兩人乘坐時車室深度為 980 mm，後座放倒時容量為 377 L（VDA）。本站未拍攝行李試放照，未將原廠照片複製至站內。
+
+## 2026-12-12｜Jimny JB64 與 JB74 車寬對照
+
+歷史指南的「車型名稱」段落使用 `public/images/guides/jimny-jb64-jb74-width.webp`（1536 × 1024，166,530 bytes）。以內建 imagegen 產生兩款日規三門車的正面示意圖，保留原尺寸，以 WebP 品質 88 壓縮。圖說標明 AI 繪製、非等比例，車寬不含後視鏡。原有分享照片維持不變。
+
+2026-12-12 依 Suzuki 日本的 [JB64 規格表](https://www.suzuki.co.jp/car/jimny/asset/pdf/detail/detail.pdf)與 [JB74 規格表](https://www.suzuki.co.jp/car/jimny_sierra/asset/pdf/detail/detail.pdf)核對，車寬分別為 1,475 與 1,645 mm，車室寬均為 1,300 mm。另以[台灣 Jimny 規配表](https://www.taiwansuzuki.com.tw/uploads/car_list/178382615010.pdf)核對台灣三門版的車寬與軸距。各市場的配備及完整尺寸以當地規配表為準。
+
 ## 全車系 3D 外觀與預覽
 
 中、英、日、韓文的六款車頁皆提供 Three.js 互動賞車。Jimny 保留三門車體、客製粉色車漆、原有輪圈外緣的粉色點綴與舉升等改裝。另五款各有獨立模型，色票取自 `src/data/site.ts`。車漆與配件為螢幕模擬，建模參考台灣 Suzuki 公開外觀照片、車型尺寸與輪圈資料。2026-12-01 核對 [SWIFT](https://www.taiwansuzuki.com.tw/cars/swift)、[e VITARA](https://www.taiwansuzuki.com.tw/cars/eVITARA)、[VITARA](https://www.taiwansuzuki.com.tw/cars/vitara)、[S-CROSS](https://www.taiwansuzuki.com.tw/cars/s-cross) 與 [CARRY](https://www.taiwansuzuki.com.tw/cars/carry)。

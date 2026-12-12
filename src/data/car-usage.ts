@@ -10,7 +10,7 @@ export interface CarUsageContent {
   label: string;
   title: string;
   introduction: string;
-  image: { src: string; alt: string; caption: string; width: number; height: number };
+  image: { src: string; alt: string; caption: string; width: number; height: number; source?: { label: string; href: string } };
   topics: [UsageTopic, ...UsageTopic[]];
   reviewedAt: string;
   sources: { label: string; href: string }[];
@@ -119,22 +119,23 @@ export const carUsage: Partial<Record<CarId, CarUsageContent>> = {
   },
   jimny: {
     label: "日常用車",
-    title: "Jimny 日常好不好用？三門四座的空間怎麼抓",
-    introduction: "Jimny 是三門四人座，後座可 50/50 分離傾倒。兩人出遊可以把後座轉成載物區；四人同行則要讓行李回到後座後方。車身雖短，1.705 m 的車高仍會影響機械車位選擇。",
+    title: "Jimny 四人坐滿還能放行李嗎？",
+    introduction: "台灣三門 Jimny 四人坐滿時，後車廂深度約 24 公分。兩人出遊、後座全放倒時，原廠標示的車室深度為 98 公分，行李空間為 377 公升（VDA）。",
     image: {
       src: "/images/usage/jimny-seating.svg",
       alt: "Jimny 座位與載物概念圖：兩人用車可利用後座傾倒區域；四人乘坐時，行李需放在後座後方。",
       caption: "比較兩人用車與四人同行時的載物位置。",
+      source: { label: "看台灣原廠後車廂尺寸圖", href: "https://www.taiwansuzuki.com.tw/uploads/car_list/image-178288017972.jpg" },
       width: 640,
       height: 480,
     },
     topics: [
       {
-        title: "兩人多行李、三人帶長件、四人輕裝",
-        answer: "兩側後座放倒適合兩人載物；只倒一側可保留一個後座位置；四人出門則保留全部座位。常帶硬殼旅行箱的話，先試最大那一件，軟式旅行袋較容易利用周圍零碎空間。",
+        title: "同一只行李箱，試兩種坐法",
+        answer: "先量行李箱含輪子和把手的長、寬、厚度。24 公分是原廠圖上的後廂深度，椅背角度和尾門內飾也會影響實際能放的尺寸。",
         checks: [
-          { label: "露營裝備：先排最硬、最大的箱子", text: "收納箱與冰桶先放，再用旅行袋填補空間。重物放低並固定，後視鏡的視線也要留出來。" },
-          { label: "四人同行：用後座直立狀態試放", text: "把四人的包、雨具與當天會買的東西一起列入。若必須放倒後座才能裝完，就要減少行李、分車，或改選行李空間較大的車款。" },
+          { label: "四人同行，保留兩個後座", text: "讓椅背直立，先試最大的硬殼箱，確認尾門能自然關上。若箱子太厚，可改試軟式旅行袋，再放其餘背包和雨具。" },
+          { label: "兩人出遊，放倒兩側後座", text: "用同一只箱子平放，再試放收納箱或冰桶。重物放低並固定，留出後方視線。三人同行則可利用 50/50 分離式後座，只放倒一側。" },
         ],
       },
       {

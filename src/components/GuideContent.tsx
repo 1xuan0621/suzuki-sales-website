@@ -1,10 +1,15 @@
+import Link from "next/link";
 import type { Guide, GuideCalculation, GuidePoint } from "@/data/guides";
 
 export function GuideChecklist({ points }: { points: GuidePoint[] }) {
   return <ul className="divide-y divide-stroke rounded-card border border-stroke bg-surface px-4 shadow-card sm:px-5">
     {points.map((point) => <li key={point.label} className="flex gap-3 py-4">
       <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-brand" />
-      <div className="min-w-0"><h3 className="text-base font-bold leading-7 text-ink">{point.label}</h3><p className="mt-1 text-[15px] leading-7 text-ink-body">{point.text}</p></div>
+      <div className="min-w-0">
+        <h3 className="text-base font-bold leading-7 text-ink">{point.label}</h3>
+        <p className="mt-1 text-[15px] leading-7 text-ink-body">{point.text}</p>
+        {point.link && <Link href={point.link.href} className="mt-2 inline-block text-sm font-medium leading-6 text-brand underline underline-offset-4 hover:text-brand-hover">{point.link.label} →</Link>}
+      </div>
     </li>)}
   </ul>;
 }

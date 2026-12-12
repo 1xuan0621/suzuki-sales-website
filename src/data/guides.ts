@@ -6,7 +6,8 @@ import { accidentInsuranceGuide } from "./insurance-guide";
 import { roadsideEmergenciesGuide } from "./roadside-guide";
 import { insuranceBuyingGuides } from "./insurance-buying-guides";
 
-export interface GuidePoint { label: string; text: string }
+interface GuideLink { href: string; label: string }
+export interface GuidePoint { label: string; text: string; link?: GuideLink }
 
 export interface GuideCalculation {
   title: string;
@@ -44,13 +45,14 @@ export interface Guide {
     action: string;
     title: string;
     paragraphs: string[];
+    figure?: { src: string; alt: string; caption: string; width: number; height: number };
     points?: GuidePoint[];
     options?: { title: string; answer: string; facts: GuidePoint[] }[];
     comparison?: { caption: string; columns: string[]; rows: { label: string; values: string[] }[]; note?: string };
     calculation?: GuideCalculation;
     details?: { title: string; paragraphs: string[]; points?: GuidePoint[] };
     note?: string;
-    link?: { href: string; label: string };
+    link?: GuideLink;
   }[];
 }
 
