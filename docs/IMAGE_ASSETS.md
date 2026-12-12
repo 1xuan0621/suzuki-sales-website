@@ -1,5 +1,13 @@
 # 圖片素材紀錄
 
+## 2026-12-13｜Jimny 歷史指南插畫改版
+
+以原來三張圖為參考，用內建 imagegen 重繪為白底鋼筆淡彩風格，紅色底線標出車型代號。沿用 `public/images/guides/` 下的檔名與 1536 × 1024 尺寸，用 Sharp 以 WebP 品質 79 壓縮。下方初版紀錄保留規格來源及原始檔案大小。
+
+- 四代演進 `jimny-four-generations.webp`（267,652 bytes）
+- 正面車寬 `jimny-jb64-jb74-width.webp`（231,948 bytes）
+- 三門與五門 `jimny-sierra-nomade.webp`（219,668 bytes）
+
 ## 2026-12-12｜Jimny 歷代車型、三門與五門圖解
 
 兩張插畫以內建 imagegen 繪製，原尺寸 1536 × 1024，以 WebP 品質 86 壓縮。
