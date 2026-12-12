@@ -575,6 +575,11 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       }
       requestDraw();
     },
+    captureSnapshot(): HTMLCanvasElement | null {
+      if (!renderer || disposed || failed) return null;
+      renderer.render(scene, camera);
+      return canvas;
+    },
     dispose,
   };
 }

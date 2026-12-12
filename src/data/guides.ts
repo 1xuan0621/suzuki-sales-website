@@ -5,6 +5,7 @@ import { jimnyModificationsGuide } from "./jimny-modifications";
 import { accidentInsuranceGuide } from "./insurance-guide";
 import { roadsideEmergenciesGuide } from "./roadside-guide";
 import { insuranceBuyingGuides } from "./insurance-buying-guides";
+import { exposureGuides } from "./exposure-guides";
 
 interface GuideLink { href: string; label: string }
 export interface GuidePoint { label: string; text: string; link?: GuideLink }
@@ -58,9 +59,9 @@ export interface Guide {
 
 const guideReviewedAt = "2026-09-09";
 export const guideIndex = {
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-12",
   title: "Suzuki 購車指南｜第一次買車、換車與選車｜張鈺漣",
-  description: "從第一次買車、舊車換新車到選車與領牌，整理需求、預算、報價及交車流程，也提供 Jimny 專題、保養，以及強制險、第三人、超額與甲乙丙式車險選購指南。",
+  description: "從第一次買車、舊車換新車、2026 隔熱紙新制與貨物稅減徵 10 萬，到小車比較與領牌，也提供 Jimny 專題、保養與車險選購指南。",
 };
 
 export const guideCategories = [
@@ -1239,7 +1240,7 @@ export const licensePlateGuide: Guide = {
   ],
 };
 
-export const guides = [firstCarGuide, tradeInGuide, licensePlateGuide, suvSelectionGuide, powertrainGuide, jimnyHistoryGuide, jimnyModificationsGuide, maintenanceGuide, ...insuranceBuyingGuides, accidentInsuranceGuide, roadsideEmergenciesGuide];
+export const guides = [firstCarGuide, tradeInGuide, licensePlateGuide, ...exposureGuides, suvSelectionGuide, powertrainGuide, jimnyHistoryGuide, jimnyModificationsGuide, maintenanceGuide, ...insuranceBuyingGuides, accidentInsuranceGuide, roadsideEmergenciesGuide];
 export function getGuide(slug: string) { return guides.find((guide) => guide.slug === slug); }
 export function guideTitle(guide: Guide) { return `${guide.title}｜張鈺漣購車指南`; }
 

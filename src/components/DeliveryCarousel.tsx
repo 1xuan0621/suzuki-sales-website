@@ -6,8 +6,8 @@ import Image from "next/image";
 /**
  * 交車照片輪播 — 從 API 取得圖片列表；桌面每頁顯示 3 張，手機改為橫向滑動
  */
-export default function DeliveryCarousel() {
-  const [images, setImages] = useState<string[]>([]);
+export default function DeliveryCarousel({ initialImages }: { initialImages?: string[] }) {
+  const [images, setImages] = useState<string[]>(initialImages ?? []);
   const [idx, setIdx] = useState(0);
   const [mobileIdx, setMobileIdx] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -22,15 +22,16 @@ export default function DeliveryCarousel() {
       })
       .then((data) => {
         if (controller.signal.aborted) return;
-        setImages(Array.isArray(data?.images)
+        const next = Array.isArray(data?.images)
           ? data.images.filter((id: unknown): id is string => typeof id === "string" && /^\d+$/.test(id))
-          : []);
+          : [];
+        if (next.length > 0) setImages(next);
       })
       .catch(() => {
-        if (!controller.signal.aborted) setImages([]);
+        if (!controller.signal.aborted && !initialImages?.length) setImages([]);
       });
     return () => controller.abort();
-  }, []);
+  }, [initialImages]);
 
   if (images.length === 0) return null;
 
@@ -53,7 +54,7 @@ export default function DeliveryCarousel() {
     >
       <Image
         src={`/images/delivery-${n}.jpg`}
-        alt={`交車照片 ${n}`}
+        alt={`SUZUKI 台北北投實車交車紀念照（編號 ${n}）｜汽車顧問張鈺漣`}
         fill
         sizes={sizes}
         loading={eager ? "eager" : "lazy"}

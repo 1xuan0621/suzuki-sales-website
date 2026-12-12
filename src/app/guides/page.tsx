@@ -48,6 +48,10 @@ export default function GuidesPage() {
         <nav aria-label="購車指南分類" className="mt-6 flex flex-wrap gap-2">
           {guideCategories.map((category) => <a key={category.id} href={`#${category.id}`} className="inline-flex min-h-11 items-center rounded-full border border-stroke bg-surface px-4 py-2 text-sm font-bold text-ink-body no-underline shadow-card transition-colors hover:border-brand hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">{categoryLabels[category.id]}</a>)}
         </nav>
+        <p className="mt-4 text-sm text-ink-body">
+          想直接試算車貸、養車費、機械車位或玩 3D 改裝配色？
+          <Link href="/tools" className="ml-1 font-bold text-brand underline underline-offset-4 hover:text-brand-hover">前往免費購車工具專區 →</Link>
+        </p>
       </header>
       {guideCategories.map((category) => <section id={category.id} key={category.id} aria-labelledby={`guide-${category.id}-heading`} className="mt-10 scroll-mt-6">
         <h2 id={`guide-${category.id}-heading`} className="text-xl font-bold text-ink">{category.title}</h2>

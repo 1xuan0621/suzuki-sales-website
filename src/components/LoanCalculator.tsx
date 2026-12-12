@@ -17,7 +17,7 @@ function parsePrice(priceStr: string): number {
   return n;
 }
 
-export default function LoanCalculator() {
+export default function LoanCalculator({ standalone = false }: { standalone?: boolean }) {
   const [selectedCarId, setSelectedCarId] = useState("");
   const [price, setPrice] = useState("800000");
   const [downPayment, setDownPayment] = useState(160000);
@@ -56,13 +56,15 @@ export default function LoanCalculator() {
   const handleCarSelect = (carId: string) => doCarSelect(carId);
 
   return (
-    <section className="w-[calc(100%-88px)] mx-auto mt-[34px] pt-[34px] border-t border-stroke max-sm:w-[calc(100%-28px)] max-sm:mt-5">
-      <div className="flex items-end justify-between gap-5 mb-5 max-sm:flex-col max-sm:items-start">
-        <div>
-          <p className="m-0 text-ink-muted text-[15px] font-bold">貸款試算</p>
-          <h2 className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">每月繳多少？頭期款與總支出一起算</h2>
+    <section className={standalone ? "mt-6 w-full" : "w-[calc(100%-88px)] mx-auto mt-[34px] pt-[34px] border-t border-stroke max-sm:w-[calc(100%-28px)] max-sm:mt-5"}>
+      {!standalone && (
+        <div className="flex items-end justify-between gap-5 mb-5 max-sm:flex-col max-sm:items-start">
+          <div>
+            <p className="m-0 text-ink-muted text-[15px] font-bold">貸款試算</p>
+            <h2 className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">每月繳多少？頭期款與總支出一起算</h2>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="grid grid-cols-[1fr_300px] gap-6 max-lg:grid-cols-1">
         {/* Calculator Form */}

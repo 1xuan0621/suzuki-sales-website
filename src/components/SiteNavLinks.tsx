@@ -29,12 +29,15 @@ export default function SiteNavLinks({ locale = "zh-TW" }: { locale?: SiteLocale
 
   const carsHref = `${prefix}/cars`;
   const visitHref = `${prefix}/visit/beitou`;
+  const toolsHref = "/tools";
   const guidesHref = "/guides";
   const faqHref = `${prefix}/faq`;
 
   const isCarsExact = pathname === carsHref;
   const isCarsActive = isCarsExact || pathname.startsWith(`${carsHref}/`);
   const isVisitActive = pathname === visitHref;
+  const isToolsExact = pathname === toolsHref;
+  const isToolsActive = !foreign && (isToolsExact || pathname.startsWith(`${toolsHref}/`));
   const isGuidesExact = pathname === guidesHref;
   const isGuidesActive = !foreign && (isGuidesExact || pathname.startsWith(`${guidesHref}/`));
   const isFaqActive = pathname === faqHref;
@@ -63,6 +66,11 @@ export default function SiteNavLinks({ locale = "zh-TW" }: { locale?: SiteLocale
         <Link href={visitHref} aria-current={isVisitActive ? "page" : undefined}>
           {foreign ? t("Visit & test drive") : "台北試乘"}
         </Link>
+        {!foreign && (
+          <Link href={toolsHref} aria-current={isToolsExact ? "page" : isToolsActive ? "true" : undefined}>
+            購車工具
+          </Link>
+        )}
         {!foreign && (
           <Link href={guidesHref} aria-current={isGuidesExact ? "page" : isGuidesActive ? "true" : undefined}>
             購車指南

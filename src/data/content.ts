@@ -2,13 +2,14 @@ import { cars, contentReviewedAt, eVitaraVersions, type CarId } from "./site";
 import { guideIndex, guides, guideTitle } from "./guides";
 import { faqPage } from "./faq";
 import { carCatalogTitle } from "./car-catalog";
+import { toolPageList, toolsHubMeta, toolsUpdatedAt } from "./tools";
 
 export type { Guide } from "./guides";
 
 export const siteUrl = "https://suzuki-taipei.com";
 const startingPrice = (id: CarId) => cars.find((car) => car.id === id)!.price;
 export const homeContent = {
-  updatedAt: "2026-12-06",
+  updatedAt: "2026-12-12",
   title: "SUZUKI 台北購車與試乘諮詢｜汽車顧問張鈺漣",
   description: "SUZUKI 台北汽車顧問張鈺漣（凱騰鈴木北投所），提供 Jimny、Swift、Carry、eVitara、Vitara、S-Cross 售價比較、3D 賞車、貸款試算與全台購車諮詢，預約北投試乘免費停車。",
   introduction: "外縣市也能遠端詢價、協助安排跨縣市交車。想看實車或試乘，歡迎預約凱騰鈴木北投所，或先用 LINE 聊聊車款與預算。",
@@ -16,6 +17,7 @@ export const homeContent = {
   jimnyTopics: [
     { href: "/guides/jimny-history", title: "歷代車型", description: "1970 年起的四代演進" },
     { href: "/guides/jimny-modifications", title: "改裝指南", description: "輪胎、升高與車頂架" },
+    { href: "/tools/jimny-3d", title: "3D 改裝模擬", description: "自選車色與配件分享" },
   ],
   jimnyPhoto: {
     src: "/personal/dealer-jimny-outdoor-door.jpg",
@@ -143,10 +145,12 @@ export const carPages: Record<CarId, CarPageContent> = {
 };
 
 export function carTitle(id: CarId) {
-  const car = cars.find((item) => item.id === id)!;
-  if (id === "jimny") return "SUZUKI Jimny 2026 改款、價格與台北試乘｜張鈺漣";
-  if (id === "swift") return "SUZUKI Swift 價格與選購｜輕油電、台北試乘｜張鈺漣";
-  return `SUZUKI ${car.name} 價格、${id === "e-vitara" ? "充電" : "規格"}與台北試乘｜張鈺漣`;
+  if (id === "jimny") return "SUZUKI Jimny 2026 改款 84.9 萬｜3D 改裝配色、價格與台北試乘｜張鈺漣";
+  if (id === "swift") return "SUZUKI Swift 73 萬起｜1.2L 輕油電油耗 24.5、3D 選色與台北試乘｜張鈺漣";
+  if (id === "e-vitara") return "SUZUKI eVitara 115 萬起｜純電休旅充電規格、3D 賞車與台北試乘｜張鈺漣";
+  if (id === "vitara") return "SUZUKI Vitara 104 萬起｜ALLGRIP 四驅輕油電規格與 3D 賞車｜張鈺漣";
+  if (id === "s-cross") return "SUZUKI S-Cross 98 萬起｜440L 家庭休旅規格、3D 賞車與台北試乘｜張鈺漣";
+  return "SUZUKI Carry 49.9 萬起｜載重 915 kg 貨台規格與 3D 賞車｜張鈺漣";
 }
 
 // Single-version starting prices continue to come from the existing shared car data.
@@ -162,6 +166,10 @@ export const contentRoutes = [
   { path: "/cars", updatedAt: "2026-12-06", title: carCatalogTitle },
   ...cars.map((car) => ({ path: `/cars/${car.id}`, updatedAt: carPages[car.id].updatedAt, title: carTitle(car.id) })),
   { path: "/visit/beitou", updatedAt: showroom.updatedAt, title: showroom.title },
+  { path: toolsHubMeta.path, updatedAt: toolsHubMeta.updatedAt, title: toolsHubMeta.title },
+  ...toolPageList.map((tool) => ({ path: tool.path, updatedAt: toolsUpdatedAt, title: tool.title })),
+  { path: "/promotions", updatedAt: "2026-12-12", title: "SUZUKI 台灣最新購車優惠、試乘禮與貸款方案總整理｜張鈺漣" },
+  { path: "/deliveries", updatedAt: "2026-12-12", title: "SUZUKI 台北交車實拍紀錄｜北投所交車照片牆｜張鈺漣" },
   { path: "/guides", updatedAt: guideIndex.updatedAt, title: guideIndex.title },
   ...guides.map((guide) => ({ path: `/guides/${guide.slug}`, updatedAt: guide.updatedAt, title: guideTitle(guide) })),
   { path: "/faq", updatedAt: faqPage.updatedAt, title: faqPage.title },

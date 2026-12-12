@@ -68,7 +68,7 @@ export default async function CarPage({ params }: Props) {
       </div>
     </div>
     {!!car.detail.colors?.length &&
-      <Car3DViewer carId={car.id} carName={car.name} colors={car.detail.colors} sourceUrl={car.detail.sourceUrl} />}
+      <Car3DViewer carId={car.id} carName={car.name} colors={car.detail.colors} sourceUrl={car.detail.sourceUrl} enableShare sharePath={car.id === "jimny" ? "/tools/jimny-3d" : "/tools/3d-showroom"} />}
     {focus && <section aria-labelledby="buying-focus-heading" className="mt-8">
       <h2 id="buying-focus-heading" className="mb-4 text-xl font-bold text-ink sm:text-2xl">{focus.faqHeading}</h2>
       <FaqList items={priorityFaqs} defaultOpenId={focus.faqIds[0]} />
@@ -88,6 +88,7 @@ export default async function CarPage({ params }: Props) {
     </ArticleSection>
     <ArticleSection title="購車方案">
       <PromotionNotice promotion={car.detail.promotion} />
+      <p><Link href="/promotions" className="font-bold text-brand underline underline-offset-4 hover:text-brand-hover">查看 SUZUKI 全車系當月購車優惠總整理 →</Link></p>
       {focus && <>
         <p>{focus.priceNote}</p>
         <p><Link href="/guides/first-car#contract" className="font-bold text-brand underline underline-offset-4 hover:text-brand-hover">查看購車報價單逐項核對清單 →</Link></p>
@@ -110,6 +111,10 @@ export default async function CarPage({ params }: Props) {
     <ArticleSection title="延伸閱讀與相關車款">
       <ul className="space-y-3 text-brand">
         {relatedGuides.map((guide) => <li key={guide.slug}><Link href={`/guides/${guide.slug}`} className="underline underline-offset-4 hover:text-brand-hover">{guide.title}</Link></li>)}
+        {car.id === "swift" && <li><Link href="/guides/swift-vs-fit-mazda2" className="underline underline-offset-4 hover:text-brand-hover">Swift vs Honda FIT vs Mazda2 台灣小車比較</Link></li>}
+        {car.id === "jimny" && <li><Link href="/tools/jimny-3d" className="underline underline-offset-4 hover:text-brand-hover">Jimny 3D 改裝模擬器（含分享圖卡下載）</Link></li>}
+        <li><Link href="/tools/car-ownership-cost" className="underline underline-offset-4 hover:text-brand-hover">試算 {car.name} 年度稅費與養車成本</Link></li>
+        <li><Link href="/tools/parking-check" className="underline underline-offset-4 hover:text-brand-hover">檢測家中機械車位停不停得下 {car.name}</Link></li>
         <li><Link href="/guides" className="underline underline-offset-4 hover:text-brand-hover">購車指南：從預算到交車</Link></li>
         {content.relatedCars.map((id) => <li key={id}><Link href={`/cars/${id}`} className="underline underline-offset-4 hover:text-brand-hover">了解 SUZUKI {getCar(id)!.name}</Link></li>)}
         <li><Link href="/visit/beitou" className="underline underline-offset-4 hover:text-brand-hover">北投所交通與預約資訊</Link></li>

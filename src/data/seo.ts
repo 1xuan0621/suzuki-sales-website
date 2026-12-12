@@ -170,6 +170,66 @@ export function guideSchema(guide: Guide) {
   };
 }
 
+export function toolSchema(path: string, name: string, description: string, parent?: { path: string; name: string }) {
+  const url = `${siteUrl}${path}`;
+  const crumbs = parent
+    ? [
+        { "@type": "ListItem", position: 1, name: "首頁", item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: parent.name, item: `${siteUrl}${parent.path}` },
+        { "@type": "ListItem", position: 3, name, item: url },
+      ]
+    : [
+        { "@type": "ListItem", position: 1, name: "首頁", item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name, item: url },
+      ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#tool`,
+        name,
+        description,
+        url,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        inLanguage: "zh-TW",
+        offers: { "@type": "Offer", price: 0, priceCurrency: "TWD" },
+        provider: { "@id": personId },
+      },
+      { "@type": "BreadcrumbList", itemListElement: crumbs },
+    ],
+  };
+}
+
+export function collectionSchema(path: string, name: string, description: string, items: { name: string; url: string }[]) {
+  const url = `${siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#collection`,
+        url,
+        name,
+        description,
+        inLanguage: "zh-TW",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: items.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            url: item.url.startsWith("http") ? item.url : `${siteUrl}${item.url}`,
+          })),
+        },
+      },
+      breadcrumbSchema(path, name),
+    ],
+  };
+}
+
 // JSON-LD must not be able to terminate its containing script element.
 export function serializeJsonLd(value: unknown) {
   return JSON.stringify(value).replace(/</g, "\\u003c");

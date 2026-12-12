@@ -15,7 +15,7 @@ import DeliveryCarousel from "@/components/DeliveryCarousel";
 type HomeTopic = { href: string; title: string; description: string };
 type HomePhoto = { src: string; alt: string; width: number; height: number };
 
-export default function HomePageClient({ introduction, mobileIntroduction, jimnyTopics, jimnyPhoto, serviceReviews, carCards, header, privacyNotice }: { introduction: string; mobileIntroduction: string; jimnyTopics: HomeTopic[]; jimnyPhoto: HomePhoto; serviceReviews: ReactNode; carCards: ReactNode; header: ReactNode; privacyNotice: ReactNode }) {
+export default function HomePageClient({ introduction, mobileIntroduction, jimnyTopics, jimnyPhoto, deliveryImages, serviceReviews, carCards, header, privacyNotice }: { introduction: string; mobileIntroduction: string; jimnyTopics: HomeTopic[]; jimnyPhoto: HomePhoto; deliveryImages?: string[]; serviceReviews: ReactNode; carCards: ReactNode; header: ReactNode; privacyNotice: ReactNode }) {
   const { form, update, submitted, formError, website, setWebsite, sending, handleSubmit } = useConsultation();
 
 
@@ -204,7 +204,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
               <h2 id="jimny-topics-heading" className="text-xl font-bold leading-snug text-ink lg:text-2xl">Jimny <span className="lg:hidden">專題</span><span className="hidden lg:inline">歷代車型與改裝指南</span></h2>
               <Link href="/cars/jimny#faq" className="inline-flex min-h-9 shrink-0 items-center whitespace-nowrap text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">常見 QA →</Link>
             </div>
-            <div className="col-span-2 grid grid-cols-2 gap-2 md:col-span-1 md:col-start-2 md:self-start md:gap-3">
+            <div className="col-span-2 grid grid-cols-1 gap-2 sm:grid-cols-3 md:col-span-1 md:col-start-2 md:self-start md:gap-3">
               {jimnyTopics.map((topic) => <Link key={topic.href} href={topic.href} className="group min-w-0 rounded-control border border-stroke bg-surface px-2.5 py-3 no-underline shadow-card transition-colors hover:border-brand sm:p-4">
                 <h3 className="flex items-center justify-between gap-1 text-base font-bold leading-6 text-ink lg:text-lg">{topic.title}<span aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-0.5">→</span></h3>
                 <p className="mt-1 text-xs leading-5 text-ink-body sm:text-sm">{topic.description}</p>
@@ -221,9 +221,12 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                   交車日實拍，謝謝每位車主的信任
                 </h2>
               </div>
+              <Link href="/deliveries" className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">
+                查看完整交車紀錄牆 →
+              </Link>
             </div>
 
-            <DeliveryCarousel />
+            <DeliveryCarousel initialImages={deliveryImages} />
           </section>
 
           {serviceReviews}
@@ -373,8 +376,13 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
 
           {/* ═══════ 購車資訊入口 ═══════ */}
           <div className="mx-auto mt-8 grid w-[calc(100%-88px)] grid-cols-2 border-y border-stroke max-sm:w-[calc(100%-28px)]">
-            {[{ id: "guides", title: "購車指南" }, { id: "faq", title: "常見 QA" }].map((item) => <section key={item.id} id={item.id} aria-labelledby={`home-${item.id}-heading`} className="min-w-0 scroll-mt-6 first:border-r first:border-stroke">
-              <Link href={`/${item.id}`} className="group flex items-center justify-between gap-3 px-4 py-6 text-ink no-underline transition-colors hover:bg-surface-muted sm:px-6">
+            {[
+              { id: "tools", href: "/tools", title: "購車工具" },
+              { id: "promotions", href: "/promotions", title: "當月優惠" },
+              { id: "guides", href: "/guides", title: "購車指南" },
+              { id: "faq", href: "/faq", title: "常見 QA" },
+            ].map((item, idx) => <section key={item.id} id={item.id} aria-labelledby={`home-${item.id}-heading`} className={`min-w-0 scroll-mt-6 ${idx % 2 === 0 ? "border-r border-stroke" : ""} ${idx >= 2 ? "border-t border-stroke" : ""}`}>
+              <Link href={item.href} className="group flex items-center justify-between gap-3 px-4 py-6 text-ink no-underline transition-colors hover:bg-surface-muted sm:px-6">
                 <h2 id={`home-${item.id}-heading`} className="text-lg font-bold sm:text-xl">{item.title}</h2><span aria-hidden="true" className="text-brand transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
             </section>)}
@@ -383,6 +391,10 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           <section id="loan-calculator">
             <LoanCalculator />
           </section>
+          <div className="mx-auto mt-4 flex w-[calc(100%-88px)] flex-wrap justify-end gap-x-6 gap-y-2 text-sm font-bold text-brand max-sm:w-[calc(100%-28px)]">
+            <Link href="/tools/car-loan-calculator" className="underline underline-offset-4 hover:text-brand-hover">開啟完整車貸試算頁 →</Link>
+            <Link href="/tools/car-ownership-cost" className="underline underline-offset-4 hover:text-brand-hover">試算每年養車成本 →</Link>
+          </div>
 
           <footer className="py-[26px] px-6 text-ink-muted text-center text-sm">
             {privacyNotice}
