@@ -27,7 +27,7 @@ export const jimnyHistoryGuide: Guide = {
         width: 1536,
         height: 1024,
         alt: "Jimny 四代代表車型，左上是 1970 年敞篷 LJ10，右上是 1981 年方正的 SJ30，左下是 1998 年圓潤的 JB23，右下是 2018 年圓燈方車身的 JB64。",
-        caption: "每代各選一款日規 Jimny，年份為該代在日本推出的年份。（AI 示意圖，非等比例）",
+        caption: "四代日規 Jimny 的代表車型，年份為各代在日本上市的時間。",
       },
       points: [
         { label: "1970｜第一代 LJ10", text: "圖中這輛拆下了篷頂，圓燈之間是橫向進氣孔。小巧車身搭配四輪驅動，方便在崎嶇路面工作。" },
@@ -48,7 +48,7 @@ export const jimnyHistoryGuide: Guide = {
         width: 1536,
         height: 1024,
         alt: "日規三門 Jimny 正面對照，左側 JB64 車寬 1,475 mm，右側 Jimny Sierra JB74 車寬 1,645 mm，兩側有黑色外擴輪拱。",
-        caption: "右側 JB74 的黑色輪拱向外突出。車寬不含後視鏡。（AI 示意圖，非等比例）",
+        caption: "右側 JB74 的黑色輪拱向外突出。車寬不含後視鏡。",
       },
       points: [
         { label: "JB64｜日本 Jimny", text: "日本輕型車，車寬 1,475 mm，搭載 658 c.c. 三缸渦輪引擎。" },
@@ -68,7 +68,7 @@ export const jimnyHistoryGuide: Guide = {
         width: 1536,
         height: 1024,
         alt: "日規 Jimny 側面對照，上方三門 Sierra JB74 車長 3,550 mm，下方五門 Nomade JC74 車長 3,890 mm，後座多了獨立車門。",
-        caption: "上圖為日本三門 Sierra，下圖為日本五門 Nomade。數字標示車長。（AI 示意圖，非等比例）",
+        caption: "日規車長對照，上方是三門 Sierra，下方是五門 Nomade。",
       },
       points: [
         { label: "三門 Sierra｜JB74", text: "日規車長 3,550 mm，軸距 2,250 mm。依原廠公布的兩車差距推算，保留四個座位時，行李廂地板長約 24 公分。" },
