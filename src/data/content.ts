@@ -1,4 +1,4 @@
-import { cars, contentReviewedAt, eVitaraVersions, type CarId } from "./site";
+import { cars, contentReviewedAt, type CarId } from "./site";
 import { guideIndex, guides, guideTitle } from "./guides";
 import { faqPage } from "./faq";
 import { carCatalogTitle } from "./car-catalog";
@@ -153,13 +153,7 @@ export function carTitle(id: CarId) {
   return "SUZUKI Carry 49.9 萬起｜載重 915 kg 貨台規格與 3D 賞車｜張鈺漣";
 }
 
-// Single-version starting prices continue to come from the existing shared car data.
-// eVitara's two prices also feed its visible specification line and schema.
-export function carVersions(id: CarId) {
-  if (id === "e-vitara") return eVitaraVersions;
-  const car = cars.find((item) => item.id === id)!;
-  return [{ name: `${car.name} 台灣販售版本`, priceTwd: Math.round(Number(car.price.replace(/[^0-9.]/g, "")) * 10000) }];
-}
+export { carVersions } from "./site";
 
 export const contentRoutes = [
   { path: "/", updatedAt: homeContent.updatedAt, title: homeContent.title },

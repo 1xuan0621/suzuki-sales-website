@@ -1048,132 +1048,46 @@ export const licensePlateGuide: Guide = {
   audience: "選車牌與領牌",
   title: "新車車牌怎麼選？選號費用、競標與領牌期限",
   description: "順編、一般選號與競標差在哪？整理自用小型車選號費、英文與數字查詢、跨區領牌、委託代辦，以及付款前一定要確認的期限。",
-  introduction: "不挑號碼可領順編號牌；想指定號碼，可選一般選號或競標。自用小型車一般選號基本費 2,000 元，網路轉帳成功後，須在次日起第二個工作日收件截止前完成領牌。",
+  introduction: "台灣自用小型車一般選號基本費為 2,000 元。網路選號從轉帳成功隔天算起，最晚要在第二個工作日收件截止前領牌。",
   publishedAt: "2026-09-20",
-  updatedAt: "2026-11-01",
-  reviewedAt: "2026-11-01",
-  sourceIds: ["platePortal", "plateRules", "plateSelection", "plateAuction", "plateCosts"],
-  sourceNote: "本文以台灣自用小型車新領牌為主要情境；其他車種、已領牌車換號或有領牌限制者，需另向監理機關確認。選題參考公開買家討論，費用與期限依官方資料核對；付款前仍以當次系統及招標公告為準，不承諾指定號碼或交期。",
+  updatedAt: "2026-12-15",
+  reviewedAt: "2026-12-15",
+  sourceIds: ["platePortal", "plateBids", "plateRules", "plateCosts", "plateAuction", "plateCalendar", "platePeriod"],
+  sourceNote: "適用台灣自用小型車新領牌。其他車種或換牌請向監理所站確認。費用與期限以當次系統及招標公告為準。",
   relatedSlugs: ["first-car", "trade-in"],
   sections: [
     {
-      id: "options", step: "選方式與預算", title: "先選一種方式，再抓預算",
-      paragraphs: [
-        "以下以自用小型汽車新領牌為例。"
-      ],
-      note: "選號費只是「挑號碼的費用」，領牌規費、牌照稅、燃料費、保險、轉帳手續費與代辦費另計。報價寫「含選號」時，請確認包含哪些項目。",
-      action: "先決定要不要指定號碼",
-      options: [
-        {
-          title: "順編",
-          answer: "不指定號碼",
-          facts: [
-            {
-              label: "怎麼取得",
-              text: "按監理機關順序領用。"
-            },
-            {
-              label: "挑號碼的費用",
-              text: "不另收選號費。"
-            }
-          ]
-        },
-        {
-          title: "一般選號",
-          answer: "基本 2,000 元",
-          facts: [
-            {
-              label: "怎麼取得",
-              text: "從當下開放清單挑選。"
-            },
-            {
-              label: "費用例外",
-              text: "特殊或流標號牌可能依公告底價計費。"
-            }
-          ]
-        },
-        {
-          title: "競標",
-          answer: "依得標價付費",
-          facts: [
-            {
-              label: "怎麼取得",
-              text: "按公告出價競標。"
-            },
-            {
-              label: "先做什麼",
-              text: "設定預算上限，熱門號碼可能加價。"
-            }
-          ]
-        }
-      ],
-    },
-    {
-      id: "timing", step: "先確認領牌日", title: "付款後多久要領牌？兩種期限別混用",
-      paragraphs: [
-        "付款前，先請承辦人確認車輛資料、文件、保險和辦理日期都能配合。"
-      ],
-      note: "逾期領牌會失去號牌權利，已繳款不退。車還沒準備好時，可以先查號碼，先不要付款占號。",
-      link: { href: "/guides/first-car#paperwork", label: "先把付款、保險與領牌順序排好" },
-      action: "車與文件就緒，再付款",
-      options: [
-        {
-          title: "一般網路選號",
-          answer: "次日起第二個工作日截止前",
-          facts: [
-            {
-              label: "從何時算",
-              text: "選號轉帳成功後。"
-            },
-            {
-              label: "要完成什麼",
-              text: "例如週一轉帳，週二、週三都是工作日，最遲週三收件截止前完成領牌；遇假日順延計算。"
-            }
-          ]
-        },
-        {
-          title: "網路競標",
-          answer: "領牌期限三個月",
-          facts: [
-            {
-              label: "先繳款",
-              text: "原則上決標後 24 小時內，以當次招標公告為準。"
-            },
-            {
-              label: "再領牌",
-              text: "須在決標次日起三個月內完成；繳款與領牌是兩個期限。"
-            }
-          ]
-        }
-      ],
-    },
-    {
-      id: "find-number", step: "查號碼與備選", title: "查號碼時，英文與數字一起看",
-      paragraphs: [
-        "英文和數字是同一組號牌，不能拆開自由拼。"
-      ],
+      id: "find-number", step: "查可選車牌", title: "監理服務網怎麼查車牌尾數和英文字母？",
+      action: "用進階查詢找喜歡的號碼",
+      paragraphs: [],
       points: [
-        {
-          label: "到官方清單查詢",
-          text: "監理服務網 → 選號標牌 → 網路選號 → 選號及轉帳。依管轄單位、領牌地點、車種及能源別查詢。"
-        },
-        {
-          label: "準備三至五組候選",
-          text: "註明是否指定英文、能否接受其他領牌地點。"
-        },
-        {
-          label: "查到不等於保留",
-          text: "收藏、截圖或傳給業務，都不代表已選號成功。第三方工具可能有時間差。"
-        }
+        { label: "想看全部號碼", text: "勾選「查詢所有號碼」，輸入驗證碼後查詢。英文和數字要整組選，無法自行拼配。" },
+        { label: "想指定尾數或英文", text: "勾選「進階查詢」，用半形星號搭配數字或英文。例如 *88 找尾數 88，*88* 找含 88 的號碼，ABC* 找 ABC 開頭的車牌。" },
+        { label: "想找的號碼沒出現", text: "換領牌地點，或改查「流標及逾期號牌查詢」。部分號牌須等公告後參加競標。" },
       ],
-      link: { href: "https://www.mvdis.gov.tw/m3-emv-plate/webpickno/member/operatePickNo?keepQryData=y", label: "到監理服務網查詢可選號碼" },
-      action: "列幾組候選，以官方為準",
-      details: {
-        title: "想要的號碼查不到？",
-        paragraphs: [
-          "想找同一組數字，可查其他監理所、站的英文組合。整組號牌也可能尚未開放、已被選走或正在標售，可查該站招標公告。"
-        ]
+      note: "先備選三至五組。查詢或截圖都無法保留號碼，請確認車輛、文件和保險到位再付款。",
+    },
+    {
+      id: "options", step: "比較選號費", title: "順編、一般選號、競標各要多少錢？",
+      paragraphs: [],
+      action: "分清選號費與得標金",
+      comparison: {
+        caption: "台灣自用小型車新領牌費用比較",
+        columns: ["取得方式", "挑號碼的費用"],
+        rows: [
+          { label: "順編", values: ["依序領用，不指定號碼", "免選號費"] },
+          { label: "一般選號", values: ["從開放清單挑選", "基本 2,000 元，部分流標牌依公告底價"] },
+          { label: "網路競標", values: ["依公告出價，得標後繳費", "第一級底價 6,000 元，第二、三級各 3,000 元，按得標價支付"] },
+        ],
+        note: "以上費用另計號牌規費、稅費、保險及可能的轉帳或代辦費。臨櫃選號須當日辦妥領牌。",
       },
+    },
+    {
+      id: "timing", step: "試算領牌期限", title: "選號轉帳或競標得標後，最晚哪一天領牌？",
+      paragraphs: [],
+      action: "輸入轉帳日或決標日",
+      note: "逾期未辦妥領牌將失去號牌權利，已繳費用不退。請及早確認車輛和文件都能按時送件。",
+      link: { href: "/guides/first-car#paperwork", label: "先把付款、保險與領牌順序排好" },
     },
     {
       id: "delegate", step: "確認誰辦與地點", title: "自己辦或請人代辦，先分清楚責任",

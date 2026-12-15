@@ -150,6 +150,9 @@ const specifications: Record<CarId, {
       rearMotorKw: 47.6,
       frontRangeKm: 516,
       allWheelRangeKm: 444,
+      // Same Taiwan Suzuki specification sheet, p. 2, energy efficiency checked 2026-12-15.
+      frontKmPerKwh: 7.6,
+      allWheelKmPerKwh: 6.6,
       rangeStandard: "NEDC",
       acConnector: "Type 1",
       acStandard: "J1772",

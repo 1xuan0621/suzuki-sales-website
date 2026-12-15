@@ -6,7 +6,9 @@ import ContactLinks from "@/components/ContactLinks";
 import SourceLinks from "@/components/SourceLinks";
 import ReferenceDetails from "@/components/ReferenceDetails";
 import GuideFlow from "@/components/GuideFlow";
+import GuidePlateDeadline from "@/components/GuidePlateDeadline";
 import { GuideChecklist, GuideComparison, GuideOptions, GuideWorkedExample } from "@/components/GuideContent";
+import { contentSources } from "@/data/content-sources";
 import { getGuide, guides, guideTitle } from "@/data/guides";
 import { getCar } from "@/data/site";
 import { guideSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
@@ -24,12 +26,26 @@ export default async function GuidePage({ params }: Props) {
   if (!guide) notFound();
   const relatedGuides = guide.relatedSlugs.map(getGuide).filter((item) => item !== undefined);
   const relatedCars = guide.relatedCars?.map(getCar).filter((car) => car !== undefined) || [];
+  const isPlateGuide = guide.slug === "license-plate";
   return <ContentShell label={guide.audience} parentCrumb={{ href: "/guides", label: "購車指南" }}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(guideSchema(guide)) }} />
     <article data-entry="guide" className="mx-auto max-w-5xl">
       <header className="mx-auto max-w-3xl">
         <p className="mb-2 text-xs font-bold tracking-wide text-ink-muted">{guide.audience}</p>
         <h1 className="text-balance text-3xl font-black leading-snug text-ink sm:text-4xl">{guide.title}</h1>
+        {isPlateGuide && <nav aria-label="領牌選號快捷入口" className="mt-5 grid grid-cols-2 gap-2 text-sm font-bold sm:flex sm:gap-3">
+          <a href={contentSources.platePortal.url} target="_blank" rel="noopener noreferrer"
+            className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-control bg-brand px-3 py-2 text-white no-underline hover:bg-brand-hover sm:px-5">
+            監理服務網查可選車牌<span aria-hidden="true">↗</span><span className="sr-only">（另開分頁）</span>
+          </a>
+          <a href={contentSources.plateBids.url} target="_blank" rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center gap-1 rounded-control border border-stroke-strong bg-surface px-2 py-2 text-ink no-underline hover:bg-surface-muted sm:px-4">
+            號牌標售公告<span aria-hidden="true">↗</span><span className="sr-only">（另開分頁）</span>
+          </a>
+          <a href="#timing" className="inline-flex min-h-11 items-center justify-center gap-1 rounded-control border border-brand-stroke bg-brand-soft px-2 py-2 text-brand no-underline hover:text-brand-hover sm:px-4">
+            試算領牌期限<span aria-hidden="true">↓</span>
+          </a>
+        </nav>}
         {guide.emergency ? <section id="accident-summary" tabIndex={-1} aria-labelledby="accident-summary-heading" className="mt-6 scroll-mt-6 rounded-card border border-brand-stroke bg-brand-soft p-4 shadow-card sm:p-6">
           <h2 id="accident-summary-heading" className="text-xl font-bold text-brand-hover">現場速查｜人身安全優先</h2>
           <p className="mt-2 text-sm leading-7 text-ink-body">{guide.introduction}</p>
@@ -64,6 +80,26 @@ export default async function GuidePage({ params }: Props) {
           {section.paragraphs.length > 0 && <div className="mt-4 space-y-3 text-base leading-8 text-ink-body">
             {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>}
+          {isPlateGuide && section.id === "find-number" && <ol aria-label="監理服務網選號步驟" className="mt-5 grid gap-5 sm:grid-cols-3">
+            {[
+              ["選領牌地點", "在「選號及轉帳」選擇管轄監理單位和領牌地點。"],
+              ["填車輛資料", "依序選車種別、能源別與車牌別，再查詢可選號碼。"],
+              ["確認後付款", "確認領牌時間再選號轉帳。保留繳費證明，按期限領牌。"],
+            ].map(([title, detail], step) => <li key={title} className="relative rounded-control border border-stroke bg-surface p-4">
+              {step > 0 && <span aria-hidden="true" className="absolute right-1/2 bottom-full grid h-5 w-5 translate-x-1/2 rotate-90 place-items-center text-ink-muted sm:right-full sm:bottom-1/2 sm:translate-x-0 sm:translate-y-1/2 sm:rotate-0">→</span>}
+              <h3 className="text-sm font-bold text-brand">{title}</h3>
+              <p className="mt-1 text-sm leading-6 text-ink-body">{detail}</p>
+            </li>)}
+          </ol>}
+          {isPlateGuide && section.id === "timing" && <>
+            <GuidePlateDeadline />
+            <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-6 text-ink-muted">
+              <span>核對日期 <time dateTime={guide.reviewedAt}>{guide.reviewedAt}</time></span>
+              <a href={contentSources.plateRules.url} className="underline underline-offset-4 hover:text-brand">選號及招標規定第七點（PDF）</a>
+              <a href={contentSources.platePeriod.url} className="underline underline-offset-4 hover:text-brand">期間算法</a>
+              <a href={contentSources.plateCalendar.url} className="underline underline-offset-4 hover:text-brand">政府辦公日曆</a>
+            </p>
+          </>}
           {section.figure && <figure className="mt-5 overflow-hidden rounded-card border border-stroke bg-surface">
             <Image
               src={section.figure.src}

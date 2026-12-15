@@ -245,6 +245,14 @@ export const cars: Car[] = [
   },
 ];
 
+// Single-version starting prices continue to come from the existing shared car data.
+// eVitara's two prices also feed its visible specification line and schema.
+export function carVersions(id: CarId) {
+  if (id === "e-vitara") return eVitaraVersions;
+  const car = cars.find((item) => item.id === id)!;
+  return [{ name: `${car.name} 台灣販售版本`, priceTwd: Math.round(Number(car.price.replace(/[^0-9.]/g, "")) * 10000) }];
+}
+
 // First three requested by the owner; remaining order uses public discussion signals.
 // Evidence and limitations: docs/JIMNY_CONTENT_RESEARCH_2026-10-07.md.
 export const homeCarOrder: CarId[] = ["jimny", "swift", "carry", "e-vitara", "vitara", "s-cross"];
