@@ -49,14 +49,11 @@ export default function CarCatalog({ locale = "zh-TW" }: { locale?: SiteLocale }
   };
   return <LocalizedShell locale={locale} label={label} compactBodyClassName={styles.catalogBody}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
-    <header className="mb-3 flex items-baseline justify-between gap-2 sm:mb-4">
+    <header id={chinese ? "models" : undefined} className="mb-3 flex items-baseline justify-between gap-2 sm:mb-4">
       <h1 className="text-[clamp(1.25rem,3.5vw,2rem)] font-black leading-tight text-ink">SUZUKI {label}</h1>
-      {chinese && <a href="#models" className={`${catalogLink} shrink-0 py-1 text-xs sm:text-sm`}>3D 賞車與比較 ↓</a>}
+      {chinese && <a href="#prices" className={`${catalogLink} shrink-0 py-1 text-xs sm:text-sm`}>查看價格表 ↓</a>}
     </header>
-    {chinese && <>
-      <ChinesePrices />
-      <h2 id="models" className="mb-3 scroll-mt-3 text-xl font-extrabold">3D 賞車與規格比較</h2>
-    </>}
     <CarCards locale={locale} />
+    {chinese && <ChinesePrices />}
   </LocalizedShell>;
 }

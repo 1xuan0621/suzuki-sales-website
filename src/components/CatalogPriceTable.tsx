@@ -14,7 +14,7 @@ export default function CatalogPriceTable({ rows, children }: { rows: typeof cat
   const visible = rows.filter(row => !budget || row.priceTwd <= budget * 10000);
   const { ratio, months, annualRate, fee, balloon } = DEFAULT_LOAN;
   return (
-    <section aria-labelledby="price-title" className="mb-6 rounded-card border border-stroke bg-surface shadow-card">
+    <section id="prices" aria-labelledby="price-title" className="mt-6 scroll-mt-3 rounded-card border border-stroke bg-surface shadow-card">
       <div className="px-3 pt-3 pb-2 sm:px-5">
         <div className="flex flex-wrap items-center justify-between gap-1.5">
           <h2 id="price-title" className="text-base font-extrabold sm:text-xl">鈴木汽車價格表</h2>
