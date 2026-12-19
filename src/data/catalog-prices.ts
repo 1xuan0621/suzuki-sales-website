@@ -27,7 +27,7 @@ export const catalogPrices = cars.flatMap(car => {
     const efficiency = name === facts.frontDrive ? facts.frontKmPerKwh
       : name === facts.allWheelDrive ? facts.allWheelKmPerKwh : facts.fuelEconomyKml;
     if (typeof efficiency !== "number") throw new Error(`Missing energy efficiency for ${name}`);
-    const { monthly } = calculateLoan({
+    const { monthly, downPayment } = calculateLoan({
       ...DEFAULT_LOAN,
       price: priceTwd,
       downPayment: priceTwd - Math.round(priceTwd * DEFAULT_LOAN.ratio / 100),
@@ -37,6 +37,7 @@ export const catalogPrices = cars.flatMap(car => {
       name: car.name,
       version: electric ? name : "",
       priceTwd,
+      downPayment,
       monthly: Math.round(monthly),
       efficiency: `${efficiency} ${electric ? "km/kWh" : "km/L"}`,
       annualTax: tax.licenseTax + tax.fuelFee,

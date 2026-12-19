@@ -8,7 +8,9 @@ const formatDay = new Intl.DateTimeFormat("zh-TW", {
 }).format;
 
 function DeadlineResult({ method, date }: { method: PlateMethod; date: string }) {
-  if (!date) return <p>選擇日期後，這裡會顯示預估領牌期限。</p>;
+  if (!date) return method === "selection"
+    ? <p>遇到連假怎麼算？以 2026/12/24 轉帳成功為例，跳過 12/25 至 12/27 連假，12/28 是第一個工作日，最晚要在 12/29 收件截止前領牌。</p>
+    : <p>選擇決標日後，這裡會顯示預估領牌期限。</p>;
   const result = plateDeadline(method, date);
   if (!result) return <p>日期或推算結果超出已核對範圍，請向領牌所站確認期限。</p>;
 
@@ -59,13 +61,13 @@ export default function GuidePlateDeadline() {
     <p id="plate-rule" className="mt-3 text-sm leading-6">
       {selection
         ? "轉帳成功日不計，從隔天起算兩個工作日，跳過週末、國定假日及補假。"
-        : "得標後通常須在 24 小時內繳款，依當次公告為準。已按時繳清者，從決標次日起算三個日曆月，期間包含假日。"}
+        : "得標者通常須在決標後 24 小時內繳款，依當次公告為準。領牌期限從決標次日起算三個月，連假也計入。"}
     </p>
     <div role="status" aria-atomic="true" className="mt-4 rounded-control bg-brand-soft p-4 text-sm leading-6">
       <DeadlineResult method={method} date={date} />
     </div>
     <p id="plate-range" className="mt-3 text-xs leading-5 text-ink-muted">
-      試算範圍為 {plateRulesFrom} 至 {plateCalendarThrough}，依政府辦公日曆估算。臨時停班、個別所站收件時間及公告異動請另行確認。
+      依 {plateRulesFrom} 生效的規定與政府辦公日曆試算至 {plateCalendarThrough}。臨時停班、個別所站收件時間及公告異動請另行確認。
     </p>
   </div>;
 }

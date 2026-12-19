@@ -1,11 +1,11 @@
 import type { SiteLocale } from "./locales";
 import { dealer } from "./site";
 
-export const carCatalogTitle = `SUZUKI 全車款總覽｜價格比較與 3D 線上賞車｜${dealer.fullName}`;
+export const carCatalogTitle = `鈴木汽車價格表｜SUZUKI 全車系售價、稅費與月付試算｜${dealer.fullName}`;
 
 export const carCatalogContent: Record<SiteLocale, { description: string; browse: string }> = {
   "zh-TW": {
-    description: "比較六款鈴木汽車在台灣的建議售價與規格。點選車款進入 3D 線上賞車，360° 旋轉車身、切換車色，從不同角度看外觀。",
+    description: "預算內能買哪款 Suzuki？一次比較台灣六款新車的建議售價、每年稅費與預估月付。選好車款，再用自己的頭期款和期數試算，或進入 3D 賞車看車色。",
     browse: "車款總覽與比較",
   },
   en: {

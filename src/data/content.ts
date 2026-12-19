@@ -1,8 +1,8 @@
-import { cars, contentReviewedAt, type CarId } from "./site";
+import { cars, contentReviewedAt, dealer, type CarId } from "./site";
 import { guideIndex, guides, guideTitle } from "./guides";
 import { faqPage } from "./faq";
 import { carCatalogTitle } from "./car-catalog";
-import { toolPageList, toolsHubMeta, toolsUpdatedAt } from "./tools";
+import { toolPageList, toolsHubMeta } from "./tools";
 
 export type { Guide } from "./guides";
 
@@ -69,7 +69,7 @@ export interface CarPageContent {
   };
 }
 
-const carDates = { updatedAt: "2026-12-06", specsReviewedAt: contentReviewedAt, pricesReviewedAt: "2026-09-08" };
+const carDates = { updatedAt: "2026-12-20", specsReviewedAt: contentReviewedAt, pricesReviewedAt: "2026-09-08" };
 export const carPages: Record<CarId, CarPageContent> = {
   swift: {
     ...carDates,
@@ -90,17 +90,17 @@ export const carPages: Record<CarId, CarPageContent> = {
   },
   jimny: {
     ...carDates,
-    updatedAt: "2026-12-12",
-    specsReviewedAt: "2026-09-20",
-    pricesReviewedAt: "2026-09-20",
-    description: `SUZUKI Jimny 2026 改款建議售價 ${startingPrice("jimny")}。對照 2024 型錄了解 ACC、DSBS II 與 9 吋車機升級，查看三門四座日常空間與 3D 改裝預覽，向鈺漣詢問報價、交期與台北北投試乘。`,
+    // 台灣 Suzuki 首頁建議售價及 Jimny 規配表，來源見 site.ts 和車頁的購車方案。
+    specsReviewedAt: "2026-12-20",
+    pricesReviewedAt: "2026-12-20",
+    description: `Suzuki Jimny 2026 台灣三門新車建議售價 ${startingPrice("jimny")}。試算頭期款、每月車貸和一年養車費，了解五門版差異、改款配備與 3D 選色，向${dealer.name}預約台北北投試乘。`,
     introduction: "三門四人座、大樑底盤與加力箱四驅，是 Jimny 的招牌。2026 改款加入 ACC、DSBS II 與 9 吋車機；想知道日常好不好開，就從後座進出、行李空間與試乘感受看起。",
     considerations: ["常載三、四人跑長途，可一起試坐五門的 Vitara 或 S-Cross，比較後座進出與乘坐感受。"],
     testDrive: ["停車時先試連手機與 9 吋車機，也可請鈺漣示範四驅模式怎麼切換。", "常有四人同行，就保留兩張後座，讓家人從前門進出，再試放平常最大的行李箱，確認尾門能關。", "想知道車內隔音合不合用，試乘時先關音響，讓平常坐後座的家人在市區與較快的路段各說幾句話，聽聽前後座交談需不需要提高音量。"],
     relatedCars: ["vitara"],
     relatedGuides: ["jimny-history", "jimny-modifications", "first-car", "suv-selection"],
     buyingFocus: {
-      heading: "改款重點、價格與台北試乘",
+      heading: "2026 台灣三門新車價格與改款重點",
       faqHeading: "Jimny 2026 改款差異",
       faqIds: ["jimny-model-update"],
       priceNote: "完整報價分列車價、配件、保險與領牌稅費。想詢問車色與交期，告訴鈺漣希望哪個月用車，也可一併比較現金與貸款方案。",
@@ -145,7 +145,7 @@ export const carPages: Record<CarId, CarPageContent> = {
 };
 
 export function carTitle(id: CarId) {
-  if (id === "jimny") return "SUZUKI Jimny 2026 改款 84.9 萬｜3D 改裝配色、價格與台北試乘｜張鈺漣";
+  if (id === "jimny") return `SUZUKI Jimny 2026 台灣三門價格 ${startingPrice(id)}｜改款與 3D 選色｜${dealer.fullName}`;
   if (id === "swift") return "SUZUKI Swift 73 萬起｜1.2L 輕油電油耗 24.5、3D 選色與台北試乘｜張鈺漣";
   if (id === "e-vitara") return "SUZUKI eVitara 115 萬起｜純電休旅充電規格、3D 賞車與台北試乘｜張鈺漣";
   if (id === "vitara") return "SUZUKI Vitara 104 萬起｜ALLGRIP 四驅輕油電規格與 3D 賞車｜張鈺漣";
@@ -157,11 +157,11 @@ export { carVersions } from "./site";
 
 export const contentRoutes = [
   { path: "/", updatedAt: homeContent.updatedAt, title: homeContent.title },
-  { path: "/cars", updatedAt: "2026-12-06", title: carCatalogTitle },
+  { path: "/cars", updatedAt: "2026-12-20", title: carCatalogTitle },
   ...cars.map((car) => ({ path: `/cars/${car.id}`, updatedAt: carPages[car.id].updatedAt, title: carTitle(car.id) })),
   { path: "/visit/beitou", updatedAt: showroom.updatedAt, title: showroom.title },
   { path: toolsHubMeta.path, updatedAt: toolsHubMeta.updatedAt, title: toolsHubMeta.title },
-  ...toolPageList.map((tool) => ({ path: tool.path, updatedAt: toolsUpdatedAt, title: tool.title })),
+  ...toolPageList.map(({ path, updatedAt, title }) => ({ path, updatedAt, title })),
   { path: "/promotions", updatedAt: "2026-12-12", title: "SUZUKI 台灣最新購車優惠、試乘禮與貸款方案總整理｜張鈺漣" },
   { path: "/deliveries", updatedAt: "2026-12-12", title: "SUZUKI 台北交車實拍紀錄｜北投所交車照片牆｜張鈺漣" },
   { path: "/guides", updatedAt: guideIndex.updatedAt, title: guideIndex.title },

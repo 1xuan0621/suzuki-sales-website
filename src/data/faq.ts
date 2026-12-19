@@ -14,7 +14,7 @@ export interface FaqItem {
 }
 
 export const faqPage = {
-  updatedAt: "2026-11-05",
+  updatedAt: "2026-12-20",
   title: "常見 QA｜購車、事故保險與 SUZUKI 車型問題｜張鈺漣",
   description: "整理 SUZUKI 購車報價、訂金貸款、2026 隔熱紙規定、交車領牌、保養胎壓，以及停車被撞、飛石、爆胎、泡水與借車出險等車主常見問題。",
 };
@@ -29,7 +29,7 @@ export const generalFaqGroups: { id: string; title: string; items: FaqItem[] }[]
   ] },
   { id: "budget", title: "預算與付款", items: [
     { id: "total-cost", question: "網頁車價就是交車總價嗎？還有哪些費用？", answer: "不是，網頁上是建議售價。真正把車開回家，還要加上保險、領牌稅費、加選配件，以及貸款手續費或外縣市運費（視個人需求）。核對報價單時把明細逐項加總就好，已經包含的項目不會重複算，付過的訂金也會扣抵車款。", sourceIds: ["consumer", "registration"], links: [{ href: "/guides/first-car#budget", label: "看購車預算與試算範例" }] },
-    { id: "cash-or-loan", question: "現金、零利率或低月付，哪一種比較划算？", answer: "先問清楚各方案的實際車價有沒有差，再把頭期款、全部月付金、尾款和手續費加起來比總支出。低月付可能只是拉長期數或把金額留到後面；零利率也要留意車價折扣差異。同時把總費用年百分率、提前清償條件和自己的現金週轉需求一起評估。", sourceIds: ["loan"], links: [{ href: "/guides/first-car#payment", label: "看貸款與保險比較清單" }, { href: "/#loan-calculator", label: "前往貸款試算" }] },
+    { id: "cash-or-loan", question: "現金、零利率或低月付，哪一種比較划算？", answer: "先問清楚各方案的實際車價有沒有差，再把頭期款、全部月付金、尾款和手續費加起來比總支出。低月付可能只是拉長期數或把金額留到後面；零利率也要留意車價折扣差異。同時把總費用年百分率、提前清償條件和自己的現金週轉需求一起評估。", sourceIds: ["loan"], links: [{ href: "/guides/first-car#payment", label: "看貸款與保險比較清單" }, { href: "/tools/car-loan-calculator#loan-offers", label: "試算零利率與現金折扣的總支出" }] },
     { id: "insurance-coverage", question: "只買強制險夠嗎？「全險」到底包含什麼？", answer: "不夠。強制險只賠對方人身傷亡的基本額度，完全不賠修車費。撞到別人的車要看第三人財損責任險，修自己的車看車體險；另外「全險」並不是固定保單組合，比價時一定要逐項列出險種、保額與自負額。", sourceIds: ["insurance", "autoInsuranceCurrent"], links: [{ href: "/guides/car-insurance-basics", label: "用四種損失看懂強制險、第三人與超額" }] },
     { id: "insurance-choice", question: "買新車一定要跟業務買乙式車險嗎？", answer: "不必。領牌必備的是有效強制險，乙式和其他車險都可以自由選擇通路。如果想比較業務報價和自行網路投保，用相同的險種、保額、自負額和駕駛條件報價才準；若特定貸款或優惠附帶保險條件，也可以請顧問寫明條件及不搭配時的價格再決定。", reviewedAt: "2026-10-03", sourceIds: ["carSalesContract", "insurance", "registration", "autoInsurance"], links: [{ href: "/guides/car-damage-insurance", label: "甲、乙、丙式情境比較" }, { href: "/guides/car-insurance-quote#buying-channel", label: "業務與網路投保怎麼比" }] },
   ] },

@@ -49,6 +49,7 @@ export const contentSources = {
   windowTintProducts: { title: "車輛安全審驗中心｜隔熱紙合格產品查詢", url: "https://www.car-safety.org.tw/car_safety/TemplateTwoContent?OpID=536" },
   platePortal: { title: "監理服務網｜選號及轉帳、進階查詢條件", url: "https://www.mvdis.gov.tw/m3-emv-plate/webpickno/queryPickNo" },
   plateBids: { title: "監理服務網｜號牌標售公告", url: "https://www.mvdis.gov.tw/m3-emv-plate/bid/announce" },
+  plateSelection: { title: "監理服務網｜車輛號牌網路選號須知（2026 年 6 月 4 日修訂，PDF）", url: "https://www.mvdis.gov.tw/files/m3/plate/webpicknoinfo_2.pdf" },
   plateRules: { title: "交通部｜牌照號碼選號及招標作業規定（2026 年修正）", url: "https://ws.thb.gov.tw/Download.ashx?icon=.pdf&n=5YWs6Lev55uj55CG5qmf6Zec6LuK6Lyb54mM54Wn6Jmf56K86YG46Jmf5Y%2BK5oub5qiZ5L2c5qWt6KaP5a6aLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDUwL3JlbGZpbGUvMTI0ODEvOTc3LzdkOWM3NmI3LTNhNjktNGM3MC04MzM3LWUzODI5MjcwZWYyMy5wZGY%3D" },
   plateAuction: { title: "監理服務網｜網路競標約定條款（PDF）", url: "https://www.mvdis.gov.tw/files/m3/plate/notice_2020.pdf" },
   plateCosts: { title: "行政院公報｜公路證照及監理規費收費辦法第三條附表、附件一（汽車選號費與招標底價）", url: "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032097/ch06/type1/gov50/num14/Eg.pdf" },

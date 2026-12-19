@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { carVersions, homeCars } from "@/data/site";
 import { DEFAULT_LOAN, LOAN_TERMS } from "@/data/constants";
@@ -54,6 +54,7 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
   standalone?: boolean;
   initialPrice?: string;
 }) {
+  const priceMode = useRef<HTMLButtonElement>(null);
   const [reverse, setReverse] = useState(false);
   const [priceInput, setPrice] = useState(initialPrice ?? "800000");
   const [selected, setSelected] = useState(initialPrice ?? "");
@@ -63,6 +64,19 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
   const [rate, setRate] = useState(String(DEFAULT_LOAN.annualRate));
   const [fee, setFee] = useState("");
   const [balloon, setBalloon] = useState("");
+
+  function applyExample(price: number) {
+    setReverse(false);
+    setSelected("");
+    setPrice(String(price));
+    setRatio(DEFAULT_LOAN.ratio);
+    setMonths(DEFAULT_LOAN.months);
+    setRate(String(DEFAULT_LOAN.annualRate));
+    setFee(String(DEFAULT_LOAN.fee));
+    setBalloon(String(DEFAULT_LOAN.balloon));
+    priceMode.current?.focus({ preventScroll: true });
+    priceMode.current?.scrollIntoView({ block: "start" });
+  }
 
   const terms = { months, annualRate: Number(rate), fee: Number(fee), balloon: Number(balloon) };
   const base = Number(reverse ? budget : priceInput);
@@ -92,8 +106,8 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
         <div className="grid min-w-0 content-center gap-4 p-4 sm:gap-5 sm:p-6">
           <div role="group" aria-label="試算方式" className="grid grid-cols-2 gap-1 rounded-xl bg-surface-muted p-1">
             {["車價算月付", "月付反推車價"].map((mode, index) => (
-              <button type="button" key={mode} aria-pressed={reverse === Boolean(index)}
-                className="min-h-11 cursor-pointer rounded-lg px-1 text-sm font-bold text-ink-muted hover:text-brand aria-pressed:bg-white aria-pressed:text-brand aria-pressed:shadow-sm"
+              <button type="button" key={mode} ref={index === 0 ? priceMode : undefined} aria-pressed={reverse === Boolean(index)}
+                className="min-h-11 scroll-mt-6 cursor-pointer rounded-lg px-1 text-sm font-bold text-ink-muted hover:text-brand aria-pressed:bg-white aria-pressed:text-brand aria-pressed:shadow-sm"
                 onClick={() => setReverse(Boolean(index))}>{mode}</button>
             ))}
           </div>
@@ -221,9 +235,52 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
           <p className="mt-3 text-xs leading-5 text-ink-muted">{reverse && "各期數依同一月付預算分別回推車價。"}採固定利率、本息平均攤還，依未取整數字計算總額，再四捨五入至元。實際條件以銀行核貸為準。</p>
         </section>}
         <OfferComparison price={error ? 0 : quote.price} ratio={ratio} terms={terms} standalone={standalone} />
+        {standalone && <LoanExamples onApply={applyExample} />}
       </div>
     </section>
   );
+}
+
+function LoanExamples({ onApply }: { onApply: (price: number) => void }) {
+  const { ratio, months, annualRate, fee, balloon } = DEFAULT_LOAN;
+  return <section id="loan-examples" className="scroll-mt-3 rounded-card border border-stroke bg-surface px-2 py-4 shadow-card min-[360px]:px-4 sm:p-6">
+    <h2 className="text-balance text-lg font-bold text-ink">車貸 50 萬、60 萬、80 萬，每月繳多少？</h2>
+    <p className="my-3 text-sm leading-6 text-ink-body">
+      假設頭期款 {100 - ratio}%、固定年利率 {annualRate}%、分 {months} 期本息平均攤還，手續費 {amount(fee)}、尾款 {amount(balloon)}。
+      套用範例後，可調整利率和期數重算。
+    </p>
+    <table aria-label="車貸本金與月付範例" className="w-full text-right text-xs tabular-nums sm:text-sm">
+      <thead className="bg-surface-muted text-ink-muted">
+        <tr>
+          <th scope="col" className="py-2 pl-1 text-left">貸款本金</th>
+          <th scope="col">月付金</th>
+          <th scope="col">總利息</th>
+          <th scope="col" className="w-12 min-[360px]:w-14"><span className="sr-only">帶入試算</span></th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-stroke">
+        {[500000, 600000, 800000].map((principal) => {
+          const price = Math.round(principal * 100 / ratio);
+          const example = calculateLoan({ ...DEFAULT_LOAN, price, downPayment: price - principal });
+          return <tr key={principal} className="text-ink-body">
+            <th scope="row" className="py-2 pl-1 text-left">
+              {principal / 10000} 萬
+              <span className="block text-xs font-normal text-ink-muted">車價 {price / 10000} 萬</span>
+            </th>
+            <td className="font-bold whitespace-nowrap text-ink">{amount(example.monthly)}</td>
+            <td className="whitespace-nowrap">{amount(example.interest)}</td>
+            <td>
+              <button type="button" onClick={() => onApply(price)} aria-label={`套用車貸 ${principal / 10000} 萬範例`}
+                className="min-h-11 min-w-11 cursor-pointer rounded-control border border-brand-stroke bg-brand-soft font-bold text-brand hover:border-brand">
+                套用
+              </button>
+            </td>
+          </tr>;
+        })}
+      </tbody>
+    </table>
+    <p className="mt-3 text-xs leading-5 text-ink-muted">月付金和總利息分別四捨五入至元。範例僅供試算，實際條件以銀行核貸為準。</p>
+  </section>;
 }
 
 function Line({ name, value }: { name: string; value: string }) {

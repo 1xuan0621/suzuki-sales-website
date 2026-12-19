@@ -21,7 +21,7 @@ export default function CarLoanCalculatorPage() {
           <p className="mb-2 text-xs font-bold tracking-wide text-brand">財務試算 · 適用台灣任一品牌車價</p>
           <h1 className="text-balance text-2xl font-black leading-snug text-ink sm:text-4xl">車貸試算與方案比較</h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-body sm:text-base">
-            用車價或月付預算試算，對照不同期數的總支出，<a href="#loan-offers" className="font-bold text-brand underline underline-offset-4">比較零利率與現金折扣</a>。
+            輸入車價算月付，或用每月預算反推車價。也可以先看<a href="#loan-examples" className="font-bold text-brand underline underline-offset-4">車貸月付範例</a>，再<a href="#loan-offers" className="font-bold text-brand underline underline-offset-4">比較零利率與現金折扣</a>。
           </p>
         </header>
 

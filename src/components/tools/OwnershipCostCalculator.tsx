@@ -1,76 +1,76 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ownershipCarPresets, taiwanTaxBrackets } from "@/data/tools";
+import { calculateOwnershipCost, DEFAULT_OWNERSHIP } from "@/lib/ownership-cost";
+
+type CarPreset = (typeof ownershipCarPresets)[number];
+const defaultPreset = ownershipCarPresets.find((item) => item.carId === "swift")!;
+
+export function CatalogOwnershipCostCalculator() {
+  const car = useSearchParams().get("car");
+  const initial = ownershipCarPresets.find((item) => item.carId === car) ?? defaultPreset;
+  return <OwnershipCostCalculator key={initial.carId} initial={initial} />;
+}
 
 function parseNonNegative(value: string, fallback = 0): number {
   const num = Number(value);
   return Number.isFinite(num) && num >= 0 ? num : fallback;
 }
 
-export default function OwnershipCostCalculator() {
-  const [selectedPreset, setSelectedPreset] = useState<string>("swift");
-  const [bracketId, setBracketId] = useState<string>("passenger-1200");
-  const [annualKm, setAnnualKm] = useState<string>("12000");
-  const [efficiency, setEfficiency] = useState<string>("24.5");
-  const [fuelPrice, setFuelPrice] = useState<string>("30");
-  const [electricPrice, setElectricPrice] = useState<string>("4.5");
-  const [annualInsurance, setAnnualInsurance] = useState<string>("25000");
-  const [annualMaintenance, setAnnualMaintenance] = useState<string>("12000");
-  const [monthlyParking, setMonthlyParking] = useState<string>("3000");
-  const [monthlyLoan, setMonthlyLoan] = useState<string>("0");
+export default function OwnershipCostCalculator({ initial = defaultPreset }: { initial?: CarPreset }) {
+  const [selectedPreset, setSelectedPreset] = useState<CarPreset | null>(initial);
+  const [bracketId, setBracketId] = useState(initial.bracketId);
+  const [efficiency, setEfficiency] = useState(String(initial.efficiency));
+  const [annualKm, setAnnualKm] = useState(String(DEFAULT_OWNERSHIP.annualKm));
+  const [fuelPrice, setFuelPrice] = useState(String(DEFAULT_OWNERSHIP.fuelPrice));
+  const [electricPrice, setElectricPrice] = useState(String(DEFAULT_OWNERSHIP.electricPrice));
+  const [annualInsurance, setAnnualInsurance] = useState(String(DEFAULT_OWNERSHIP.annualInsurance));
+  const [annualMaintenance, setAnnualMaintenance] = useState(String(DEFAULT_OWNERSHIP.annualMaintenance));
+  const [monthlyParking, setMonthlyParking] = useState(String(DEFAULT_OWNERSHIP.monthlyParking));
+  const [monthlyLoan, setMonthlyLoan] = useState(String(DEFAULT_OWNERSHIP.monthlyLoan));
 
   const bracket = taiwanTaxBrackets.find((item) => item.id === bracketId) ?? taiwanTaxBrackets[0];
   const isEv = bracket.energy === "ev";
 
-  function applyPreset(carId: string) {
-    const preset = ownershipCarPresets.find((item) => item.carId === carId);
-    if (!preset) return;
-    setSelectedPreset(carId);
+  function applyPreset(preset: CarPreset) {
+    setSelectedPreset(preset);
     setBracketId(preset.bracketId);
     setEfficiency(String(preset.efficiency));
   }
 
-  const result = useMemo(() => {
-    const km = parseNonNegative(annualKm);
-    const eff = Math.max(0.1, parseNonNegative(efficiency, 1));
-    const unitPrice = isEv ? parseNonNegative(electricPrice) : parseNonNegative(fuelPrice);
-    const annualEnergy = Math.round((km / eff) * unitPrice);
-    const annualTax = bracket.licenseTax + bracket.fuelFee;
-    const insurance = Math.round(parseNonNegative(annualInsurance));
-    const maintenance = Math.round(parseNonNegative(annualMaintenance));
-    const parking = Math.round(parseNonNegative(monthlyParking) * 12);
-    const loan = Math.round(parseNonNegative(monthlyLoan) * 12);
-
-    const annualTotal = annualTax + annualEnergy + insurance + maintenance + parking + loan;
-    const monthlyAverage = Math.round(annualTotal / 12);
-    const costPerKm = km > 0 ? Math.round((annualTotal / km) * 10) / 10 : 0;
-
-    const breakdown = [
-      { label: "牌照稅＋公路養管費", amount: annualTax, color: "bg-brand" },
-      { label: isEv ? "充電電費" : "汽油費", amount: annualEnergy, color: "bg-[#263e2f]" },
-      { label: "車險保費", amount: insurance, color: "bg-[#3d6b52]" },
-      { label: "保養與耗材", amount: maintenance, color: "bg-[#758a7c]" },
-      { label: "停車費", amount: parking, color: "bg-[#a38452]" },
-      ...(loan > 0 ? [{ label: "車貸支出", amount: loan, color: "bg-[#555555]" }] : []),
-    ];
-
-    return { annualTotal, monthlyAverage, costPerKm, annualTax, annualEnergy, breakdown };
-  }, [annualKm, efficiency, isEv, electricPrice, fuelPrice, bracket, annualInsurance, annualMaintenance, monthlyParking, monthlyLoan]);
+  const result = calculateOwnershipCost(bracket, Math.max(0.1, parseNonNegative(efficiency, 1)), {
+    annualKm: parseNonNegative(annualKm),
+    fuelPrice: parseNonNegative(fuelPrice),
+    electricPrice: parseNonNegative(electricPrice),
+    annualInsurance: parseNonNegative(annualInsurance),
+    annualMaintenance: parseNonNegative(annualMaintenance),
+    monthlyParking: parseNonNegative(monthlyParking),
+    monthlyLoan: parseNonNegative(monthlyLoan),
+  });
+  const breakdown = [
+    { label: "牌照稅＋公路養管費", amount: result.annualTax, color: "bg-brand" },
+    { label: isEv ? "充電電費" : "汽油費", amount: result.annualEnergy, color: "bg-[#263e2f]" },
+    { label: "車險保費", amount: result.insurance, color: "bg-[#3d6b52]" },
+    { label: "保養與耗材", amount: result.maintenance, color: "bg-[#758a7c]" },
+    { label: "停車費", amount: result.parking, color: "bg-[#a38452]" },
+    ...(result.loan > 0 ? [{ label: "車貸支出", amount: result.loan, color: "bg-[#555555]" }] : []),
+  ];
 
   return (
     <div className="mt-6 space-y-6">
       <div>
-        <p className="mb-2 text-xs font-bold text-ink-muted">快速套用 SUZUKI 車款官方排氣量與能源效率（也可自行修改下方數值）：</p>
+        <p className="mb-2 text-sm font-bold text-ink-body">選擇 SUZUKI 車款，帶入稅費級距與油耗或電耗</p>
         <div className="flex flex-wrap gap-2">
           {ownershipCarPresets.map((preset) => (
             <button
               key={preset.carId}
               type="button"
-              aria-pressed={selectedPreset === preset.carId}
-              onClick={() => applyPreset(preset.carId)}
+              aria-pressed={selectedPreset?.carId === preset.carId}
+              onClick={() => applyPreset(preset)}
               className={`min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                selectedPreset === preset.carId
+                selectedPreset?.carId === preset.carId
                   ? "border-brand bg-brand text-white"
                   : "border-stroke bg-surface text-ink-body hover:border-brand hover:text-brand"
               }`}
@@ -79,10 +79,13 @@ export default function OwnershipCostCalculator() {
             </button>
           ))}
         </div>
+        {selectedPreset?.carId === "e-vitara" && (
+          <p className="mt-2 text-sm text-ink-body">eVitara 以每度電行駛 {selectedPreset.efficiency} 公里為試算假設，可依實際用車情況調整。</p>
+        )}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-5 rounded-card border border-stroke bg-surface p-5 shadow-card sm:p-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-5 rounded-card border border-stroke bg-surface p-5 shadow-card sm:p-6">
           <div>
             <label htmlFor="tax-bracket" className="mb-1.5 block text-sm font-extrabold text-ink">
               排氣量／車種級距（台灣現行稅費）
@@ -91,7 +94,7 @@ export default function OwnershipCostCalculator() {
               id="tax-bracket"
               value={bracketId}
               onChange={(e) => {
-                setSelectedPreset("");
+                setSelectedPreset(null);
                 setBracketId(e.target.value);
               }}
               className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
@@ -127,7 +130,7 @@ export default function OwnershipCostCalculator() {
                 step={0.1}
                 value={efficiency}
                 onChange={(e) => {
-                  setSelectedPreset("");
+                  setSelectedPreset(null);
                   setEfficiency(e.target.value);
                 }}
                 className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
@@ -198,7 +201,7 @@ export default function OwnershipCostCalculator() {
 
         <aside aria-live="polite" className="flex flex-col justify-between rounded-card border border-stroke bg-surface p-6 shadow-card">
           <div className="text-center">
-            <p className="text-sm font-extrabold text-ink-body">平均每月養車花費</p>
+            <p className="text-sm font-extrabold text-ink-body">{selectedPreset && `${selectedPreset.label} · `}平均每月養車花費</p>
             <p className="mt-2 text-[40px] font-black leading-none tabular-nums text-brand">
               {result.monthlyAverage.toLocaleString()}
             </p>
@@ -227,7 +230,7 @@ export default function OwnershipCostCalculator() {
           <div className="mt-5 border-t border-stroke pt-4">
             <p className="mb-2 text-xs font-bold text-ink-muted">年度支出占比</p>
             <div className="flex h-3 w-full overflow-hidden rounded-full bg-surface-muted">
-              {result.breakdown.map((item) => {
+              {breakdown.map((item) => {
                 const pct = result.annualTotal > 0 ? (item.amount / result.annualTotal) * 100 : 0;
                 if (pct <= 0) return null;
                 return (
@@ -241,7 +244,7 @@ export default function OwnershipCostCalculator() {
               })}
             </div>
             <ul className="mt-3 space-y-1.5 text-xs text-ink-body">
-              {result.breakdown.map((item) => (
+              {breakdown.map((item) => (
                 <li key={item.label} className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2">
                     <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${item.color}`} />

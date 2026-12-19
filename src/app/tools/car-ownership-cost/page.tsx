@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import ContentShell, { ArticleSection } from "@/components/ContentShell";
-import OwnershipCostCalculator from "@/components/tools/OwnershipCostCalculator";
+import OwnershipCostCalculator, { CatalogOwnershipCostCalculator } from "@/components/tools/OwnershipCostCalculator";
 import ReferenceDetails from "@/components/ReferenceDetails";
 import SourceLinks from "@/components/SourceLinks";
 import { taiwanTaxBrackets, toolPages } from "@/data/tools";
@@ -24,7 +25,9 @@ export default function CarOwnershipCostPage() {
           </p>
         </header>
 
-        <OwnershipCostCalculator />
+        <Suspense fallback={<OwnershipCostCalculator />}>
+          <CatalogOwnershipCostCalculator />
+        </Suspense>
 
         <ArticleSection title="台灣常見排氣量與車種年度稅費對照表">
           <div className="overflow-x-auto">

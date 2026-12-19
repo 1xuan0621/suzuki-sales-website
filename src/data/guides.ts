@@ -1,5 +1,5 @@
 import type { ContentSourceId } from "./content-sources";
-import type { CarId } from "./site";
+import { dealer, type CarId } from "./site";
 import { jimnyHistoryGuide } from "./jimny-guides";
 import { jimnyModificationsGuide } from "./jimny-modifications";
 import { accidentInsuranceGuide } from "./insurance-guide";
@@ -80,7 +80,7 @@ export const firstCarGuide: Guide = {
   description: "第一次買車不用先背熟規格。鈺漣陪你從用車需求與預算開始，弄懂 Suzuki 試乘、購車菜單、訂金、貸款保險和交車當天要確認的事。",
   introduction: "第一次買車，先分開算交車前的自備款與每月養車費。試乘帶家人與常用行李；訂車時，把版本、配件、總價和交期寫進明細。",
   publishedAt: "2026-09-09",
-  updatedAt: "2026-11-01",
+  updatedAt: "2026-12-20",
   reviewedAt: guideReviewedAt,
   image: "/images/swift.jpg",
   sourceIds: ["consumer", "loan", "insurance", "registration", "service", "swift", "jimny", "eVitara"],
@@ -91,7 +91,7 @@ export const firstCarGuide: Guide = {
       paragraphs: [
         "先留好生活預備金，再把購車預算分成兩筆。"
       ],
-      link: { href: "/#loan-calculator", label: "用貸款試算抓每月支出" },
+      link: { href: "/tools/car-loan-calculator", label: "試算每月車貸，或用月付預算反推車價" },
       action: "分開算買車與養車",
       options: [
         {
@@ -1046,16 +1046,26 @@ export const licensePlateGuide: Guide = {
   slug: "license-plate",
   category: "process",
   audience: "選車牌與領牌",
-  title: "新車車牌怎麼選？選號費用、競標與領牌期限",
-  description: "順編、一般選號與競標差在哪？整理自用小型車選號費、英文與數字查詢、跨區領牌、委託代辦，以及付款前一定要確認的期限。",
-  introduction: "台灣自用小型車一般選號基本費為 2,000 元。網路選號從轉帳成功隔天算起，最晚要在第二個工作日收件截止前領牌。",
+  title: "新車領牌選號怎麼辦？車牌查詢、費用與領牌期限試算",
+  description: "車還沒到，可以先選號或標牌嗎？從監理服務網查可選車牌，比較自用小型車順編、選號與競標費用，再用轉帳日或決標日試算領牌期限，看看連假怎麼算。",
+  introduction: "台灣自用小型車一般選號基本費為 2,000 元。網路選號從轉帳成功隔天起算，最晚在第二個工作日收件截止前辦妥領牌。標到車牌則要按時繳款，並在決標次日起三個月內領牌。",
   publishedAt: "2026-09-20",
-  updatedAt: "2026-12-15",
-  reviewedAt: "2026-12-15",
-  sourceIds: ["platePortal", "plateBids", "plateRules", "plateCosts", "plateAuction", "plateCalendar", "platePeriod"],
+  updatedAt: "2026-12-20",
+  reviewedAt: "2026-12-20",
+  sourceIds: ["platePortal", "plateBids", "plateRules", "plateSelection", "plateCosts", "plateAuction", "plateCalendar", "platePeriod"],
   sourceNote: "適用台灣自用小型車新領牌。其他車種或換牌請向監理所站確認。費用與期限以當次系統及招標公告為準。",
   relatedSlugs: ["first-car", "trade-in"],
   sections: [
+    {
+      id: "before-arrival", step: "新車還沒到", title: "車還沒到，可以先選號或標牌嗎？",
+      action: "先查號，再確認領牌日",
+      paragraphs: ["可以先查號碼、看標售公告，但查詢和截圖都不能保留車牌。能不能先辦，要看車輛資料是否齊全、哪天能辦妥領牌。"],
+      points: [
+        { label: "一般選號", text: "要填車主資料及指定車輛的車身或引擎號碼。等發票、強制險與領牌文件都能趕上期限，再選號轉帳。" },
+        { label: "網路標牌", text: "出價前要登錄車主與競標車輛資料。還沒拿到車身號碼，先向招標所站確認能否登錄。交車時間未定時，建議等車商確認領牌日再出價。" },
+      ],
+      link: { href: "#timing", label: "試算哪天前要領牌" },
+    },
     {
       id: "find-number", step: "查可選車牌", title: "監理服務網怎麼查車牌尾數和英文字母？",
       action: "用進階查詢找喜歡的號碼",
@@ -1065,7 +1075,6 @@ export const licensePlateGuide: Guide = {
         { label: "想指定尾數或英文", text: "勾選「進階查詢」，用半形星號搭配數字或英文。例如 *88 找尾數 88，*88* 找含 88 的號碼，ABC* 找 ABC 開頭的車牌。" },
         { label: "想找的號碼沒出現", text: "換領牌地點，或改查「流標及逾期號牌查詢」。部分號牌須等公告後參加競標。" },
       ],
-      note: "先備選三至五組。查詢或截圖都無法保留號碼，請確認車輛、文件和保險到位再付款。",
     },
     {
       id: "options", step: "比較選號費", title: "順編、一般選號、競標各要多少錢？",
@@ -1086,7 +1095,7 @@ export const licensePlateGuide: Guide = {
       id: "timing", step: "試算領牌期限", title: "選號轉帳或競標得標後，最晚哪一天領牌？",
       paragraphs: [],
       action: "輸入轉帳日或決標日",
-      note: "逾期未辦妥領牌將失去號牌權利，已繳費用不退。請及早確認車輛和文件都能按時送件。",
+      note: "逾期未辦妥領牌，已繳的選號費或得標金不退。得標後若未按時繳款，從決標日起一年內不得參加號牌競標或選號。",
       link: { href: "/guides/first-car#paperwork", label: "先把付款、保險與領牌順序排好" },
     },
     {
@@ -1102,7 +1111,7 @@ export const licensePlateGuide: Guide = {
           facts: [
             {
               label: "核對項目",
-              text: "會員、自然人憑證、讀卡機與付款方式。"
+              text: "先加入監理服務網會員，備妥自然人憑證、晶片讀卡機與可在監理服務網轉帳的帳戶。"
             }
           ]
         },
@@ -1142,7 +1151,7 @@ export const licensePlateGuide: Guide = {
         },
         {
           label: "繳款日與領牌日",
-          text: "兩個期限分開記；車輛與文件趕得上嗎？"
+          text: "分開記下兩個期限，確認車輛和文件都來得及。"
         },
         {
           label: "完成紀錄",
@@ -1156,7 +1165,7 @@ export const licensePlateGuide: Guide = {
 
 export const guides = [firstCarGuide, tradeInGuide, licensePlateGuide, ...exposureGuides, suvSelectionGuide, powertrainGuide, jimnyHistoryGuide, jimnyModificationsGuide, maintenanceGuide, ...insuranceBuyingGuides, accidentInsuranceGuide, roadsideEmergenciesGuide];
 export function getGuide(slug: string) { return guides.find((guide) => guide.slug === slug); }
-export function guideTitle(guide: Guide) { return `${guide.title}｜張鈺漣購車指南`; }
+export function guideTitle(guide: Guide) { return `${guide.title}｜${dealer.fullName}購車指南`; }
 
 // Keep published URLs useful; trade-in is restored as its own canonical article.
 export const guideRedirects = [
