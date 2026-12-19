@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { guideRedirects } from "./src/data/guides";
 
 const nextConfig: NextConfig = {
+  agentRules: false,
   poweredByHeader: false,
   redirects: () => guideRedirects,
   images: {
