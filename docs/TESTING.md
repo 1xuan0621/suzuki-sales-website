@@ -16,7 +16,7 @@
 
 | 實際修改 | 最小驗證 |
 |---|---|
-| 維運文件、註解 | `git diff --check` |
+| 維運文件、註解 | 核對改動內容與連結，執行 `git diff --check` |
 | 純文案、FAQ 答案、圖片、來源或一般內鏈 | 核對改動處；涉及版面或連結時，只看受影響頁面／操作；不跑自動回歸或完整建置 |
 | 車價、版本價格、搜尋 Offer 價格關聯 | `npm test -- prices` |
 | 優惠期間、優惠是否有效的判定 | `npm test -- promotions` |
@@ -54,11 +54,11 @@ npm run test:browser -- --list
 |---|---|---|
 | `prices` | `tests/prices.test.ts` | 車款起價、版本價格與搜尋 Offer 不一致 |
 | `promotions` | `tests/promotions.test.mjs` | 台灣時間活動提早開始或到期仍顯示；含起點及排他終點 |
-| `http` | `tests/browser/http.spec.ts` | 公開頁面失效、缺少正文標題、canonical 指錯、意外 noindex、sitemap 漏頁 |
-| `contact` | `tests/browser/contact.spec.ts`，桌面／手機 | 車頁 LINE／電話入口錯誤；返回諮詢遺失草稿或未帶入車款 |
+| `http` | `tests/browser/http.spec.ts` | 頁面失效、缺少 H1、意外 noindex、語系或 canonical 錯誤、頁面與 sitemap 的 hreflang 或網址不符 |
+| `contact` | `tests/browser/contact.spec.ts`，桌面／手機 | 車頁 LINE／電話入口錯誤，返回諮詢或切換語言時遺失草稿、焦點或選定車款 |
 | `loan` | `tests/browser/loan.spec.ts`，桌面／手機 | 代表月付金額錯誤、利率／期數更新無效、負車價造成錯誤試算 |
 
-HTTP 按現有公開路由清單請求頁面，不啟動 Chromium；UI 僅保留 SWIFT 諮詢與貸款兩條代表動線。價格測試只核對站內一致性，不代替人工查核台灣 Suzuki 官方售價。
+HTTP 按現有公開路由清單請求頁面，不啟動 Chromium；UI 檢查涵蓋 Swift／Carry 跨四語諮詢，以及中文首頁的貸款試算。價格測試只核對站內一致性，不代替人工查核台灣 Suzuki 官方售價。
 
 ## 先前刪除與縮減
 
@@ -79,7 +79,7 @@ HTTP 按現有公開路由清單請求頁面，不啟動 Chromium；UI 僅保留
 
 ## 隔離與驗證邊界
 
-Playwright 仍在 3101 埠啟動隔離的正式版本，清空 Blob、Discord、Sheets 及 GA4 設定；UI 測試攔截 `/api/notify`，不送出真實諮詢。保留失敗 trace，不產生例行截圖，報告維持忽略。
+[Playwright 設定](../playwright.config.ts)在本機啟動隔離的正式建置，清空 Blob、Discord、Sheets 及 GA4 設定；UI 測試攔截 `/api/notify`，不送出真實諮詢。保留失敗 trace，不產生例行截圖，報告維持忽略。
 
 諮詢動線測試不代表後端收件／通知已驗證，本機檢查也不證明正式部署成功。
 
