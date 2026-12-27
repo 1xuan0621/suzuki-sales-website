@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { JimnyAccessoryId } from "./configuration";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { mergeParts } from "../car3d/mergeParts";
 
 type Point = [number, number];
 type Position = [number, number, number];
@@ -598,7 +598,7 @@ function batchParts(source: THREE.Group, name: string) {
     if (!(object instanceof THREE.Mesh)) return;
     const mesh = object as Part;
     sourceGeometries.add(mesh.geometry);
-    const geometry = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+    const geometry = new THREE.BufferGeometry().copy(mesh.geometry);
     geometry.applyMatrix4(mesh.matrixWorld);
     const batch = batches.get(mesh.material);
     if (batch) batch.push(geometry);
@@ -607,7 +607,7 @@ function batchParts(source: THREE.Group, name: string) {
 
   const model = new THREE.Group();
   for (const [material, geometries] of batches) {
-    const geometry = mergeGeometries(geometries);
+    const geometry = mergeParts(geometries);
     for (const g of geometries) g.dispose();
     const mesh = part(model, geometry, material);
     mesh.name = material.name;

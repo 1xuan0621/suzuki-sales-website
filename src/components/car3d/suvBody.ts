@@ -89,16 +89,24 @@ function panel(
   if (boundary[0].equals(boundary[boundary.length - 1])) boundary.pop();
   const tris = THREE.ShapeUtils.triangulateShape(boundary, []);
   const positions: number[] = [],
-    normals: number[] = [];
+    normals: number[] = [],
+    indices: number[] = [];
   const expected = new THREE.Vector3(...facing);
+  const vertexIds = new Map<THREE.Vector2, number>();
+  const origin = new THREE.Vector3(), du = new THREE.Vector3(), dv = new THREE.Vector3();
   function vertex(p: THREE.Vector2) {
-    const pt = new THREE.Vector3(...map(p.x, p.y));
-    const du = new THREE.Vector3(...map(p.x + 0.0001, p.y)).sub(pt);
-    const dv = new THREE.Vector3(...map(p.x, p.y + 0.0001)).sub(pt);
+    const cached = vertexIds.get(p);
+    if (cached !== undefined) return cached;
+    const index = positions.length / 3;
+    vertexIds.set(p, index);
+    origin.set(...map(p.x, p.y));
+    du.set(...map(p.x + 0.0001, p.y)).sub(origin);
+    dv.set(...map(p.x, p.y + 0.0001)).sub(origin);
     const n = du.cross(dv).normalize();
     if (n.dot(expected) < 0) n.negate();
-    positions.push(...pt.toArray());
-    normals.push(...n.toArray());
+    positions.push(origin.x, origin.y, origin.z);
+    normals.push(n.x, n.y, n.z);
+    return index;
   }
   function triangle(a: THREE.Vector2, b: THREE.Vector2, c: THREE.Vector2, depth: number) {
     if (depth < 3 && Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)) > 0.11) {
@@ -111,22 +119,18 @@ function panel(
       triangle(ab, bc, ca, depth + 1);
       return;
     }
-    const va = new THREE.Vector3(...map(a.x, a.y));
-    const vb = new THREE.Vector3(...map(b.x, b.y)).sub(va);
-    const vc = new THREE.Vector3(...map(c.x, c.y)).sub(va);
-    vertex(a);
-    if (vb.cross(vc).dot(expected) > 0) {
-      vertex(b);
-      vertex(c);
-    } else {
-      vertex(c);
-      vertex(b);
-    }
+    const ia = vertex(a), ib = vertex(b), ic = vertex(c);
+    origin.fromArray(positions, ia * 3);
+    du.fromArray(positions, ib * 3).sub(origin);
+    dv.fromArray(positions, ic * 3).sub(origin);
+    if (du.cross(dv).dot(expected) > 0) indices.push(ia, ib, ic);
+    else indices.push(ia, ic, ib);
   }
   for (const [a, b, c] of tris) triangle(boundary[a], boundary[b], boundary[c], 0);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
+  geo.setIndex(indices);
   part(group, geo, mat);
 }
 

@@ -327,24 +327,24 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
   const frameUp = new THREE.Vector3();
   const frameOffset = new THREE.Vector3();
   const framingPoints: THREE.Vector3[] = [];
-  const sectionBounds = new WeakMap<THREE.Mesh, THREE.Box3[]>();
+  const sectionBounds = new WeakMap<THREE.BufferGeometry, THREE.Box3[]>();
   const point = new THREE.Vector3();
 
-  function silhouetteSections(mesh: THREE.Mesh, box: THREE.Box3) {
-    const cached = sectionBounds.get(mesh);
-    // Jimny's sprung body and suspension move with the lift kit.
-    if (cached && carId !== "jimny") return cached;
+  function silhouetteSections(geometry: THREE.BufferGeometry) {
+    const cached = sectionBounds.get(geometry);
+    if (cached) return cached;
+    const box = geometry.boundingBox!;
     // Separate the hood, cabin and bumpers even when their paint shares one draw call.
     const count = Math.max(1, Math.ceil((box.max.z - box.min.z) / 0.36));
     const sections = Array.from({ length: count }, () => new THREE.Box3());
-    const positions = mesh.geometry.getAttribute("position");
+    const positions = geometry.getAttribute("position");
     for (let i = 0; i < positions.count; i++) {
-      point.fromBufferAttribute(positions, i).applyMatrix4(mesh.matrixWorld);
+      point.fromBufferAttribute(positions, i);
       const index = Math.min(count - 1, Math.max(0, Math.floor((point.z - box.min.z) / 0.36)));
       sections[index].expandByPoint(point);
     }
     const occupied = sections.filter(section => !section.isEmpty());
-    sectionBounds.set(mesh, occupied);
+    sectionBounds.set(geometry, occupied);
     return occupied;
   }
 
@@ -364,10 +364,13 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
       partBounds.copy(part.geometry.boundingBox!).applyMatrix4(part.matrixWorld);
       bounds.union(partBounds);
-      for (const box of silhouetteSections(part, partBounds)) {
+      // Transform the cached corners, including Jimny's moving body and suspension.
+      for (const box of silhouetteSections(part.geometry)) {
         for (const x of [box.min.x, box.max.x]) {
           for (const y of [box.min.y, box.max.y]) {
-            for (const z of [box.min.z, box.max.z]) framingPoints.push(new THREE.Vector3(x, y, z));
+            for (const z of [box.min.z, box.max.z]) {
+              framingPoints.push(new THREE.Vector3(x, y, z).applyMatrix4(part.matrixWorld));
+            }
           }
         }
       }
@@ -561,7 +564,9 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     scene.add(sun, rim, hemi);
 
     handle = options.createModel();
-    handle.configure(configuredPaint, configuredParts);
+    // Shared links may include a charging stand or a rack. Only the stock car
+    // defines the contact shadow, just as when these options are added later.
+    handle.configure(configuredPaint, new Set());
     scene.add(handle.model);
 
     fitVisibleModel();
@@ -570,6 +575,10 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     const shadow = contactShadow(size, target, contacts);
     shadow.position.set(target.x, groundY - 0.003, target.z);
     scene.add(shadow);
+    if (configuredParts.size) {
+      handle.configure(configuredPaint, configuredParts);
+      fitVisibleModel();
+    }
     if (carId !== "jimny") {
       handle.model.traverse((part) => {
         if (!(part instanceof THREE.Mesh)) return;

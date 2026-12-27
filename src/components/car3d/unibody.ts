@@ -104,11 +104,17 @@ export function panel(
   for (const [a, b, c] of triangles) {
     const p = boundary[a], q = boundary[b], r = boundary[c];
     const divisions = Math.max(1, Math.min(36, Math.ceil(Math.max(p.distanceTo(q), q.distanceTo(r), r.distanceTo(p)) / spacing)));
-    const sample = (i: number, j: number) =>
-      vertex(
+    // Adjacent faces in this triangle share grid points. Only do the coordinate
+    // lookup once per point, retaining the panel-wide map at shared boundaries.
+    const samples = new Int32Array((divisions + 1) ** 2).fill(-1);
+    function sample(i: number, j: number) {
+      const at = j * (divisions + 1) + i;
+      if (samples[at] < 0) samples[at] = vertex(
         p.x + (q.x - p.x) * i / divisions + (r.x - p.x) * j / divisions,
         p.y + (q.y - p.y) * i / divisions + (r.y - p.y) * j / divisions,
       );
+      return samples[at];
+    }
     for (let row = 0; row < divisions; row++) {
       for (let col = 0; col < divisions - row; col++) {
         const left = sample(col, row), right = sample(col + 1, row), top = sample(col, row + 1);

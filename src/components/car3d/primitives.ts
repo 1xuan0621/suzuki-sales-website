@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { mergeParts } from "./mergeParts";
 
 export type Point = [number, number];
 export type Position = [number, number, number];
@@ -324,7 +324,7 @@ export function batchParts(source: THREE.Group, name: string) {
     const mat = obj.material as THREE.Material;
     const raw = obj.geometry;
     toDispose.add(raw);
-    const cloned = raw.index ? raw.toNonIndexed() : raw.clone();
+    const cloned = new THREE.BufferGeometry().copy(raw);
     cloned.applyMatrix4(obj.matrixWorld);
     // Normalize optional attributes so mergeGeometries never fails
     if (cloned.getAttribute("uv") && !("map" in mat && (mat as THREE.MeshStandardMaterial).map)) {
@@ -356,7 +356,7 @@ export function batchParts(source: THREE.Group, name: string) {
         }
       }
     }
-    const merged = mergeGeometries(geos, false);
+    const merged = mergeParts(geos);
     for (const g of geos) g.dispose();
     if (merged) {
       const mesh = new THREE.Mesh(merged, mat);
@@ -778,10 +778,11 @@ export function addRoofBox(parent: THREE.Group, m: BaseFinishes, roofY: number, 
     box(parent, m.silver, [railHalfX * 2 + 0.08, 0.024, 0.054], [0, roofY + 0.042, zCenter + dz], 0.008);
     for (const s of [-1, 1]) {
       box(parent, m.trim, [0.05, 0.058, 0.068], [s * railHalfX, roofY + 0.018, zCenter + dz], 0.01);
+      // The curved base of the box sits above the bars. Clamp it at four points.
+      box(parent, m.black, [0.126, 0.056, 0.085], [s * 0.205, roofY + 0.064, zCenter + dz], 0.009);
     }
   }
-  // Aerodynamic lofted gloss-black roof cargo box!
-  const boxGeo = loftShell([
+  const shell: LoftStation[] = [
     {
       z: zCenter - 0.86,
       profile: [
@@ -832,11 +833,12 @@ export function addRoofBox(parent: THREE.Group, m: BaseFinishes, roofY: number, 
         [0, roofY + 0.18],
       ],
     },
-  ]);
-  part(parent, boxGeo, m.glossBlack);
-  // Subtle silver trim streak along lower lip of roof box
+  ];
+  part(parent, loftShell(shell), m.glossBlack);
+  // Follow the tapered lower edge, including the narrower front of the box.
   for (const s of [-1, 1]) {
-    box(parent, m.silver, [0.015, 0.022, 1.24], [s * 0.37, roofY + 0.11, zCenter - 0.05], 0.005);
+    const lip = ({ z, profile }: LoftStation): Position => [s * profile[1][0], profile[1][1], z];
+    for (let i = 1; i < shell.length; i++) rod(parent, m.silver, lip(shell[i - 1]), lip(shell[i]), 0.006);
   }
 }
 
