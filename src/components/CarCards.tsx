@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { homeCars, type CarId } from "@/data/site";
-import { carVersions } from "@/data/content";
+import { carVersions, homeCars, type CarId } from "@/data/site";
 import { showroomLinks } from "@/data/car-catalog";
 import { englishCars } from "@/data/english";
 import type { SiteLocale } from "@/data/locales";
@@ -43,7 +42,7 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
   if (compact) {
     return <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
       {homeCars.map(car => <article key={car.id} data-car-id={car.id} className="flex min-w-0 flex-col rounded-card border border-stroke bg-surface shadow-card transition-[box-shadow,border-color,transform] hover:-translate-y-0.5 hover:border-brand-stroke hover:shadow-card-hover">
-        <Link href={`${prefix}/cars/${car.id}`} aria-label={t("Explore {model}", { model: car.cardName })} className="group flex flex-1 flex-col overflow-hidden rounded-card text-left text-ink no-underline">
+        <Link prefetch={false} href={`${prefix}/cars/${car.id}`} aria-label={t("Explore {model}", { model: car.cardName })} className="group flex flex-1 flex-col overflow-hidden rounded-card text-left text-ink no-underline">
           <HomeCarIllustration carId={car.id} />
           <div className="flex min-w-0 flex-1 flex-col p-3 sm:p-4">
             <h3 className="text-lg font-bold leading-6 text-ink sm:text-2xl sm:leading-8">{car.cardName}</h3>
@@ -62,11 +61,11 @@ export default function CarCards({ compact = false, locale = "zh-TW" }: { compac
   return <div className={styles.catalog}>
     {homeCars.map((car, index) => <article key={car.id} id={car.id} data-car-id={car.id} className={styles.card}>
       <Image src={carPosters[car.id]} alt={`SUZUKI ${car.cardName}`}
-        loading={index === 0 ? "eager" : "lazy"}
+        loading={index < 2 ? "eager" : "lazy"}
         sizes="(min-width: 1180px) 354px, (min-width: 1024px) 31vw, (min-width: 360px) 46vw, 90vw" className={styles.photo} />
       <div className={styles.footer}>
         <div>
-          <h2 className={styles.name}><Link href={`${prefix}/cars/${car.id}`} aria-label={chinese ? `查看 ${car.cardName} 完整介紹` : t("Explore {model}", { model: car.cardName })}><span>{car.cardName}</span><span aria-hidden="true" className={styles.arrow}>→</span></Link></h2>
+          <h2 className={styles.name}><Link prefetch={false} href={`${prefix}/cars/${car.id}`} aria-label={chinese ? `查看 ${car.cardName} 完整介紹` : t("Explore {model}", { model: car.cardName })}><span>{car.cardName}</span><span aria-hidden="true" className={styles.arrow}>→</span></Link></h2>
           <p className={styles.price}><span className="sr-only">{chinese ? "建議售價 " : t("Suggested price from") + " "}</span>
             {chinese ? car.price : `NT$ ${Math.min(...carVersions(car.id).map(v => v.priceTwd)).toLocaleString("en-US")}`}
           </p>

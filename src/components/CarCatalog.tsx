@@ -25,9 +25,9 @@ function ChinesePrices() {
         </ul>
       </details>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] sm:gap-x-6 sm:text-sm">
-        <Link className={catalogLink} href="/promotions">當月優惠</Link>
-        <Link className={catalogLink} href="/tools/car-loan-calculator">車貸試算</Link>
-        <Link className={catalogLink} href="/tools/car-ownership-cost">養車成本試算</Link>
+        <Link className={catalogLink} prefetch={false} href="/promotions">當月優惠</Link>
+        <Link className={catalogLink} prefetch={false} href="/tools/car-loan-calculator">車貸試算</Link>
+        <Link className={catalogLink} prefetch={false} href="/tools/car-ownership-cost">養車成本試算</Link>
       </div>
     </div>
   </CatalogPriceTable>;

@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContentShell from "@/components/ContentShell";
-import { homeCars } from "@/data/site";
+import { dealer, homeCars } from "@/data/site";
 import { siteUrl } from "@/data/content";
 import { breadcrumbSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
 import { getDeliveryImageIds } from "@/lib/delivery-images";
 
-const title = "SUZUKI 台北交車實拍紀錄｜北投所交車照片牆｜張鈺漣";
-const description = "SUZUKI 凱騰鈴木北投所汽車顧問張鈺漣的真實交車紀錄實拍照片牆，包含台北與外縣市車主的交車紀念時刻。";
+const title = `SUZUKI 台北交車實拍紀錄｜北投所交車照片牆｜${dealer.fullName}`;
+const description = `SUZUKI 凱騰鈴木北投所汽車顧問${dealer.fullName}的真實交車紀錄實拍照片牆，包含台北與外縣市車主的交車紀念時刻。`;
 
 export const metadata = pageMetadata("/deliveries", title, description);
 
@@ -47,7 +47,7 @@ export default function DeliveriesPage() {
               <div className="relative aspect-[4/3] bg-surface-muted">
                 <Image
                   src={`/images/delivery-${n}.jpg`}
-                  alt={`SUZUKI 台北北投實車交車紀念照（編號 ${n}）｜汽車顧問張鈺漣`}
+                  alt={`SUZUKI 台北北投實車交車紀念照（編號 ${n}）｜汽車顧問${dealer.fullName}`}
                   fill
                   sizes="(min-width: 1024px) 310px, (min-width: 640px) 46vw, 92vw"
                   priority={index < 3}

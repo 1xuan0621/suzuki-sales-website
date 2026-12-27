@@ -7,8 +7,10 @@ import { cars as allCars, dealer } from "@/data/site";
 import type { SiteLocale } from "@/data/locales";
 import { useTranslate } from "./MessagesProvider";
 import ContactIcon from "./ContactIcon";
-import CarComparisonModal from "./CarComparisonModal";
+import dynamic from "next/dynamic";
 import { comparisonLabels } from "@/data/comparison-labels";
+
+const CarComparisonModal = dynamic(() => import("./CarComparisonModal"));
 
 const historyKey = "suzukiCarComparison";
 function hasComparisonEntry() {

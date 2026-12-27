@@ -20,4 +20,12 @@ test("loan calculator updates payments and rejects negative prices", async ({ pa
   await price.fill("-800000");
   await expect(price).toHaveValue("0");
   await expect(calculator.getByText("0 元", { exact: true })).toHaveCount(2);
+
+  // A monthly payment belongs to the quoted trim, not every version of a model.
+  await calculator.locator("#loan-car").selectOption("1230000");
+  await calculator.getByRole("button", { name: /帶入月付.*ALLGRIP-e/ }).click();
+  const loan = page.getByLabel(/每月車貸/);
+  await expect(loan).toHaveValue("13086");
+  await page.getByRole("button", { name: "eVitara 2WD", exact: true }).click();
+  await expect(loan).toHaveValue("0");
 });

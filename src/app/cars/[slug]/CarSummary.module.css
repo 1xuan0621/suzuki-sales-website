@@ -4,7 +4,7 @@
     "intro"
     "gallery"
     "purchase";
-  gap: 1.25rem;
+  gap: 1rem;
 }
 
 .intro { grid-area: intro; }
@@ -30,6 +30,6 @@
 
   .gallery {
     display: flex;
-    align-self: stretch;
+    align-self: center;
   }
 }

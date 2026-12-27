@@ -1,58 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import Car3DViewer from "@/components/jimny3d/JimnyViewer";
-import type { Car3DEnvironmentId } from "@/components/car3d/configurations";
-import { homeCars, type CarId } from "@/data/site";
+import Car3DViewer, { useSceneSession } from "@/components/jimny3d/JimnyViewer";
+import { carVersions, homeCars, type CarId } from "@/data/site";
 
 export default function Showroom3DToolClient() {
   const searchParams = useSearchParams();
-  const requestedCar = searchParams.get("car");
-  const initialCar = homeCars.find((c) => c.id === requestedCar)?.id ?? "jimny";
-  const initialColor = searchParams.get("color") || undefined;
-  const initialParts = searchParams.get("parts")
-    ? searchParams.get("parts")!.split(",").map((s) => s.trim()).filter(Boolean)
-    : undefined;
-  const rawEnv = searchParams.get("env");
-  const initialEnv: Car3DEnvironmentId | undefined = rawEnv === "urban" || rawEnv === "studio" ? rawEnv : undefined;
-
-  const [selectedId, setSelectedId] = useState<CarId>(initialCar);
-  const [hasSwitched, setHasSwitched] = useState(false);
-  const selectedCar = homeCars.find((c) => c.id === selectedId) ?? homeCars[0];
+  const session = useSceneSession();
+  const [selectedId, setSelectedId] = useState<CarId>(() =>
+    homeCars.find((c) => c.id === searchParams.get("car"))?.id ?? "jimny");
+  const selectedCar = homeCars.find((c) => c.id === selectedId)!;
+  // Remember each car's appearance while comparing, without persisting it off this page.
+  const saved = useRef(new Map<CarId, URLSearchParams>());
+  const [initial, setInitial] = useState(() => new URLSearchParams(searchParams));
+  const env = initial.get("env");
 
   function selectCar(id: CarId) {
     if (id === selectedId) return;
+    const current = new URLSearchParams(window.location.search);
+    saved.current.set(selectedId, current);
+    const next = new URLSearchParams(saved.current.get(id));
+    if (current.get("env") === "studio") next.set("env", "studio");
+    else next.delete("env");
+    setInitial(next);
     setSelectedId(id);
-    setHasSwitched(true);
   }
 
   return (
-    <div className="mt-6">
-      <div role="tablist" aria-label="選擇 3D 賞車車款" className="flex flex-wrap gap-2">
-        {homeCars.map((car) => {
-          const active = car.id === selectedCar.id;
-          return (
-            <button
-              key={car.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => selectCar(car.id)}
-              className={`min-h-11 cursor-pointer rounded-control border px-4 py-2 text-sm font-bold transition-colors ${
-                active
-                  ? "border-brand bg-brand text-white"
-                  : "border-stroke bg-surface text-ink-body hover:border-brand hover:text-brand"
-              }`}
-            >
-              {car.name} <span className="ml-1 text-xs font-normal opacity-85">{car.price}</span>
-            </button>
-          );
-        })}
+    <div className="mt-3">
+      <div role="group" aria-label="選擇 3D 賞車車款" className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2">
+        {homeCars.map((car) => (
+          <button
+            key={car.id}
+            type="button"
+            aria-pressed={car.id === selectedId}
+            onClick={() => selectCar(car.id)}
+            className="min-h-11 cursor-pointer rounded-control border border-stroke-strong bg-surface px-1 py-1 text-sm font-bold leading-tight text-ink-body transition-colors hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white lg:py-2"
+          >
+            {car.name}<span className="block text-xs font-normal lg:ml-1.5 lg:inline">{car.price}</span>
+          </button>
+        ))}
       </div>
 
       <Car3DViewer
+        session={session}
         key={selectedCar.id}
         carId={selectedCar.id}
         carName={selectedCar.name}
@@ -61,23 +54,27 @@ export default function Showroom3DToolClient() {
         enableShare
         syncUrl
         sharePath="/tools/3d-showroom"
-        initialPaintName={hasSwitched ? undefined : initialColor}
-        initialParts={hasSwitched ? undefined : initialParts}
-        initialEnvironment={hasSwitched ? undefined : initialEnv}
+        initialPaintName={initial.get("color") ?? undefined}
+        initialParts={initial.get("parts")?.split(",").map(id => id.trim())}
+        initialEnvironment={env === "studio" ? env : undefined}
         hideTitle
       />
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold text-brand">
-        <Link href={`/cars/${selectedCar.id}`} className="underline underline-offset-4 hover:text-brand-hover">
-          查看 SUZUKI {selectedCar.name} 完整規格與價格 →
-        </Link>
-        <Link href="/tools/parking-check" className="underline underline-offset-4 hover:text-brand-hover">
-          檢測 {selectedCar.name} 機械車位尺寸 →
-        </Link>
-        <Link href="/tools/car-ownership-cost" className="underline underline-offset-4 hover:text-brand-hover">
-          試算 {selectedCar.name} 每年稅費與養車費 →
-        </Link>
-      </div>
+      <nav aria-label={`${selectedCar.name} 購車資訊`} className="mt-4 flex flex-wrap items-center gap-x-5 text-sm font-bold text-brand">
+        {[
+          [`/cars/${selectedId}`, `${selectedCar.name} 規格與價格`],
+          [`/tools/parking-check?car=${selectedId}`, "車位檢測"],
+          ...carVersions(selectedId).flatMap(({ name, priceTwd }) => {
+            const version = selectedId === "e-vitara" ? name : "";
+            return [
+              [`/tools/car-loan-calculator?price=${priceTwd}`, `${version} 車貸試算`],
+              [`/tools/car-ownership-cost?car=${selectedId}${version ? `&version=${version}` : ""}`, `${version} 養車費試算`],
+            ];
+          }),
+          [`/?car=${selectedId}#contact`, `詢問 ${selectedCar.name}`],
+        ].map(([href, label]) => <Link key={href} href={href} prefetch={false}
+          className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-brand-hover">{label} →</Link>)}
+      </nav>
     </div>
   );
 }

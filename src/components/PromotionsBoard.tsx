@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { homeCars } from "@/data/site";
+import { dealer, homeCars } from "@/data/site";
 import { isPromotionActive } from "@/data/promotions";
 
 export default function PromotionsBoard() {
@@ -32,29 +32,23 @@ export default function PromotionsBoard() {
   }, []);
 
   // Do not prerender time-sensitive offers into a potentially stale static page.
-  if (now === null) {
-    return (
-      <div className="mt-6 rounded-card border border-stroke bg-surface-muted p-6 text-sm text-ink-muted">
-        正在核對台灣時間當期官方購車方案…
-      </div>
-    );
-  }
-
   return (
     <div className="mt-6 grid gap-4 sm:grid-cols-2">
       {homeCars.map((car) => {
         const promo = car.detail.promotion;
-        const active = promo ? isPromotionActive(promo, now) : false;
+        const active = promo && now !== null && isPromotionActive(promo, now);
 
         return (
-          <article key={car.id} className="flex flex-col rounded-card border border-stroke bg-surface p-5 shadow-card">
+          <article key={car.id} data-car-id={car.id} className="flex flex-col rounded-card border border-stroke bg-surface p-5 shadow-card">
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-xl font-extrabold text-ink">SUZUKI {car.name}</h2>
               <span className="text-base font-black text-brand">{car.price}</span>
             </div>
             <p className="mt-1 text-xs text-ink-muted">{car.subtitle} · {car.description}</p>
 
-            {active && promo ? (
+            {promo && now === null ? (
+              <div className="mt-4 min-h-40 flex-1 rounded-control bg-surface-muted p-4 text-sm text-ink-muted">正在確認當期優惠…</div>
+            ) : active && promo ? (
               <div className="mt-4 flex-1 rounded-control border border-brand-stroke bg-brand-soft p-4 text-sm leading-relaxed">
                 <p className="font-extrabold text-brand">{promo.title}</p>
                 <p className="mt-1 text-xs text-ink-muted">{promo.periodLabel}</p>
@@ -74,24 +68,25 @@ export default function PromotionsBoard() {
               </div>
             ) : (
               <div className="mt-4 flex-1 rounded-control border border-stroke bg-surface-muted p-4 text-sm leading-7 text-ink-muted">
-                目前無另行刊登當期專屬專案，最新購車方案與交期請參考{" "}
+                本頁目前沒有刊登此車款的當期優惠。可查看{" "}
                 <a
-                  href="https://www.taiwansuzuki.com.tw/news"
+                  href="https://www.taiwansuzuki.com.tw/news-list?cate=2"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-bold text-brand underline underline-offset-4 hover:text-brand-hover"
                 >
-                  Taiwan Suzuki 官方最新消息 ↗
+                  台灣 Suzuki 官方購車優惠 ↗
                 </a>
-                或透過 LINE 確認。
+                ，或<a href={`https://line.me/R/ti/p/~${dealer.line}`} target="_blank" rel="noopener noreferrer"
+                  className="font-bold text-brand underline underline-offset-4">用 LINE 詢問最新方案與交期</a>。
               </div>
             )}
 
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-stroke pt-3 text-xs font-bold text-brand">
-              <Link href={`/cars/${car.id}`} className="underline underline-offset-4 hover:text-brand-hover">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-stroke pt-2 text-sm font-bold text-brand">
+              <Link prefetch={false} href={`/cars/${car.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-brand-hover">
                 查看 {car.name} 規格與試乘 →
               </Link>
-              <Link href={`/tools/3d-showroom?car=${car.id}`} className="underline underline-offset-4 hover:text-brand-hover">
+              <Link prefetch={false} href={`/tools/3d-showroom?car=${car.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-brand-hover">
                 3D 線上選色 →
               </Link>
             </div>

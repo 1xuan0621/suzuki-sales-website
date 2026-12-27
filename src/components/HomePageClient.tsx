@@ -31,13 +31,13 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           {/* ═══════ HERO — 大頭照 + 資訊 ═══════ */}
           <section
             data-entry="hero"
-            className="relative px-11 pb-[50px] pt-[34px] text-white overflow-hidden lg:py-8 max-sm:px-[22px] max-sm:pb-6 max-sm:pt-5"
+            className="relative px-11 py-6 text-white overflow-hidden lg:py-8 max-sm:px-[22px] max-sm:py-4"
             style={{ background: "var(--hero-gradient)" }}
           >
             <div className="absolute w-[420px] h-[110px] -left-[120px] bottom-12 bg-white/[0.05] skew-x-[-24deg] pointer-events-none max-sm:hidden" />
             <div className="absolute w-[360px] h-[160px] -right-[100px] top-[88px] bg-white/[0.05] skew-x-[-24deg] pointer-events-none max-sm:hidden" />
 
-            <div className="relative z-10 flex items-center gap-10 lg:gap-7 xl:gap-9 max-md:flex-col max-md:text-center max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-4 max-sm:text-left">
+            <div className="relative z-10 flex items-center gap-10 lg:gap-7 xl:gap-9 max-md:gap-6 max-sm:grid max-sm:grid-cols-[84px_minmax(0,1fr)] max-sm:gap-x-4 max-sm:gap-y-2 max-sm:text-left">
               {/* 大頭照 */}
               <div className="flex-shrink-0">
                 <div className="w-[140px] h-[140px] lg:w-[132px] lg:h-[132px] max-sm:w-[84px] max-sm:h-[84px] rounded-full border-4 border-white/70 shadow-[0_8px_24px_rgba(0,0,0,0.18)] overflow-hidden bg-white/10">
@@ -63,7 +63,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 </div>
               </div>
 
-              <div className="min-w-0 flex-1 max-sm:contents lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-7 xl:gap-x-8 lg:gap-y-2">
+              <div className="min-w-0 flex-1 max-sm:contents lg:grid lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_auto] lg:gap-x-7 xl:gap-x-8 lg:gap-y-2">
                 <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:flex lg:flex-col lg:justify-between">
                   <h1
                     className="m-0 text-[clamp(44px,7vw,72px)] leading-none tracking-[0.06em] font-bold lg:text-[52px] xl:text-[58px] max-sm:text-4xl"
@@ -85,113 +85,84 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                   </p>
                 </div>
 
-                <div className="max-sm:contents lg:col-start-2 lg:row-start-2 lg:self-end lg:border-l lg:border-white/30 lg:pl-7 xl:pl-8">
+                <div className="max-sm:contents lg:col-start-2 lg:row-span-2 lg:self-center lg:border-l lg:border-white/30 lg:pl-7 xl:pl-8">
                   <p className="mt-3 max-w-[700px] text-balance text-[15px] font-medium leading-7 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.14)] lg:mt-0 lg:max-w-none lg:text-pretty lg:leading-[1.7] max-sm:hidden">{dealer.biography}</p>
                   <p className="mt-2 max-w-[650px] text-balance text-[15px] font-medium leading-7 text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.14)] lg:mt-1.5 lg:max-w-none lg:text-pretty lg:leading-[1.7] max-sm:hidden">{introduction}</p>
-                  <p className="hidden text-balance text-[15px] font-medium leading-7 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
+                  <p className="hidden text-balance text-sm font-medium leading-6 text-white max-sm:col-span-2 max-sm:block">{mobileIntroduction}</p>
                 </div>
 
-                {/* 社群按鈕 — 僅 logo 小圓 */}
-                <div className="mt-4 flex justify-end gap-2 md:mt-0 lg:col-start-2 lg:row-start-1 lg:self-start lg:justify-self-end max-md:justify-center max-sm:col-span-2 max-sm:mt-0 max-sm:justify-end">
-                  <a
-                    href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="grid h-11 w-11 place-items-center rounded-full bg-[#145DBF] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#0F4C9B] lg:h-9 lg:w-9 lg:text-[15px]"
-                    aria-label="Facebook 粉絲專頁"
-                  >
-                    f
-                  </a>
-                  <a
-                    href="https://www.threads.net/@lian____06"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="grid h-11 w-11 place-items-center rounded-full bg-[#000] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#222] lg:h-9 lg:w-9 lg:text-[15px]"
-                    aria-label="Threads"
-                  >
-                    @
-                  </a>
-                </div>
               </div>
             </div>
           </section>
 
-          {/* ═══════ 聯絡資訊 3 欄 ═══════ */}
-          <section aria-label="聯絡資訊" data-entry="hero" className="w-[calc(100%-88px)] mx-auto mt-[34px] lg:mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 max-sm:w-[calc(100%-28px)] max-sm:mt-5 max-sm:grid-cols-1 max-sm:gap-[14px]">
-            <article className="flex min-w-0 items-center gap-3 p-4 bg-surface border border-stroke rounded-card shadow-card border-l-5 border-l-brand">
-              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-brand text-white">
-                <ContactIcon type="phone" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-brand">
-                  {dealer.phone}
-                </h2>
-                <a
-                  href={phoneHref}
-                  className="mt-2 inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-brand rounded-control text-brand font-extrabold no-underline transition-colors hover:bg-brand hover:text-white text-sm"
-                >
-                  立即撥打
-                </a>
-              </div>
-            </article>
-
-            <article className="flex min-w-0 items-center gap-3 p-4 bg-surface border border-stroke rounded-card shadow-card border-l-5 border-l-line-badge">
-              <div aria-hidden="true" className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-line-badge text-white text-[11px] font-extrabold">
-                LINE
-              </div>
-              <div className="min-w-0 flex-1">
-                <h2 className="my-1 whitespace-nowrap text-[22px] font-semibold leading-7 text-line">
-                  {dealer.line}
-                </h2>
-                <a
-                  href={lineHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-line rounded-control text-line font-extrabold no-underline transition-colors hover:bg-line hover:text-white text-sm"
-                >
-                  加入好友
-                </a>
-              </div>
-            </article>
-
-            <article className="sm:col-span-2 lg:col-span-1 flex min-w-0 items-center gap-3 p-4 bg-surface border border-stroke rounded-card shadow-card border-l-5 border-l-brand">
-              <div className="flex-shrink-0 grid place-items-center w-11 h-11 rounded-full bg-brand text-white">
-                <ContactIcon type="location" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h2 className="my-1 text-lg font-semibold leading-6 text-brand">
-                  凱騰鈴木北投所
-                </h2>
-                <p className="m-0 text-[13px] leading-5 text-ink-muted">
-                  {dealer.location.split("｜")[1] || dealer.location}
-                </p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dealer.location.replace(/｜.*/, ""))}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 py-2 border border-brand rounded-control text-brand font-extrabold no-underline transition-colors hover:bg-brand hover:text-white text-sm"
-                >
-                  查看地圖
-                </a>
-                <Link href="/visit/beitou" className="inline-flex min-h-10 items-center whitespace-nowrap text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">交通與試乘</Link>
-                </div>
-              </div>
-            </article>
+          <section aria-label="聯絡資訊" data-entry="hero" className="mx-auto mt-3 grid w-[calc(100%-28px)] grid-cols-3 gap-2 sm:mt-5 sm:w-[calc(100%-88px)] sm:gap-4">
+            <a href={lineHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-1 whitespace-nowrap rounded-control max-[359px]:text-[13px] max-[359px]:[&_svg]:size-4 bg-line px-1 text-sm font-bold text-white hover:bg-line-hover sm:gap-2 sm:text-base">
+              <ContactIcon type="line" />LINE 諮詢<span className="hidden md:inline">{dealer.line}</span>
+            </a>
+            <a href={phoneHref} className="inline-flex min-h-12 items-center justify-center gap-1 whitespace-nowrap rounded-control max-[359px]:text-[13px] max-[359px]:[&_svg]:size-4 border border-stroke-strong bg-surface px-1 text-sm font-bold text-ink hover:border-brand sm:gap-2 sm:text-base">
+              <ContactIcon type="phone" /><span className="sm:hidden">電話諮詢</span><span className="hidden sm:inline">{dealer.phone}</span>
+            </a>
+            <Link prefetch={false} href="/visit/beitou" className="inline-flex min-h-12 items-center justify-center gap-1 whitespace-nowrap rounded-control max-[359px]:text-[13px] max-[359px]:[&_svg]:size-4 border border-stroke-strong bg-surface px-1 text-sm font-bold text-ink hover:border-brand sm:gap-2 sm:text-base">
+              <ContactIcon type="location" />北投試乘
+            </Link>
           </section>
 
-          <section id="cars" aria-labelledby="home-cars-heading" className="mx-auto mt-5 w-[calc(100%-28px)] scroll-mt-6 border-t border-stroke pt-6 sm:mt-[34px] sm:w-[calc(100%-88px)] sm:pt-[34px]">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <h2 id="home-cars-heading" className="text-[23px] font-bold text-ink sm:text-[28px]">找到適合你的 Suzuki</h2>
-              <Link href="/cars" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">車款總覽與比較 <span aria-hidden="true">→</span></Link>
+          <section id="cars" aria-labelledby="home-cars-heading" className="mx-auto mt-5 w-[calc(100%-28px)] scroll-mt-4 sm:mt-7 sm:w-[calc(100%-88px)]">
+            <div className="flex flex-wrap items-center justify-between gap-x-2">
+              <h2 id="home-cars-heading" className="text-xl font-bold text-ink sm:text-[28px]">找到適合你的 Suzuki</h2>
+              <Link prefetch={false} href="/cars" className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">車款比較 <span aria-hidden="true">→</span></Link>
             </div>
+            <nav aria-label="快速選車" className="mb-3 mt-1 grid grid-cols-4 divide-x divide-stroke overflow-hidden rounded-control border border-stroke bg-surface text-[13px] font-bold sm:my-4 sm:text-base">
+              {[
+                ["/cars#prices", "價格表"],
+                ["/tools/3d-showroom", "3D 賞車"],
+                ["/tools/parking-check", "車位檢測"],
+                ["#loan-calculator", "車貸試算"],
+              ].map(([href, label]) => <Link key={href} prefetch={false} href={href}
+                className="flex min-h-11 items-center justify-center text-ink-body hover:bg-brand-soft hover:text-brand focus-visible:-outline-offset-4">{label}</Link>)}
+            </nav>
             {carCards}
-            <div className="mt-3 flex justify-end">
-              <a href="#loan-calculator" className="inline-flex min-h-11 items-center text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">貸款試算 →</a>
+            <div className="mt-2 flex flex-wrap justify-between gap-x-3 text-sm font-bold text-brand">
+              <Link prefetch={false} href="/promotions" className="inline-flex min-h-11 items-center underline underline-offset-4">當月購車優惠 →</Link>
+              <Link prefetch={false} href="/tools/car-ownership-cost" className="inline-flex min-h-11 items-center underline underline-offset-4">每月養車費試算 →</Link>
             </div>
           </section>
 
-          <section aria-labelledby="jimny-topics-heading" className="mx-auto mt-5 grid w-[calc(100%-28px)] grid-cols-[min(32vw,8rem)_minmax(0,1fr)] items-center gap-3 rounded-card border border-brand-stroke bg-brand-soft p-3 shadow-card sm:mt-[34px] sm:w-[calc(100%-88px)] sm:p-4 md:grid-cols-[min(26%,17.5rem)_minmax(0,1fr)] md:gap-x-6 md:gap-y-3 lg:p-5">
+          <section aria-label="北投展示中心與社群" data-entry="hero" className="mx-auto mt-4 flex w-[calc(100%-28px)] flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-card border border-stroke bg-surface px-4 py-3 sm:w-[calc(100%-88px)] sm:px-6">
+            <div>
+              <h2 className="font-bold text-ink">凱騰鈴木北投所</h2>
+              <p className="text-sm leading-6 text-ink-body">{dealer.location.split("｜")[1] || dealer.location}</p>
+              <p className="text-sm leading-6 text-ink-body sm:hidden">{dealer.phone} ・ LINE {dealer.line}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 text-sm font-bold text-brand">
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dealer.location.replace("｜", " "))}`}
+                target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">查看地圖 ↗</a>
+              <Link prefetch={false} href="/visit/beitou" className="inline-flex min-h-11 items-center underline underline-offset-4">交通與試乘</Link>
+              <a href="#contact" className="inline-flex min-h-11 items-center underline underline-offset-4">留言諮詢</a>
+            </div>
+            <div className="flex gap-2">
+              <a
+                href="https://www.facebook.com/profile.php?id=100092443294776&locale=zh_TW"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="grid h-11 w-11 place-items-center rounded-full bg-[#145DBF] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#0F4C9B] lg:h-9 lg:w-9 lg:text-[15px]"
+                aria-label="Facebook 粉絲專頁"
+              >
+                f
+              </a>
+              <a
+                href="https://www.threads.net/@lian____06"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="grid h-11 w-11 place-items-center rounded-full bg-[#000] text-[17px] font-bold text-white no-underline transition-colors hover:bg-[#222] lg:h-9 lg:w-9 lg:text-[15px]"
+                aria-label="Threads"
+              >
+                @
+              </a>
+            </div>
+          </section>
+
+          <section aria-labelledby="jimny-topics-heading" className="mx-auto mt-5 grid w-[calc(100%-28px)] grid-cols-[min(32vw,8rem)_minmax(0,1fr)] items-center gap-3 rounded-card border border-brand-stroke bg-brand-soft p-3 shadow-card sm:mt-7 sm:w-[calc(100%-88px)] sm:p-4 md:grid-cols-[min(26%,17.5rem)_minmax(0,1fr)] md:gap-x-6 md:gap-y-3 lg:p-5">
             <Image
               src={jimnyPhoto.src}
               alt={jimnyPhoto.alt}
@@ -212,25 +183,6 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
             </div>
           </section>
 
-          {/* ═══════ 交車照片 — Carousel ═══════ */}
-          <section className="w-[calc(100%-88px)] mx-auto mt-[34px] pt-[34px] border-t border-stroke max-sm:w-[calc(100%-28px)] max-sm:mt-5">
-            <div className="flex items-end justify-between gap-5 mb-5 max-sm:flex-col max-sm:items-start">
-              <div>
-                <p className="m-0 text-ink-muted text-[15px] font-bold">真實交車紀錄</p>
-                <h2 className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">
-                  交車日實拍，謝謝每位車主的信任
-                </h2>
-              </div>
-              <Link href="/deliveries" className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">
-                查看完整交車紀錄牆 →
-              </Link>
-            </div>
-
-            <DeliveryCarousel initialImages={deliveryImages} />
-          </section>
-
-          {serviceReviews}
-
           {/* ═══════ 詢問表單區塊 ═══════ */}
           <section
             id="contact"
@@ -245,7 +197,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
               <div>
                 <p className="m-0 text-ink-muted text-[15px] font-bold">快速諮詢</p>
                 <h2 tabIndex={-1} id="contact-heading" className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">
-                  留下聯絡方式，鈺漣會盡快回覆你
+                  留下聯絡方式，{dealer.name}會盡快回覆你
                 </h2>
               </div>
             </div>
@@ -273,6 +225,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
                 <aside className="grid place-items-center content-center min-h-[320px] p-6 border border-stroke rounded-card text-center bg-surface-muted/50 max-lg:min-h-[auto] max-lg:py-8 max-sm:hidden">
                   <img
                     src="/images/line-qr.jpg"
+                    loading="lazy"
                     alt="LINE QR Code"
                     className="w-[180px] h-[180px] object-contain rounded-control bg-surface p-1.5 shadow-card"
                     onError={(event) => { event.currentTarget.hidden = true; }}
@@ -373,6 +326,25 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
               </div>
             )}
           </section>
+
+          {/* ═══════ 交車照片 — Carousel ═══════ */}
+          <section className="w-[calc(100%-88px)] mx-auto mt-[34px] pt-[34px] border-t border-stroke max-sm:w-[calc(100%-28px)] max-sm:mt-5">
+            <div className="flex items-end justify-between gap-5 mb-5 max-sm:flex-col max-sm:items-start">
+              <div>
+                <p className="m-0 text-ink-muted text-[15px] font-bold">真實交車紀錄</p>
+                <h2 className="mt-0.5 mb-0 text-[28px] leading-tight text-ink max-sm:text-[23px]">
+                  交車日實拍，謝謝每位車主的信任
+                </h2>
+              </div>
+              <Link href="/deliveries" className="inline-flex min-h-11 shrink-0 items-center text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">
+                查看完整交車紀錄牆 →
+              </Link>
+            </div>
+
+            <DeliveryCarousel initialImages={deliveryImages} />
+          </section>
+
+          {serviceReviews}
 
           {/* ═══════ 購車資訊入口 ═══════ */}
           <div className="mx-auto mt-8 grid w-[calc(100%-88px)] grid-cols-2 border-y border-stroke max-sm:w-[calc(100%-28px)]">

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { PaymentContext } from "../SiteProviders";
+import { getCar } from "@/data/site";
 import { useSearchParams } from "next/navigation";
 import { ownershipCarPresets, taiwanTaxBrackets } from "@/data/tools";
 import { calculateOwnershipCost, DEFAULT_OWNERSHIP } from "@/lib/ownership-cost";
@@ -9,17 +11,23 @@ type CarPreset = (typeof ownershipCarPresets)[number];
 const defaultPreset = ownershipCarPresets.find((item) => item.carId === "swift")!;
 
 export function CatalogOwnershipCostCalculator() {
-  const car = useSearchParams().get("car");
-  const initial = ownershipCarPresets.find((item) => item.carId === car) ?? defaultPreset;
-  return <OwnershipCostCalculator key={initial.carId} initial={initial} />;
+  const params = useSearchParams();
+  const car = params.get("car");
+  const version = params.get("version");
+  const initial = ownershipCarPresets.find(item => item.carId === car && item.version === version)
+    ?? ownershipCarPresets.find(item => item.carId === car) ?? defaultPreset;
+  const { payment, setPayment } = useContext(PaymentContext);
+  const monthly = payment?.car === initial.carId && payment.version === initial.version ? payment.amount : 0;
+  useEffect(() => {
+    if (payment) setPayment(null);
+  }, [payment, setPayment]);
+  return <OwnershipCostCalculator key={initial.label} initial={initial} initialLoan={monthly} />;
 }
 
-function parseNonNegative(value: string, fallback = 0): number {
-  const num = Number(value);
-  return Number.isFinite(num) && num >= 0 ? num : fallback;
-}
-
-export default function OwnershipCostCalculator({ initial = defaultPreset }: { initial?: CarPreset }) {
+export default function OwnershipCostCalculator({ initial = defaultPreset, initialLoan = 0 }: {
+  initial?: CarPreset;
+  initialLoan?: number;
+}) {
   const [selectedPreset, setSelectedPreset] = useState<CarPreset | null>(initial);
   const [bracketId, setBracketId] = useState(initial.bracketId);
   const [efficiency, setEfficiency] = useState(String(initial.efficiency));
@@ -29,7 +37,11 @@ export default function OwnershipCostCalculator({ initial = defaultPreset }: { i
   const [annualInsurance, setAnnualInsurance] = useState(String(DEFAULT_OWNERSHIP.annualInsurance));
   const [annualMaintenance, setAnnualMaintenance] = useState(String(DEFAULT_OWNERSHIP.annualMaintenance));
   const [monthlyParking, setMonthlyParking] = useState(String(DEFAULT_OWNERSHIP.monthlyParking));
-  const [monthlyLoan, setMonthlyLoan] = useState(String(DEFAULT_OWNERSHIP.monthlyLoan));
+  // A transferred quote is specific to the original trim. Visitors may also
+  // type their own payment to compare different cars at the same budget.
+  const [quote] = useState(initialLoan);
+  const [customLoan, setMonthlyLoan] = useState<string | null>(null);
+  const monthlyLoan = customLoan ?? String(selectedPreset === initial ? quote : 0);
 
   const bracket = taiwanTaxBrackets.find((item) => item.id === bracketId) ?? taiwanTaxBrackets[0];
   const isEv = bracket.energy === "ev";
@@ -40,15 +52,34 @@ export default function OwnershipCostCalculator({ initial = defaultPreset }: { i
     setEfficiency(String(preset.efficiency));
   }
 
-  const result = calculateOwnershipCost(bracket, Math.max(0.1, parseNonNegative(efficiency, 1)), {
-    annualKm: parseNonNegative(annualKm),
-    fuelPrice: parseNonNegative(fuelPrice),
-    electricPrice: parseNonNegative(electricPrice),
-    annualInsurance: parseNonNegative(annualInsurance),
-    annualMaintenance: parseNonNegative(annualMaintenance),
-    monthlyParking: parseNonNegative(monthlyParking),
-    monthlyLoan: parseNonNegative(monthlyLoan),
+  const inputs = [
+    { label: "年行駛里程（km）", value: annualKm, set: setAnnualKm },
+    { label: isEv ? "平均電耗（km/kWh）" : "平均油耗（km/L）", value: efficiency, set: setEfficiency, positive: true },
+    { label: isEv ? "每度電價（元）" : "每公升油價（元）", value: isEv ? electricPrice : fuelPrice, set: isEv ? setElectricPrice : setFuelPrice },
+    { label: "每年車險保費（元）", value: annualInsurance, set: setAnnualInsurance },
+    { label: "每年保養耗材（元）", value: annualMaintenance, set: setAnnualMaintenance },
+    { label: "每月停車費（元）", value: monthlyParking, set: setMonthlyParking },
+    { label: "每月車貸（元，選填）", value: monthlyLoan, set: setMonthlyLoan, optional: true },
+  ];
+  const invalid = inputs.map(field => {
+    if (field.optional && !field.value) return false;
+    const number = Number(field.value);
+    return !field.value || !Number.isFinite(number) || number < 0 || (field.positive && !number);
   });
+  const badIndex = invalid.indexOf(true);
+  const badField = inputs[badIndex];
+  const result = calculateOwnershipCost(bracket, Number(efficiency) || 1, {
+    annualKm: Number(annualKm),
+    fuelPrice: Number(fuelPrice),
+    electricPrice: Number(electricPrice),
+    annualInsurance: Number(annualInsurance),
+    annualMaintenance: Number(annualMaintenance),
+    monthlyParking: Number(monthlyParking),
+    monthlyLoan: Number(monthlyLoan),
+  });
+  const error = badField
+    ? `${badField.label}請填${badField.positive ? "大於 0" : "不小於 0"} 的數字。`
+    : !Number.isSafeInteger(result.annualTotal) || !Number.isFinite(result.costPerKm) ? "數值過大，請確認輸入。" : "";
   const breakdown = [
     { label: "牌照稅＋公路養管費", amount: result.annualTax, color: "bg-brand" },
     { label: isEv ? "充電電費" : "汽油費", amount: result.annualEnergy, color: "bg-[#263e2f]" },
@@ -59,147 +90,71 @@ export default function OwnershipCostCalculator({ initial = defaultPreset }: { i
   ];
 
   return (
-    <div className="mt-6 space-y-6">
-      <div>
-        <p className="mb-2 text-sm font-bold text-ink-body">選擇 SUZUKI 車款，帶入稅費級距與油耗或電耗</p>
-        <div className="flex flex-wrap gap-2">
-          {ownershipCarPresets.map((preset) => (
-            <button
-              key={preset.carId}
-              type="button"
-              aria-pressed={selectedPreset?.carId === preset.carId}
-              onClick={() => applyPreset(preset)}
-              className={`min-h-10 cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors ${
-                selectedPreset?.carId === preset.carId
-                  ? "border-brand bg-brand text-white"
-                  : "border-stroke bg-surface text-ink-body hover:border-brand hover:text-brand"
-              }`}
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-        {selectedPreset?.carId === "e-vitara" && (
-          <p className="mt-2 text-sm text-ink-body">eVitara 以每度電行駛 {selectedPreset.efficiency} 公里為試算假設，可依實際用車情況調整。</p>
-        )}
+    <div className="mt-4 space-y-3 sm:space-y-4">
+      <div role="group" aria-label="選擇車款" className="flex flex-wrap gap-1.5">
+        {ownershipCarPresets.map(preset => (
+          <button key={preset.label} type="button" aria-pressed={selectedPreset === preset}
+            onClick={() => applyPreset(preset)}
+            className="min-h-11 grow cursor-pointer rounded-control border border-stroke-strong bg-surface px-2 text-sm font-bold text-ink-body hover:border-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white sm:px-3">
+            {preset.label}
+          </button>
+        ))}
       </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0 space-y-5 rounded-card border border-stroke bg-surface p-5 shadow-card sm:p-6">
+      {selectedPreset && <p className="text-xs leading-5 text-ink-body sm:text-sm">
+        <a className="font-bold underline underline-offset-4" target="_blank" rel="noopener noreferrer" href={getCar(selectedPreset.carId)?.detail.specUrl}>
+          {selectedPreset.label} 原廠規配表 ↗
+        </a>
+        {" "}標示 {selectedPreset.efficiency} {isEv ? "km/kWh（NEDC）" : "km/L"}，可改填實際數值。
+      </p>}
+      {!error && Number(monthlyLoan) > 0 && <p className="text-sm font-bold text-ink-body">
+        每月車貸 {Number(monthlyLoan).toLocaleString("zh-TW")} 元，按 12 期估算，不含頭期款、手續費與尾款。
+        <button type="button" className="ml-2 inline-flex min-h-10 cursor-pointer items-center text-brand underline underline-offset-4" onClick={() => setMonthlyLoan("0")}>移除車貸</button>
+      </p>}
+      <a href={badField ? `#ownership-field-${badIndex}` : "#ownership-result"} className="flex min-h-12 items-center justify-between gap-2 rounded-control border border-brand-stroke bg-brand-soft px-3 py-1 text-sm font-bold text-brand lg:hidden">
+        <span>{error || `平均每月 ${result.monthlyAverage.toLocaleString("zh-TW")} 元`}</span>
+        <span className="shrink-0 text-xs">{error ? "檢查輸入" : "看明細 ↓"}</span>
+      </a>
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0 space-y-4 rounded-card border border-stroke bg-surface p-3 shadow-card sm:p-6">
           <div>
             <label htmlFor="tax-bracket" className="mb-1.5 block text-sm font-extrabold text-ink">
-              排氣量／車種級距（台灣現行稅費）
+              車種與排氣量級距
             </label>
             <select
               id="tax-bracket"
               value={bracketId}
               onChange={(e) => {
+                const next = taiwanTaxBrackets.find(item => item.id === e.target.value)!;
+                if (next.energy !== bracket.energy) setEfficiency("");
                 setSelectedPreset(null);
-                setBracketId(e.target.value);
+                setBracketId(next.id);
               }}
-              className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
+              className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-2 text-base text-ink focus:border-brand focus:ring-2 focus:ring-brand/15"
             >
               {taiwanTaxBrackets.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.label}（年繳 {(item.licenseTax + item.fuelFee).toLocaleString()} 元）
+                  {item.label}
                 </option>
               ))}
             </select>
             {bracket.note && <p className="mt-2 text-xs leading-6 text-ink-muted">{bracket.note}</p>}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-extrabold text-ink">年行駛里程（km）</span>
-              <input
-                type="number"
-                min={0}
-                step={500}
-                value={annualKm}
-                onChange={(e) => setAnnualKm(e.target.value)}
-                className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-extrabold text-ink">
-                {isEv ? "平均電耗（km/kWh）" : "平均油耗（km/L）"}
-              </span>
-              <input
-                type="number"
-                min={1}
-                step={0.1}
-                value={efficiency}
-                onChange={(e) => {
-                  setSelectedPreset(null);
-                  setEfficiency(e.target.value);
-                }}
-                className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-extrabold text-ink">
-                {isEv ? "平均電價（元／度）" : "油價（元／公升）"}
-              </span>
-              <input
-                type="number"
-                min={0}
-                step={0.5}
-                value={isEv ? electricPrice : fuelPrice}
-                onChange={(e) => (isEv ? setElectricPrice(e.target.value) : setFuelPrice(e.target.value))}
-                className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-              />
-            </label>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-extrabold text-ink">每年車險保費（元）</span>
-              <input
-                type="number"
-                min={0}
-                step={1000}
-                value={annualInsurance}
-                onChange={(e) => setAnnualInsurance(e.target.value)}
-                className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-extrabold text-ink">每年保養與耗材預留（元）</span>
-              <input
-                type="number"
-                min={0}
-                step={1000}
-                value={annualMaintenance}
-                onChange={(e) => setAnnualMaintenance(e.target.value)}
-                className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-extrabold text-ink">每月停車費（元）</span>
-              <input
-                type="number"
-                min={0}
-                step={500}
-                value={monthlyParking}
-                onChange={(e) => setMonthlyParking(e.target.value)}
-                className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-sm font-extrabold text-ink">每月車貸月付（選填，元）</span>
-              <input
-                type="number"
-                min={0}
-                step={1000}
-                value={monthlyLoan}
-                onChange={(e) => setMonthlyLoan(e.target.value)}
-                className="h-11 w-full rounded-control border border-stroke-strong bg-surface px-3 text-sm text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
-              />
-            </label>
+          <div className="grid gap-3 min-[360px]:grid-cols-2">
+            {inputs.map(({ label, value, set }, i) => (
+              <label key={label} className={`flex min-w-0 flex-col justify-end text-sm font-bold text-ink ${i === 0 ? "min-[360px]:col-span-2" : ""}`}>
+                {label}
+                <input id={`ownership-field-${i}`} type="number" inputMode="decimal" step="any" min={0} value={value}
+                  aria-invalid={invalid[i]} aria-describedby={invalid[i] ? "ownership-error" : undefined}
+                  onChange={event => set(event.target.value)}
+                  className="mt-1.5 h-11 w-full rounded-control border border-stroke-strong bg-surface px-2 text-base font-medium text-ink tabular-nums focus:border-brand aria-invalid:border-brand" />
+              </label>
+            ))}
           </div>
         </div>
 
-        <aside aria-live="polite" className="flex flex-col justify-between rounded-card border border-stroke bg-surface p-6 shadow-card">
+        <aside id="ownership-result" aria-live="polite" className="min-w-0 scroll-mt-3 rounded-card border border-stroke bg-surface p-4 shadow-card sm:p-6">
+          {error ? <p id="ownership-error" className="text-sm font-bold text-brand">{error}</p> : <>
           <div className="text-center">
             <p className="text-sm font-extrabold text-ink-body">{selectedPreset && `${selectedPreset.label} · `}平均每月養車花費</p>
             <p className="mt-2 text-[40px] font-black leading-none tabular-nums text-brand">
@@ -223,7 +178,7 @@ export default function OwnershipCostCalculator({ initial = defaultPreset }: { i
             </div>
             <div className="flex justify-between">
               <span className="text-ink-muted">平均每公里成本</span>
-              <span className="font-extrabold tabular-nums text-ink">{result.costPerKm} 元／km</span>
+              <span className="font-extrabold tabular-nums text-ink">{Number(annualKm) > 0 ? `${result.costPerKm} 元／km` : "無行駛里程"}</span>
             </div>
           </div>
 
@@ -259,6 +214,7 @@ export default function OwnershipCostCalculator({ initial = defaultPreset }: { i
           <p className="mt-4 text-xs leading-5 text-ink-muted">
             本工具依自填條件試算，實際油電費受路況與冷氣影響，保費與保養費依個人條件與服務廠報價為準。
           </p>
+          </>}
         </aside>
       </div>
     </div>

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const locale = requireForeignLocale((await params).locale);
   const t = translator(locale);
   const path = `/${locale}`;
-  return pageMetadata(path, localizedRoutes.find((route) => route.path === path)!.title, t("Explore Suzuki models and Taiwan prices. Contact advisor 張鈺漣 for buying advice, quotes and a confirmed showroom or test-drive appointment in Beitou, Taipei."));
+  return pageMetadata(path, localizedRoutes.find((route) => route.path === path)!.title, t("Explore Suzuki models and Taiwan prices. Contact advisor {advisor} for buying advice, quotes and a confirmed showroom or test-drive appointment in Beitou, Taipei.", { advisor: dealer.fullName }));
 }
 
 export default async function LocalizedPage({ params }: Props) {

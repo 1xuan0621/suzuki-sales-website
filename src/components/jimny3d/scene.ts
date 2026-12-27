@@ -127,7 +127,47 @@ function disposeMeshes(scene: THREE.Scene) {
   for (const geometry of geometries) geometry.dispose();
 }
 
+// The tool owns the renderer and reflection map. Models, event handlers and
+// scene geometry still belong to one mount and are released on every switch.
+export interface CarSceneSession {
+  resources?: {
+    renderer: THREE.WebGLRenderer;
+    environment: THREE.WebGLRenderTarget;
+    dispose: () => void;
+  };
+}
+
+function createResources(canvas: HTMLCanvasElement, capturePreview: boolean, session?: CarSceneSession) {
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    antialias: true,
+    preserveDrawingBuffer: capturePreview,
+    powerPreference: "high-performance",
+  });
+  let environment: THREE.WebGLRenderTarget | undefined;
+  function dispose() {
+    if (session?.resources?.renderer === renderer) session.resources = undefined;
+    environment?.dispose();
+    renderer.dispose();
+    if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
+  }
+  try {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    environment = studioEnvironment(renderer);
+    const resources = { renderer, environment, dispose };
+    if (session) session.resources = resources;
+    return resources;
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+}
+
 export interface CarSceneOptions {
+  session?: CarSceneSession;
+  initialPaint: Parameters<CarModelHandle["configure"]>[0];
+  initialParts: ReadonlySet<string>;
   carId: CarId;
   canvasLabel: string;
   createModel: () => CarModelHandle;
@@ -140,7 +180,9 @@ export interface CarSceneOptions {
 
 export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
   const { carId, canvasLabel, initialEnvironment, capturePreview = false, onFailure, onZoom } = options;
-  const canvas = document.createElement("canvas");
+  const session = options.session;
+  if (session?.resources?.renderer.getContext().isContextLost()) session.resources.dispose();
+  const canvas = session?.resources?.renderer.domElement ?? document.createElement("canvas");
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "application");
   canvas.setAttribute("aria-label", canvasLabel);
@@ -158,11 +200,12 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
   let handle: CarModelHandle | undefined;
   let world: ShowroomWorld | undefined;
   let renderer: THREE.WebGLRenderer | undefined;
-  let environment: THREE.WebGLRenderTarget | undefined;
+  let resources: CarSceneSession["resources"];
   let observer: ResizeObserver | undefined;
   let disposed = false;
   let failed = false;
   let frame = 0;
+  let firstFrame = true;
 
   let angle = viewPresets.front.angle;
   let goalAngle = angle;
@@ -184,9 +227,8 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     canvas.remove();
     world?.dispose();
     disposeMeshes(scene);
-    environment?.dispose();
-    renderer?.dispose();
-    if (renderer && !renderer.getContext().isContextLost()) renderer.forceContextLoss();
+    renderer?.renderLists.dispose();
+    if (!session || failed) resources?.dispose();
   }
 
   function fail() {
@@ -219,28 +261,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       lastFrameTime = 0;
     }
 
-    const radians = THREE.MathUtils.degToRad(angle);
-    camera.position.set(
-      Math.sin(radians) * Math.cos(elevation),
-      Math.sin(elevation),
-      Math.cos(radians) * Math.cos(elevation),
-    );
-    if (carId !== "jimny") {
-      const right = frameRight.set(Math.cos(radians), 0, -Math.sin(radians));
-      const up = frameUp.crossVectors(camera.position, right);
-      const slope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.89;
-      cameraDistance = 0;
-      // Both the roof and the wide accessory views must fit at 100% in any aspect ratio.
-      for (const point of framingPoints) {
-        const relative = frameOffset.subVectors(point, target);
-        const depth = relative.dot(camera.position);
-        cameraDistance = Math.max(cameraDistance,
-          depth + Math.abs(relative.dot(up)) / slope,
-          depth + Math.abs(relative.dot(right)) / (slope * camera.aspect));
-      }
-    }
-    camera.position.multiplyScalar(cameraDistance).add(target);
-    camera.lookAt(target);
+    frameCamera(camera);
 
     try {
       renderer.render(scene, camera);
@@ -249,9 +270,39 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       return;
     }
 
+    if (firstFrame) {
+      firstFrame = false;
+      options.onReady();
+    }
     if (animating && !reducedMotion) {
       requestDraw();
     }
+  }
+
+  function frameCamera(view: THREE.PerspectiveCamera) {
+    let distance = cameraDistance;
+    const radians = THREE.MathUtils.degToRad(angle);
+    view.position.set(
+      Math.sin(radians) * Math.cos(elevation),
+      Math.sin(elevation),
+      Math.cos(radians) * Math.cos(elevation),
+    );
+    if (!capturePreview || carId !== "jimny") {
+      const right = frameRight.set(Math.cos(radians), 0, -Math.sin(radians));
+      const up = frameUp.crossVectors(view.position, right);
+      const slope = Math.tan(THREE.MathUtils.degToRad(view.fov / 2)) * 0.89;
+      distance = 0;
+      // Both the roof and the wide accessory views must fit at 100% in any aspect ratio.
+      for (const point of framingPoints) {
+        const relative = frameOffset.subVectors(point, target);
+        const depth = relative.dot(view.position);
+        distance = Math.max(distance,
+          depth + Math.abs(relative.dot(up)) / slope,
+          depth + Math.abs(relative.dot(right)) / (slope * view.aspect));
+      }
+    }
+    view.position.multiplyScalar(distance).add(target);
+    view.lookAt(target);
   }
 
   function requestDraw() {
@@ -281,7 +332,8 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
 
   function silhouetteSections(mesh: THREE.Mesh, box: THREE.Box3) {
     const cached = sectionBounds.get(mesh);
-    if (cached) return cached;
+    // Jimny's sprung body and suspension move with the lift kit.
+    if (cached && carId !== "jimny") return cached;
     // Separate the hood, cabin and bumpers even when their paint shares one draw call.
     const count = Math.max(1, Math.ceil((box.max.z - box.min.z) / 0.36));
     const sections = Array.from({ length: count }, () => new THREE.Box3());
@@ -298,7 +350,9 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
 
   const bounds = new THREE.Box3();
   const partBounds = new THREE.Box3();
-  let configuredParts: ReadonlySet<string> = new Set();
+  let configuredParts = options.initialParts;
+  let configuredPaint = options.initialPaint;
+  let currentEnvironment = initialEnvironment;
 
   function fitVisibleModel() {
     if (!handle) return;
@@ -310,12 +364,10 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
       partBounds.copy(part.geometry.boundingBox!).applyMatrix4(part.matrixWorld);
       bounds.union(partBounds);
-      if (carId !== "jimny") {
-        for (const box of silhouetteSections(part, partBounds)) {
-          for (const x of [box.min.x, box.max.x]) {
-            for (const y of [box.min.y, box.max.y]) {
-              for (const z of [box.min.z, box.max.z]) framingPoints.push(new THREE.Vector3(x, y, z));
-            }
+      for (const box of silhouetteSections(part, partBounds)) {
+        for (const x of [box.min.x, box.max.x]) {
+          for (const y of [box.min.y, box.max.y]) {
+            for (const z of [box.min.z, box.max.z]) framingPoints.push(new THREE.Vector3(x, y, z));
           }
         }
       }
@@ -373,6 +425,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
 
   canvas.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0 || pinch) return;
+    if (event.pointerType === "mouse") canvas.focus({ preventScroll: true });
     drag = {
       id: event.pointerId,
       x: event.clientX,
@@ -436,7 +489,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
 
   // Smooth wheel & trackpad zoom directly on the 3D canvas.
   canvas.addEventListener("wheel", (event) => {
-    if (!event.deltaY || !event.cancelable) return;
+    if (!event.deltaY || !event.cancelable || document.activeElement !== canvas) return;
     event.preventDefault();
     let pixels = event.deltaY;
     if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) pixels *= 16;
@@ -447,6 +500,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
 
   function setView(view: Car3DView) {
     endDrag();
+    setZoom(1);
     const preset = viewPresets[view];
     goalAngle = angle + normalizeAngleDelta(angle, preset.angle);
     goalElevation = preset.elevation;
@@ -455,11 +509,12 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
 
   function resetView() {
     setView("front");
-    setZoom(1);
   }
 
   canvas.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
+    if (event.key === "Escape") {
+      canvas.blur();
+    } else if (event.key === "ArrowLeft") {
       goalAngle -= 15;
     } else if (event.key === "ArrowRight") {
       goalAngle += 15;
@@ -479,22 +534,15 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
   canvas.addEventListener("webglcontextlost", fail, listenerOptions);
 
   try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      preserveDrawingBuffer: capturePreview,
-      powerPreference: "high-performance",
-    });
+    resources = session?.resources ?? createResources(canvas, capturePreview, session);
+    renderer = resources.renderer;
     renderer.setPixelRatio(capturePreview ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
     // The model and sun are static during an orbit. Refresh the shadow map on configuration changes.
     renderer.shadowMap.enabled = carId !== "jimny";
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
 
-    environment = studioEnvironment(renderer);
-    scene.environment = environment.texture;
+    scene.environment = resources.environment.texture;
     scene.environmentIntensity = 0.62;
 
     const sun = new THREE.DirectionalLight(0xfffaf0, 2.25);
@@ -513,6 +561,7 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     scene.add(sun, rim, hemi);
 
     handle = options.createModel();
+    handle.configure(configuredPaint, configuredParts);
     scene.add(handle.model);
 
     fitVisibleModel();
@@ -545,7 +594,6 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     observer = new ResizeObserver(resize);
     observer.observe(host);
     resize();
-    options.onReady();
   } catch {
     fail();
   }
@@ -555,7 +603,8 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     resetView,
     setZoom,
     setEnvironment(envId: Car3DEnvironmentId) {
-      if (!world || disposed || failed) return;
+      if (!world || disposed || failed || currentEnvironment === envId) return;
+      currentEnvironment = envId;
       world.applyTheme(envId, scene);
       canvas.dataset.environment = envId;
       if (renderer) renderer.shadowMap.needsUpdate = true;
@@ -566,8 +615,10 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
       accessories: ReadonlySet<string>,
     ) {
       if (!handle || disposed || failed) return;
+      if (paint === configuredPaint && accessories === configuredParts) return;
+      configuredPaint = paint;
       handle.configure(paint, accessories);
-      if (carId !== "jimny" && configuredParts !== accessories) {
+      if (configuredParts !== accessories) {
         configuredParts = accessories;
         if (renderer) renderer.shadowMap.needsUpdate = true;
         fitVisibleModel();
@@ -577,8 +628,32 @@ export function mountCarScene(host: HTMLElement, options: CarSceneOptions) {
     },
     captureSnapshot(): HTMLCanvasElement | null {
       if (!renderer || disposed || failed) return null;
-      renderer.render(scene, camera);
-      return canvas;
+      // Render a full vehicle, reserving space for the title and details.
+      // Read the drawing buffer before returning it to its normal size.
+      const width = 1200;
+      const height = 675;
+      const view = camera.clone();
+      view.zoom = 1;
+      view.setViewOffset(width, height - 212, 0, -86, width, height);
+      frameCamera(view);
+      const size = renderer.getSize(new THREE.Vector2());
+      const ratio = renderer.getPixelRatio();
+      const snapshot = document.createElement("canvas");
+      snapshot.width = width;
+      snapshot.height = height;
+      const context = snapshot.getContext("2d");
+      if (!context) return null;
+      try {
+        renderer.setDrawingBufferSize(width, height, 1);
+        renderer.render(scene, view);
+        context.drawImage(canvas, 0, 0);
+        return snapshot;
+      } catch {
+        return null;
+      } finally {
+        renderer.setDrawingBufferSize(size.x, size.y, ratio);
+        requestDraw();
+      }
     },
     dispose,
   };

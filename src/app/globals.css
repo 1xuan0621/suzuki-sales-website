@@ -44,6 +44,12 @@ html {
   html { --site-header-height: 4.5rem; }
 }
 
+/* Short screens need the height for viewing the vehicle and editing inputs. */
+@media (max-height: 500px) {
+  html { scroll-padding-top: 0; }
+  .site-header { position: relative; }
+}
+
 html:lang(ja) {
   --font-sans: system-ui, "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
 }

@@ -60,7 +60,7 @@ export interface Guide {
 const guideReviewedAt = "2026-09-09";
 export const guideIndex = {
   updatedAt: "2026-12-12",
-  title: "Suzuki 購車指南｜第一次買車、換車與選車｜張鈺漣",
+  title: `Suzuki 購車指南｜第一次買車、換車與選車｜${dealer.fullName}`,
   description: "從第一次買車、舊車換新車、2026 隔熱紙新制與貨物稅減徵 10 萬，到小車比較與領牌，也提供 Jimny 專題、保養與車險選購指南。",
 };
 

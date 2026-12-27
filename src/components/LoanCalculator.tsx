@@ -1,13 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useContext, useRef, useState } from "react";
+import { PaymentContext } from "./SiteProviders";
+import { useRouter, useSearchParams } from "next/navigation";
 import { carVersions, homeCars } from "@/data/site";
 import { DEFAULT_LOAN, LOAN_TERMS } from "@/data/constants";
 import { calculateLoan, priceFromBudget, type LoanTerms } from "@/lib/loan";
 
 const options = homeCars.flatMap((car) =>
   carVersions(car.id).map(({ name, priceTwd }) => ({
+    car: car.id,
+    version: car.id === "e-vitara" ? name : "",
     label: car.id === "e-vitara" ? `${car.name} ${name}` : car.name,
     value: String(priceTwd),
   })),
@@ -54,6 +57,8 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
   standalone?: boolean;
   initialPrice?: string;
 }) {
+  const router = useRouter();
+  const { setPayment } = useContext(PaymentContext);
   const priceMode = useRef<HTMLButtonElement>(null);
   const [reverse, setReverse] = useState(false);
   const [priceInput, setPrice] = useState(initialPrice ?? "800000");
@@ -98,6 +103,7 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
     return "";
   }
   const error = validationMessage();
+  const vehicle = !reverse && options.find(option => option.value === selected);
 
   return (
     <section aria-label="車貸試算" className={standalone ? "mt-6" : "mx-auto mt-6 w-[calc(100%-28px)] border-t border-stroke pt-7 sm:w-[calc(100%-88px)]"}>
@@ -198,14 +204,20 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
               <Line name="手續費" value={amount(terms.fee)} />
               <Line name="期末尾款" value={amount(terms.balloon)} />
             </dl>
-            <dl className="space-y-3">
+            <dl className="space-y-1.5 text-sm [&>div:first-child]:mb-3 [&>div:first-child]:text-base">
               <Line name="購車總支出" value={amount(quote.total)} />
-              <div className="space-y-1.5 text-sm">
-                <Line name="交車先付" value={amount(quote.downPayment + terms.fee)} />
-                {terms.balloon > 0 && <Line name="最後一期含尾款" value={amount(quote.monthly + terms.balloon)} />}
-              </div>
+              <Line name="交車先付" value={amount(quote.downPayment + terms.fee)} />
+              {terms.balloon > 0 && <Line name="最後一期含尾款" value={amount(quote.monthly + terms.balloon)} />}
             </dl>
             <p className="text-xs leading-5 text-stone-300">{reverse && "預算只含每月本息，另備頭期款、手續費與尾款。"}總支出含頭期款、全部月付、手續費與尾款，未含保險與領牌費。</p>
+            {vehicle && <button type="button" className="min-h-11 cursor-pointer rounded-control bg-surface px-2 py-2 text-sm font-bold text-ink hover:bg-surface-muted"
+              onClick={() => {
+                const { car, version } = vehicle;
+                setPayment({ car, version, amount: Math.round(quote.monthly) });
+                router.push(`/tools/car-ownership-cost?car=${car}${version ? `&version=${version}` : ""}`);
+              }}>
+              帶入月付，算 {vehicle.label} 每月總花費 →
+            </button>}
           </>}
         </div>
       </div>
@@ -221,8 +233,9 @@ export default function LoanCalculator({ standalone = false, initialPrice }: {
               <tr><th scope="col" className="py-2 pl-1 text-left">期數</th><th scope="col">{reverse ? "車價上限" : "月付金"}</th><th scope="col">{reverse ? "頭期款" : "總利息"}</th><th scope="col" className="pr-1">總支出</th></tr>
             </thead>
             <tbody className="divide-y divide-stroke">
-              {LOAN_TERMS.filter((n) => n >= 36 || n === months).map((n) => {
+              {LOAN_TERMS.map((n) => {
                 const item = quoteFor(n);
+                if (!item.price || item.principal < terms.balloon || !validAmount(Math.ceil(item.total))) return null;
                 return <tr key={n} className={n === months ? "bg-brand-soft font-bold text-brand" : "text-ink-body"}>
                   <th scope="row" className="py-3 pl-1 text-left">{n} 期</th>
                   <td>{money(reverse ? item.price : item.monthly)}<span className="sr-only"> 元</span></td>

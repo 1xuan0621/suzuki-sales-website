@@ -109,7 +109,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 28px;
+  min-height: 36px;
   padding: 3px 8px;
   border-radius: 6px;
   background: #29332f;
@@ -119,7 +119,11 @@
 }
 
 .showroom:hover { background: #131e19; }
-.actions button { width: auto; }
+.actions button { width: auto; min-height: 36px; }
+
+@media (pointer: coarse) {
+  .actions button, .showroom { min-height: 44px; }
+}
 
 @media (max-width: 1023px) {
   .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

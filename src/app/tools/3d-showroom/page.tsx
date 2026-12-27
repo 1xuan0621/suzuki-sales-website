@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import ShowroomLoading from "@/components/car3d/ShowroomLoading";
 import ContentShell from "@/components/ContentShell";
 import Showroom3DToolClient from "@/components/tools/Showroom3DToolClient";
 import { toolPages } from "@/data/tools";
@@ -13,16 +14,14 @@ export default function Showroom3DToolPage() {
   return (
     <ContentShell label={meta.shortTitle} parentCrumb={{ href: "/tools", label: "購車工具" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
-      <div className="mx-auto max-w-5xl">
-        <header>
-          <p className="mb-2 text-xs font-bold tracking-wide text-brand">全車系 360 度 3D 賞車</p>
-          <h1 className="text-3xl font-black leading-snug text-ink sm:text-4xl">SUZUKI 全車系 3D 線上賞車與選色模擬</h1>
-          <p className="mt-3 max-w-3xl text-base leading-8 text-ink-body">
-            一次切換 Jimny、Swift、Carry、eVitara、Vitara、S-Cross 六款台灣現行車型，自由切換官方車色、街景／棚拍與配件示意，並可複製配置連結或下載圖卡。
-          </p>
+      <div className="mx-auto max-w-5xl max-sm:-mx-2">
+        <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 className="text-[clamp(1.25rem,4vw,2rem)] font-black leading-snug text-ink">SUZUKI 全車系 3D 賞車</h1>
+          <a href="#vehicle-view" className="hidden min-h-11 items-center text-sm font-bold text-brand underline underline-offset-4 [@media(max-height:500px)]:inline-flex">跳到模型 ↓</a>
+          <p className="text-sm leading-6 text-ink-body [@media(max-height:500px)]:hidden">切換車款、車色和配件，拖曳車身就能旋轉。</p>
         </header>
 
-        <Suspense fallback={<div className="mt-6 h-[500px] rounded-card border border-stroke bg-surface-muted" />}>
+        <Suspense fallback={<ShowroomLoading />}>
           <Showroom3DToolClient />
         </Suspense>
       </div>

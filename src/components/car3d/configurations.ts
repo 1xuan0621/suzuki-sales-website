@@ -101,8 +101,8 @@ export const car3DConfigs: Record<CarId, Car3DConfig> = {
     defaultColorName: "藍",
     environments: roadEnvironments("河畔拱橋"),
     accessories: [
-      { id: "roofBox", label: "車頂箱（含橫桿）", view: "roof" },
-      { id: "crossBars", label: "車頂橫桿", view: "roof" },
+      { id: "roofBox", label: "車頂箱（含橫桿）", view: "roof", mount: "roofCargo" },
+      { id: "crossBars", label: "僅裝車頂橫桿", view: "roof", mount: "roofCargo" },
       { id: "sideSteps", label: "側踏板", view: "side" },
       { id: "bumperGuard", label: "後保桿護板", view: "rear" },
       { id: "visors", label: "晴雨窗", view: "side" },

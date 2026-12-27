@@ -1,4 +1,4 @@
-import { cars, contentReviewedAt, dealer, type CarId } from "./site";
+import { cars, dealer, type CarId } from "./site";
 import { guideIndex, guides, guideTitle } from "./guides";
 import { faqPage } from "./faq";
 import { carCatalogTitle } from "./car-catalog";
@@ -6,14 +6,14 @@ import { toolPageList, toolsHubMeta } from "./tools";
 
 export type { Guide } from "./guides";
 
-export const siteUrl = "https://suzuki-taipei.com";
+export { siteUrl } from "./site";
 const startingPrice = (id: CarId) => cars.find((car) => car.id === id)!.price;
 export const homeContent = {
-  updatedAt: "2026-12-12",
-  title: "SUZUKI 台北購車與試乘諮詢｜汽車顧問張鈺漣",
-  description: "SUZUKI 台北汽車顧問張鈺漣（凱騰鈴木北投所），提供 Jimny、Swift、Carry、eVitara、Vitara、S-Cross 售價比較、3D 賞車、貸款試算與全台購車諮詢，預約北投試乘免費停車。",
+  updatedAt: "2026-12-28",
+  title: `SUZUKI 台北購車與試乘諮詢｜汽車顧問${dealer.fullName}`,
+  description: `SUZUKI 台北汽車顧問${dealer.fullName}（凱騰鈴木北投所），提供 Jimny、Swift、Carry、eVitara、Vitara、S-Cross 售價比較、3D 賞車、貸款試算與全台購車諮詢，預約北投試乘免費停車。`,
   introduction: "外縣市也能遠端詢價、協助安排跨縣市交車。想看實車或試乘，歡迎預約凱騰鈴木北投所，或先用 LINE 聊聊車款與預算。",
-  mobileIntroduction: "我是鈺漣，2018 年起做汽車業務，2025 年加入 Suzuki。全台都能線上諮詢，北投賞車試乘歡迎先預約。",
+  mobileIntroduction: "全台都能線上詢價，想看實車或試乘，歡迎先預約台北北投所。",
   jimnyTopics: [
     { href: "/guides/jimny-history", title: "歷代車型", description: "1970 年起的四代演進" },
     { href: "/guides/jimny-modifications", title: "改裝指南", description: "輪胎、升高與車頂架" },
@@ -47,7 +47,7 @@ export const showroom = {
   },
   reviewedAt: "2026-09-08",
   updatedAt: "2026-12-06",
-  title: "SUZUKI 台北到店賞車與試乘｜北投所交通及預約｜張鈺漣",
+  title: `SUZUKI 台北到店賞車與試乘｜北投所交通及預約｜${dealer.fullName}`,
   description: "預約 SUZUKI 凱騰鈴木北投所（台北市北投區承德路六段337號）賞車與試乘，現場免費停車。查看營業時間、公車轉乘與預約方式，外縣市也能先用 LINE 諮詢。",
 };
 
@@ -69,12 +69,10 @@ export interface CarPageContent {
   };
 }
 
-const carDates = { updatedAt: "2026-12-20", specsReviewedAt: contentReviewedAt, pricesReviewedAt: "2026-09-08" };
+const carDates = { updatedAt: "2026-12-28", specsReviewedAt: "2026-12-28", pricesReviewedAt: "2026-12-28" };
 export const carPages: Record<CarId, CarPageContent> = {
   swift: {
     ...carDates,
-    specsReviewedAt: "2026-09-20",
-    pricesReviewedAt: "2026-09-20",
     description: `SUZUKI Swift 台灣建議售價 ${startingPrice("swift")}，日本進口 1.2L 輕油電不用插電、油耗 24.5 km/L。查看機械車位尺寸、後座行李廂空間與 3D 車色，向鈺漣預約台北北投試乘或線上詢價。`,
     introduction: "1.2L 輕油電搭配 CVT，不用外接充電。Swift 車身小巧，適合市區通勤與雙人出遊；後座可 6／4 分離傾倒，採買、旅行都能彈性安排。",
     considerations: ["經常全家出遊又帶嬰兒車，可一起比較行李廂更大的 S-Cross。", "在意油錢的話，可以用「每月公里數 ÷ 實際油耗 × 油價」抓看看，順便和車價、稅金一起算。"],
@@ -91,8 +89,6 @@ export const carPages: Record<CarId, CarPageContent> = {
   jimny: {
     ...carDates,
     // 台灣 Suzuki 首頁建議售價及 Jimny 規配表，來源見 site.ts 和車頁的購車方案。
-    specsReviewedAt: "2026-12-20",
-    pricesReviewedAt: "2026-12-20",
     description: `Suzuki Jimny 2026 台灣三門新車建議售價 ${startingPrice("jimny")}。試算頭期款、每月車貸和一年養車費，了解五門版差異、改款配備與 3D 選色，向${dealer.name}預約台北北投試乘。`,
     introduction: "三門四人座、大樑底盤與加力箱四驅，是 Jimny 的招牌。2026 改款加入 ACC、DSBS II 與 9 吋車機；想知道日常好不好開，就從後座進出、行李空間與試乘感受看起。",
     considerations: ["常載三、四人跑長途，可一起試坐五門的 Vitara 或 S-Cross，比較後座進出與乘坐感受。"],
@@ -146,24 +142,24 @@ export const carPages: Record<CarId, CarPageContent> = {
 
 export function carTitle(id: CarId) {
   if (id === "jimny") return `SUZUKI Jimny 2026 台灣三門價格 ${startingPrice(id)}｜改款與 3D 選色｜${dealer.fullName}`;
-  if (id === "swift") return "SUZUKI Swift 73 萬起｜1.2L 輕油電油耗 24.5、3D 選色與台北試乘｜張鈺漣";
-  if (id === "e-vitara") return "SUZUKI eVitara 115 萬起｜純電休旅充電規格、3D 賞車與台北試乘｜張鈺漣";
-  if (id === "vitara") return "SUZUKI Vitara 104 萬起｜ALLGRIP 四驅輕油電規格與 3D 賞車｜張鈺漣";
-  if (id === "s-cross") return "SUZUKI S-Cross 98 萬起｜440L 家庭休旅規格、3D 賞車與台北試乘｜張鈺漣";
-  return "SUZUKI Carry 49.9 萬起｜載重 915 kg 貨台規格與 3D 賞車｜張鈺漣";
+  if (id === "swift") return `SUZUKI Swift ${startingPrice(id)}｜1.2L 輕油電油耗 24.5、3D 選色與台北試乘｜${dealer.fullName}`;
+  if (id === "e-vitara") return `SUZUKI eVitara ${startingPrice(id)}｜純電休旅充電規格、3D 賞車與台北試乘｜${dealer.fullName}`;
+  if (id === "vitara") return `SUZUKI Vitara ${startingPrice(id)}｜ALLGRIP 四驅輕油電規格與 3D 賞車｜${dealer.fullName}`;
+  if (id === "s-cross") return `SUZUKI S-Cross ${startingPrice(id)}｜440L 家庭休旅規格、3D 賞車與台北試乘｜${dealer.fullName}`;
+  return `SUZUKI Carry ${startingPrice(id)}｜載重 915 kg 貨台規格與 3D 賞車｜${dealer.fullName}`;
 }
 
 export { carVersions } from "./site";
 
 export const contentRoutes = [
   { path: "/", updatedAt: homeContent.updatedAt, title: homeContent.title },
-  { path: "/cars", updatedAt: "2026-12-20", title: carCatalogTitle },
+  { path: "/cars", updatedAt: "2026-12-28", title: carCatalogTitle },
   ...cars.map((car) => ({ path: `/cars/${car.id}`, updatedAt: carPages[car.id].updatedAt, title: carTitle(car.id) })),
   { path: "/visit/beitou", updatedAt: showroom.updatedAt, title: showroom.title },
   { path: toolsHubMeta.path, updatedAt: toolsHubMeta.updatedAt, title: toolsHubMeta.title },
   ...toolPageList.map(({ path, updatedAt, title }) => ({ path, updatedAt, title })),
-  { path: "/promotions", updatedAt: "2026-12-12", title: "SUZUKI 台灣最新購車優惠、試乘禮與貸款方案總整理｜張鈺漣" },
-  { path: "/deliveries", updatedAt: "2026-12-12", title: "SUZUKI 台北交車實拍紀錄｜北投所交車照片牆｜張鈺漣" },
+  { path: "/promotions", updatedAt: "2026-12-28", title: `SUZUKI 台灣最新購車優惠、試乘禮與貸款方案總整理｜${dealer.fullName}` },
+  { path: "/deliveries", updatedAt: "2026-12-12", title: `SUZUKI 台北交車實拍紀錄｜北投所交車照片牆｜${dealer.fullName}` },
   { path: "/guides", updatedAt: guideIndex.updatedAt, title: guideIndex.title },
   ...guides.map((guide) => ({ path: `/guides/${guide.slug}`, updatedAt: guide.updatedAt, title: guideTitle(guide) })),
   { path: "/faq", updatedAt: faqPage.updatedAt, title: faqPage.title },

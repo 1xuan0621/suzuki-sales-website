@@ -60,23 +60,23 @@ export default function SiteNavLinks({ locale = "zh-TW" }: { locale?: SiteLocale
       <div id={menuId} className={styles.links} onClick={(event) => {
         if ((event.target as Element).closest("a")) setOpen(false);
       }}>
-        <Link href={carsHref} aria-current={isCarsExact ? "page" : isCarsActive ? "true" : undefined}>
+        <Link prefetch={false} href={carsHref} aria-current={isCarsExact ? "page" : isCarsActive ? "true" : undefined}>
           {carCatalogNavigation[locale].label}
         </Link>
-        <Link href={visitHref} aria-current={isVisitActive ? "page" : undefined}>
+        <Link prefetch={false} href={visitHref} aria-current={isVisitActive ? "page" : undefined}>
           {foreign ? t("Visit & test drive") : "台北試乘"}
         </Link>
         {!foreign && (
-          <Link href={toolsHref} aria-current={isToolsExact ? "page" : isToolsActive ? "true" : undefined}>
+          <Link prefetch={false} href={toolsHref} aria-current={isToolsExact ? "page" : isToolsActive ? "true" : undefined}>
             購車工具
           </Link>
         )}
         {!foreign && (
-          <Link href={guidesHref} aria-current={isGuidesExact ? "page" : isGuidesActive ? "true" : undefined}>
+          <Link prefetch={false} href={guidesHref} aria-current={isGuidesExact ? "page" : isGuidesActive ? "true" : undefined}>
             購車指南
           </Link>
         )}
-        <Link href={faqHref} aria-current={isFaqActive ? "page" : undefined}>
+        <Link prefetch={false} href={faqHref} aria-current={isFaqActive ? "page" : undefined}>
           {foreign ? t("FAQs") : "常見 QA"}
         </Link>
       </div>

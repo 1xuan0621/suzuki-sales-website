@@ -30,7 +30,7 @@ export function pageMetadata(path: string, title: string, description: string, i
 export const siteSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": websiteId, url: `${siteUrl}/`, name: "SUZUKI 汽車顧問 張鈺漣", inLanguage: "zh-TW", publisher: { "@id": personId } },
+    { "@type": "WebSite", "@id": websiteId, url: `${siteUrl}/`, name: `SUZUKI 汽車顧問 ${dealer.fullName}`, inLanguage: "zh-TW", publisher: { "@id": personId } },
     {
       "@type": "Person", "@id": personId, name: dealer.fullName, alternateName: dealer.name, jobTitle: "SUZUKI 汽車顧問",
       url: `${siteUrl}/`, image: `${siteUrl}/images/avatar.jpg`,

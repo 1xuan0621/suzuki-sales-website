@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import ShowroomLoading from "@/components/car3d/ShowroomLoading";
 import Link from "next/link";
 import ContentShell, { ArticleSection } from "@/components/ContentShell";
 import Jimny3DToolClient from "@/components/tools/Jimny3DToolClient";
@@ -16,16 +17,14 @@ export default function Jimny3DToolPage() {
   return (
     <ContentShell label={meta.shortTitle} parentCrumb={{ href: "/tools", label: "購車工具" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
-      <div className="mx-auto max-w-5xl">
-        <header>
-          <p className="mb-2 text-xs font-bold tracking-wide text-brand">3D 改裝模擬 · 支援分享連結與圖卡下載</p>
-          <h1 className="text-3xl font-black leading-snug text-ink sm:text-4xl">Jimny 3D 改裝模擬器與配色預覽</h1>
-          <p className="mt-3 max-w-3xl text-base leading-8 text-ink-body">
-            線上試配台灣現行三門 Jimny 的 8 種官方車色與特製櫻花嫩粉，自由切換舉升兩吋、車頂架、側踏板、燻黑頭燈與後尾門樓梯。配好後可直接複製專屬網址，或一鍵下載 16:9 配置圖卡分享。
-          </p>
+      <div className="mx-auto max-w-5xl max-sm:-mx-2">
+        <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 className="text-[clamp(1.25rem,4vw,2rem)] font-black leading-snug text-ink">Jimny 3D 改裝模擬器</h1>
+          <a href="#vehicle-view" className="hidden min-h-11 items-center text-sm font-bold text-brand underline underline-offset-4 [@media(max-height:500px)]:inline-flex">跳到模型 ↓</a>
+          <p className="text-sm leading-6 text-ink-body [@media(max-height:500px)]:hidden">從範本開始，或自行搭配車色、車頂架和輪框。</p>
         </header>
 
-        <Suspense fallback={<div className="mt-6 h-[460px] rounded-card border border-stroke bg-surface-muted" />}>
+        <Suspense fallback={<ShowroomLoading jimny />}>
           <Jimny3DToolClient colors={jimny.detail.colors!} sourceUrl={jimny.detail.sourceUrl} />
         </Suspense>
 

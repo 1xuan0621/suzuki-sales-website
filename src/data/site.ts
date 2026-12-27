@@ -1,13 +1,13 @@
 import { getCarSpecifications } from "./specifications";
 import { decemberCampaign, type Promotion } from "./promotions";
 
-export const contentReviewedAt = "2026-09-07";
+export const siteUrl = "https://suzuki-taipei.com";
 
 export const eVitaraVersions = [
   { name: "2WD", priceTwd: 1150000 },
   { name: "ALLGRIP-e", priceTwd: 1230000 },
 ];
-export const eVitaraPriceSource = "https://www.taiwansuzuki.com.tw/slt/news/439";
+export const eVitaraPriceSource = "https://www.taiwansuzuki.com.tw/news/439";
 
 // 業務基本資料
 export const dealer = {
@@ -96,7 +96,7 @@ export const cars: Car[] = [
     name: "Swift",
     cardName: "Swift",
     subtitle: "靈活小車",
-    description: "日本進口，免插電輕油電",
+    description: "車長 386 cm，免插電輕油電",
     price: "73 萬起",
     detail: {
       tagline: "日本進口輕油電小車，好停又省油",
@@ -127,7 +127,7 @@ export const cars: Car[] = [
     name: "Jimny",
     cardName: "Jimny",
     subtitle: "硬派越野",
-    description: "三門四驅，升級 ACC 主動安全",
+    description: "四人座，三門分時四驅",
     price: "84.9 萬起",
     detail: {
       tagline: "方正三門四驅，2026 升級主動安全與 9 吋車機",
@@ -191,10 +191,10 @@ export const cars: Car[] = [
     name: "S-Cross",
     cardName: "S-Cross",
     subtitle: "跨界休旅",
-    description: "48V 輕油電，寬敞行李廂",
+    description: "前輪驅動，行李廂 430–440 L",
     price: "98 萬起",
     detail: {
-      tagline: "48V 輕油電家庭休旅，440L 寬敞行李廂與 360° 環景",
+      tagline: "48V 輕油電家庭休旅，行李廂 430–440 L（依椅背角度），配備 360° 環景",
       specs: getCarSpecifications("s-cross"),
       whoFor: "常載家人、嬰兒車與旅行行李的家庭",
       sourceUrl: "https://www.taiwansuzuki.com.tw/cars/s-cross",
@@ -220,7 +220,7 @@ export const cars: Car[] = [
     name: "Carry",
     cardName: "Carry",
     subtitle: "商用貨車",
-    description: "頭家首選，載重 915kg",
+    description: "貨台三邊可開，載重 915 kg",
     price: "49.9 萬起",
     detail: {
       tagline: "三邊可開貨台、載重 915 kg，頭家實用工作車",

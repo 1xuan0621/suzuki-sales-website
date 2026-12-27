@@ -51,7 +51,7 @@ export default function CatalogPriceTable({ rows, children }: { rows: typeof cat
             return (
               <tr key={`${row.id}-${row.version}`} className="hover:bg-brand-soft">
                 <th scope="row" className={`${cell} text-left`}>
-                  <Link href={`/cars/${row.id}`} className="inline-block py-0.5 font-extrabold underline decoration-stroke-strong underline-offset-4 hover:text-brand sm:text-base">
+                  <Link prefetch={false} href={`/cars/${row.id}`} className="inline-block py-0.5 font-extrabold underline decoration-stroke-strong underline-offset-4 hover:text-brand sm:text-base">
                     {row.name}{row.version && <span className="inline-block pl-1 text-xs font-bold">{row.version}</span>}
                   </Link>
                   <span className={secondary}>{row.efficiency}</span>

@@ -1,3 +1,5 @@
+import { dealer, siteUrl } from "@/data/site";
+
 export interface ShareCard3DOptions {
   sourceCanvas: HTMLCanvasElement;
   carId: string;
@@ -54,21 +56,7 @@ export function downloadCar3DShareCard(options: ShareCard3DOptions): boolean {
   const ctx = out.getContext("2d");
   if (!ctx) return false;
 
-  // Draw 3D canvas with aspect-ratio-preserving cover crop
-  const srcRatio = sourceCanvas.width / sourceCanvas.height;
-  const dstRatio = width / height;
-  let sx = 0;
-  let sy = 0;
-  let sw = sourceCanvas.width;
-  let sh = sourceCanvas.height;
-  if (srcRatio > dstRatio) {
-    sw = sourceCanvas.height * dstRatio;
-    sx = (sourceCanvas.width - sw) / 2;
-  } else {
-    sh = sourceCanvas.width / dstRatio;
-    sy = (sourceCanvas.height - sh) / 2;
-  }
-  ctx.drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, width, height);
+  ctx.drawImage(sourceCanvas, 0, 0, width, height);
 
   // Top-left pill badge
   const badgeText = `SUZUKI ${carName} 3D 線上配色 · ${environmentLabel}`;
@@ -124,7 +112,7 @@ export function downloadCar3DShareCard(options: ShareCard3DOptions): boolean {
 
   const accSummary = accessoryLabels.length > 0
     ? `已選配件：${accessoryLabels.join(" · ")}`
-    : "原廠外觀設定";
+    : "未加裝配件 · 外觀與車色為示意";
   ctx.fillStyle = "rgba(235, 240, 237, 0.9)";
   ctx.font = `500 20px ${FONT_STACK}`;
   ctx.fillText(accSummary, 40, barY + 86, 760);
@@ -133,10 +121,10 @@ export function downloadCar3DShareCard(options: ShareCard3DOptions): boolean {
   ctx.textAlign = "right";
   ctx.fillStyle = "#ffffff";
   ctx.font = `700 22px ${FONT_STACK}`;
-  ctx.fillText("SUZUKI 汽車顧問 張鈺漣", width - 36, barY + 44);
+  ctx.fillText(`SUZUKI 汽車顧問 ${dealer.fullName}`, width - 36, barY + 44);
   ctx.fillStyle = "rgba(220, 228, 224, 0.85)";
   ctx.font = `500 18px ${FONT_STACK}`;
-  ctx.fillText("suzuki-taipei.com/tools/3d-showroom", width - 36, barY + 82);
+  ctx.fillText(`${new URL(siteUrl).host}/tools/3d-showroom`, width - 36, barY + 82);
 
   try {
     const dataUrl = out.toDataURL("image/png");

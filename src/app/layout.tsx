@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { siteSchema, localizedSiteSchema, serializeJsonLd } from "@/data/seo";
+import { dealer } from "@/data/site";
 import { contentRoutes, siteUrl } from "@/data/content";
 import { localizedRoutes } from "@/data/locales";
 import SiteProviders from "@/components/SiteProviders";
@@ -9,7 +10,7 @@ import RootDocument from "@/components/RootDocument";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "SUZUKI 汽車顧問 張鈺漣",
+  title: `SUZUKI 汽車顧問 ${dealer.fullName}`,
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", sizes: "any", type: "image/svg+xml" }],
     apple: "/apple-touch-icon.png",

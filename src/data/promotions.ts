@@ -11,7 +11,7 @@ export interface Promotion {
 // Explicit Taiwan offsets prevent the offer period from depending on visitor timezone.
 export const decemberCampaign = {
   title: "2026 年 12 月購車禮遇",
-  reviewedAt: "2026-12-01",
+  reviewedAt: "2026-12-28",
   startsAt: "2026-12-01T00:00:00+08:00",
   // The official campaign includes December 31; January 1 is the exclusive end.
   endsAt: "2027-01-01T00:00:00+08:00",

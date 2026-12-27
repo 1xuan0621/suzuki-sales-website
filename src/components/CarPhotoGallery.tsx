@@ -112,11 +112,11 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
             src={currentImage}
             alt={`${car.name} ${label}`}
             fill
-            sizes={fullscreen ? (zoomed ? "200vw" : "100vw") : "(max-width: 544px) calc(100vw - 32px), 512px"}
+            sizes={fullscreen ? (zoomed ? "200vw" : "100vw") : "(max-width: 1023px) calc(100vw - 48px), 526px"}
             loading="eager"
             fetchPriority={!fullscreen && index === 0 ? "high" : undefined}
             draggable={false}
-            className={bottomCropRatio ? "select-none object-cover object-bottom" : fullscreen ? "select-none object-contain" : "select-none object-contain lg:object-cover"}
+            className={bottomCropRatio ? "select-none object-cover object-bottom" : "select-none object-contain"}
             onLoad={() => setLoadedImages((previous) => previous.includes(`${currentImage}-${fullscreen}`) ? previous : [...previous, `${currentImage}-${fullscreen}`])}
             onError={() => setFailedImages((previous) => [...previous, currentImage])}
           />
@@ -144,7 +144,7 @@ export default function CarPhotoGallery({ car, photos, expanded, onExpandedChang
 
   return (
     <>
-      <div className="relative aspect-video max-h-[36dvh] w-full flex-shrink-0 bg-surface-muted text-ink-muted lg:aspect-auto lg:min-h-[320px] lg:max-h-none lg:flex-1">
+      <div className={`relative max-h-[36dvh] w-full flex-shrink-0 bg-surface-muted text-ink-muted lg:max-h-none ${photos?.[0]?.bottomCropRatio ? "aspect-video lg:aspect-[4/3]" : "aspect-video"}`}>
         <button
           type="button"
           aria-label={`放大 ${car.name} ${label}`}

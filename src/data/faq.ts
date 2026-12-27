@@ -1,4 +1,4 @@
-import type { CarId } from "./site";
+import { dealer, type CarId } from "./site";
 import type { ContentSourceId } from "./content-sources";
 import { emergencyFaqs } from "./emergency-faqs";
 
@@ -14,8 +14,8 @@ export interface FaqItem {
 }
 
 export const faqPage = {
-  updatedAt: "2026-12-20",
-  title: "常見 QA｜購車、事故保險與 SUZUKI 車型問題｜張鈺漣",
+  updatedAt: "2026-12-28",
+  title: `常見 QA｜購車、事故保險與 SUZUKI 車型問題｜${dealer.fullName}`,
   description: "整理 SUZUKI 購車報價、訂金貸款、2026 隔熱紙規定、交車領牌、保養胎壓，以及停車被撞、飛石、爆胎、泡水與借車出險等車主常見問題。",
 };
 

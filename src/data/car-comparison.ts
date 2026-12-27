@@ -1,6 +1,5 @@
 import type { SiteLocale } from "./locales";
-import type { Car } from "./site";
-import { carVersions } from "./content";
+import { carVersions, type Car } from "./site";
 import { getCarSpecificationFacts } from "./specifications";
 
 export type ComparisonRow = {

@@ -161,6 +161,9 @@ const specifications: Record<CarId, {
       chargeStartPercent: 10,
       chargeEndPercent: 80,
       seats: 5,
+      // Empty weights in the six Taiwanese Suzuki spec sheets linked from site.ts,
+      // checked 2026-12-28. eVitara weights follow 2WD / ALLGRIP-e order.
+      curbWeightKg: [1789, 1889],
       dimensionsMm: [4275, 1800, 1635],
       bootLitres: 238,
       slidForwardBootLitres: 306,
@@ -179,6 +182,7 @@ const specifications: Record<CarId, {
       powerPs: 81,
       powerRpm: 5700,
       fuelEconomyKml: 24.5,
+      curbWeightKg: 945,
       dimensionsMm: [3860, 1735, 1480],
       bootLitres: 265,
       expandedBootLitres: 579,
@@ -194,6 +198,7 @@ const specifications: Record<CarId, {
       powerRpm: 6000,
       driveSystem: "4WD",
       driveModes: ["2H", "4H", "4L"],
+      curbWeightKg: 1125,
       dimensionsMm: [3650, 1645, 1705],
       fuelEconomyKml: 14.5,
       assistance: ["ACC", "DSBS II", "LDP"],
@@ -210,6 +215,7 @@ const specifications: Record<CarId, {
       // https://www.taiwansuzuki.com.tw/uploads/car_list/179204924427.pdf
       ...boosterjetHybridFacts,
       seats: 5,
+      curbWeightKg: 1285,
       dimensionsMm: [4170, 1775, 1600],
       driveSystem: "ALLGRIP",
       driveModes: ["Auto", "Sport", "Snow", "Lock"],
@@ -225,6 +231,7 @@ const specifications: Record<CarId, {
       // https://www.taiwansuzuki.com.tw/uploads/car_list/179015081377.pdf
       ...boosterjetHybridFacts,
       seats: 5,
+      curbWeightKg: 1330,
       dimensionsMm: [4305, 1785, 1585],
       fuelEconomyKml: 19.1,
       bootLitres: 440,
@@ -241,6 +248,7 @@ const specifications: Record<CarId, {
       // https://www.taiwansuzuki.com.tw/uploads/car_list/169336257999.pdf
       driveSystem: "RWD",
       seats: 2,
+      curbWeightKg: 1095,
       dimensionsMm: [4195, 1765, 1905],
       engineLitres: 1.5,
       powerPs: 96.6,

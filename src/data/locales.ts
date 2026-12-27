@@ -49,7 +49,7 @@ export const localizedRoutes = foreignLocales.flatMap((locale) => {
   return [
     { path: `/${locale}`, title: titles.home, updatedAt: "2026-12-06" },
     { path: `/${locale}/cars`, title: titles.catalog, updatedAt: "2026-12-06" },
-    ...cars.map((car) => ({ path: `/${locale}/cars/${car.id}`, title: titles.car(car.name), updatedAt: "2026-12-06" })),
+    ...cars.map((car) => ({ path: `/${locale}/cars/${car.id}`, title: titles.car(car.name), updatedAt: "2026-12-28" })),
     { path: `/${locale}/visit/beitou`, title: titles.visit, updatedAt: "2026-12-01" },
     { path: `/${locale}/faq`, title: titles.faq, updatedAt: "2026-12-01" },
   ].map((route) => ({ ...route, title: `${route.title} | ${dealer.fullName}` }));

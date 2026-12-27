@@ -16,12 +16,11 @@ export default function CarOwnershipCostPage() {
   return (
     <ContentShell label={meta.shortTitle} parentCrumb={{ href: "/tools", label: "購車工具" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-5xl max-sm:-mx-2">
         <header>
-          <p className="mb-2 text-xs font-bold tracking-wide text-brand">養車試算 · 台灣 2026 現行稅費級距</p>
-          <h1 className="text-3xl font-black leading-snug text-ink sm:text-4xl">2026 台灣養車成本計算機：牌照稅、燃料費與每月花費</h1>
-          <p className="mt-3 max-w-3xl text-base leading-8 text-ink-body">
-            把每年的使用牌照稅、公路養管費（原汽燃費）、油錢或充電費、保險、保養與停車費一次加總，快速估算養一台車平均每個月要預留多少預算。
+          <h1 className="text-2xl font-black leading-snug text-ink sm:text-4xl">台灣養車成本計算機</h1>
+          <p className="mt-2 text-sm leading-6 text-ink-body sm:text-base">
+            先選車款帶入稅費和油耗或電耗，再改成自己的里程、停車費與保險預算。月付車貸可另外加進來。
           </p>
         </header>
 
@@ -29,25 +28,25 @@ export default function CarOwnershipCostPage() {
           <CatalogOwnershipCostCalculator />
         </Suspense>
 
-        <ArticleSection title="台灣常見排氣量與車種年度稅費對照表">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+        <ArticleSection title="自用車每年稅費（元）">
+          <div className="max-sm:-mx-3">
+            <table className="w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-y border-stroke bg-surface-muted">
-                  <th scope="col" className="px-3 py-3 font-bold text-ink">車種與排氣量級距</th>
-                  <th scope="col" className="px-3 py-3 text-right font-bold text-ink">使用牌照稅（4 月）</th>
-                  <th scope="col" className="px-3 py-3 text-right font-bold text-ink">公路養管費（7 月）</th>
-                  <th scope="col" className="px-3 py-3 text-right font-bold text-ink">全年合計</th>
+                  <th scope="col" className="px-1 py-3 sm:px-3 font-bold text-ink">車種與排氣量</th>
+                  <th scope="col" className="whitespace-nowrap px-1 py-3 text-right sm:px-3 font-bold text-ink">牌照稅<span className="block font-normal sm:inline">（4 月）</span></th>
+                  <th scope="col" className="whitespace-nowrap px-1 py-3 text-right sm:px-3 font-bold text-ink">公路養管費<span className="block font-normal sm:inline">（7 月）</span></th>
+                  <th scope="col" className="whitespace-nowrap px-1 py-3 text-right sm:px-3 font-bold text-ink">全年合計</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stroke">
                 {taiwanTaxBrackets.map((item) => (
                   <tr key={item.id}>
-                    <th scope="row" className="px-3 py-3 font-medium text-ink">{item.label}</th>
-                    <td className="px-3 py-3 text-right tabular-nums">{item.licenseTax.toLocaleString()} 元</td>
-                    <td className="px-3 py-3 text-right tabular-nums">{item.fuelFee.toLocaleString()} 元</td>
-                    <td className="px-3 py-3 text-right font-bold tabular-nums text-brand">
-                      {(item.licenseTax + item.fuelFee).toLocaleString()} 元
+                    <th scope="row" className="px-1 py-3 sm:px-3 font-medium text-ink">{item.label.split("（")[0]}</th>
+                    <td className="whitespace-nowrap px-1 py-3 text-right sm:px-3 tabular-nums">{item.licenseTax.toLocaleString("zh-TW")}</td>
+                    <td className="whitespace-nowrap px-1 py-3 text-right sm:px-3 tabular-nums">{item.fuelFee.toLocaleString("zh-TW")}</td>
+                    <td className="whitespace-nowrap px-1 py-3 text-right sm:px-3 font-bold tabular-nums text-brand">
+                      {(item.licenseTax + item.fuelFee).toLocaleString("zh-TW")}
                     </td>
                   </tr>
                 ))}
@@ -55,7 +54,7 @@ export default function CarOwnershipCostPage() {
             </table>
           </div>
           <p className="text-xs text-ink-muted">
-            原「汽車燃料使用費」已更名為「公路使用養護安全管理費」，現行自用汽車費額與每年 7 月開徵時程維持；純電動車免徵使用牌照稅與公路養管費至 2030 年 12 月 31 日。
+            表列自用汽油車與臺北市純電動車。公路養管費原稱汽車燃料使用費，純電動車依現行規定免徵。臺北市純電動車牌照稅免徵至 2030 年底，其他縣市以車籍地公告為準。稅費與原廠能耗於 2026-12-28 核對。
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm font-bold text-brand">
             <Link href="/tools/car-loan-calculator" className="underline underline-offset-4 hover:text-brand-hover">
@@ -69,7 +68,7 @@ export default function CarOwnershipCostPage() {
             </Link>
           </div>
           <ReferenceDetails className="mt-4">
-            <SourceLinks ids={["licenseTaxTable", "fuelFeeRules", "thbFuelFee", "energyLabel"]} />
+            <SourceLinks ids={["licenseTaxTable", "fuelFeeRules", "thbFuelFee", "taipeiEvTax", "energyLabel"]} />
           </ReferenceDetails>
         </ArticleSection>
       </div>

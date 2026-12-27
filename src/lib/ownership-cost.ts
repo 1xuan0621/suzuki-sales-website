@@ -1,5 +1,4 @@
-import type { CarId } from "@/data/site";
-import { ownershipCarPresets, taiwanTaxBrackets, type TaxBracket } from "@/data/tools";
+import type { TaxBracket } from "@/data/tools";
 
 // Shared assumptions for the vehicle page example and the editable calculator.
 export const DEFAULT_OWNERSHIP = {
@@ -25,11 +24,4 @@ export function calculateOwnershipCost(bracket: TaxBracket, efficiency: number, 
   const monthlyAverage = Math.round(annualTotal / 12);
   const costPerKm = annualKm > 0 ? Math.round((annualTotal / annualKm) * 10) / 10 : 0;
   return { annualTotal, monthlyAverage, costPerKm, annualTax, annualEnergy, insurance, maintenance, parking, loan };
-}
-
-export function estimateOwnershipCost(carId: CarId) {
-  const preset = ownershipCarPresets.find((item) => item.carId === carId);
-  const bracket = taiwanTaxBrackets.find((item) => item.id === preset?.bracketId);
-  if (!preset || !bracket) throw new Error(`Missing ownership data for ${carId}`);
-  return calculateOwnershipCost(bracket, preset.efficiency, DEFAULT_OWNERSHIP);
 }

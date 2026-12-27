@@ -7,16 +7,31 @@ import { getCar, type CarId } from "./site";
 type Translations = Record<string, Record<ForeignLocale, string>>;
 
 const controls: Translations = {
+  "切換視角": { en: "Camera views", ja: "視点の切り替え", ko: "시점 선택" },
+  "車頭": { en: "Front", ja: "前方", ko: "전면" },
+  "車側": { en: "Side", ja: "側面", ko: "측면" },
+  "車尾": { en: "Rear", ja: "後方", ko: "후면" },
+  "俯視": { en: "Above", ja: "上方", ko: "위에서" },
+  "拖曳旋轉，雙指縮放。車色與配件為示意，請以實車為準。": {
+    en: "Drag to rotate and pinch to zoom. Actual colors and accessories may vary.",
+    ja: "ドラッグで回転、ピンチで拡大・縮小。色や装備は実車と異なる場合があります。",
+    ko: "드래그로 회전하고 두 손가락으로 확대하거나 축소하세요. 색상과 액세서리는 실물과 다를 수 있습니다.",
+  },
   "{model} 3D 線上賞車": { en: "{model} 3D showroom", ja: "{model} 3Dビューアー", ko: "{model} 3D 쇼룸" },
   "賞車場景": { en: "Showroom scene", ja: "背景を選択", ko: "배경 선택" },
   "{model} 原車 3D 外觀預覽": { en: "3D preview of the standard {model}", ja: "{model}の標準仕様の3Dプレビュー", ko: "{model} 기본 사양의 3D 미리보기" },
-  "{model} 3D 車身視角，可拖曳上下左右 360 度旋轉，滾輪或雙指縮放，支援方向鍵操作": {
-    en: "3D view of the {model}. Drag in any direction or use the arrow keys to rotate. Scroll or pinch to zoom.",
-    ja: "{model}の3Dビュー。上下左右にドラッグするか、矢印キーで回転できます。マウスホイールまたはピンチ操作で拡大・縮小できます。",
-    ko: "{model} 3D 보기. 상하좌우로 드래그하거나 방향키로 회전하세요. 마우스 휠이나 두 손가락으로 확대하고 축소할 수 있습니다.",
+  "{model} 3D 車身視角，可拖曳上下左右 360 度旋轉，點選後用滾輪或雙指縮放，支援方向鍵操作": {
+    en: "3D view of the {model}. Drag in any direction or use the arrow keys to rotate. Click before scrolling, or pinch to zoom.",
+    ja: "{model}の3Dビュー。上下左右にドラッグするか、矢印キーで回転できます。クリック後にマウスホイールまたはピンチ操作で拡大・縮小できます。",
+    ko: "{model} 3D 보기. 상하좌우로 드래그하거나 방향키로 회전하세요. 클릭 후 마우스 휠이나 두 손가락으로 확대하고 축소할 수 있습니다.",
   },
   "原車與{modified}比較": { en: "Compare configurations: Standard / {modified}", ja: "仕様を比較（標準仕様／{modified}）", ko: "사양 비교 (기본 사양 / {modified})" },
   "原車": { en: "Standard", ja: "標準仕様", ko: "기본 사양" },
+  "目前顯示原車示意圖，未套用選色或配件。": {
+    en: "This preview shows the standard car without your color or accessories.",
+    ja: "標準車のイメージです。選択した色やアクセサリーは反映されていません。",
+    ko: "선택한 색상과 액세서리가 반영되지 않은 기본 차량 이미지입니다.",
+  },
   "3D 載入失敗": { en: "Couldn't load the 3D model", ja: "3Dモデルを読み込めませんでした", ko: "3D 모델을 불러올 수 없습니다" },
   "重試": { en: "Try again", ja: "再試行", ko: "다시 시도" },
   "載入 3D 中…": { en: "Loading 3D model…", ja: "3Dモデルを読み込み中…", ko: "3D 모델 불러오는 중…" },
@@ -66,7 +81,7 @@ const options: Translations = {
   "露營車頂籃": { en: "Roof basket", ja: "ルーフバスケット", ko: "루프 바스켓" },
   "車尾單車架": { en: "Rear bike rack", ja: "リアサイクルキャリア", ko: "후면 자전거 캐리어" },
   "車頂箱（含橫桿）": { en: "Roof box with bars", ja: "バー付きルーフボックス", ko: "루프 박스와 가로바" },
-  "車頂橫桿": { en: "Roof crossbars", ja: "ルーフバー", ko: "루프 가로바" },
+  "僅裝車頂橫桿": { en: "Crossbars only", ja: "ルーフバーのみ", ko: "루프 가로바만" },
   "後保桿護板": { en: "Rear bumper guard", ja: "リアバンパーガード", ko: "뒤 범퍼 가드" },
   "三邊全開": { en: "Open all bed sides", ja: "三方のあおりを開く", ko: "적재함 3면 열기" },
   "載貨示意": { en: "Show cargo", ja: "積載イメージ", ko: "적재 모습" },

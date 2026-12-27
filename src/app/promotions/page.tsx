@@ -1,11 +1,11 @@
 import Link from "next/link";
 import ContentShell, { ArticleSection } from "@/components/ContentShell";
 import PromotionsBoard from "@/components/PromotionsBoard";
-import { homeCars } from "@/data/site";
+import { dealer, homeCars } from "@/data/site";
 import { carVersions } from "@/data/content";
 import { collectionSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
 
-const title = "SUZUKI 台灣最新購車優惠、試乘禮與貸款方案總整理｜張鈺漣";
+const title = `SUZUKI 台灣最新購車優惠、試乘禮與貸款方案總整理｜${dealer.fullName}`;
 const description = "一次查看 SUZUKI Swift、Jimny、Carry、eVitara、Vitara、S-Cross 台灣現行建議售價、當期官方購車優惠、試乘禮、貸款專案與貨物稅減徵說明。";
 
 export const metadata = pageMetadata("/promotions", title, description);
@@ -26,7 +26,7 @@ export default function PromotionsPage() {
           <p className="mb-2 text-xs font-bold tracking-wide text-brand">台灣 Suzuki 官方活動整理</p>
           <h1 className="text-3xl font-black leading-snug text-ink sm:text-4xl">SUZUKI 台灣最新購車優惠與貸款方案</h1>
           <p className="mt-3 max-w-3xl text-base leading-8 text-ink-body">
-            以下彙整台灣 Suzuki 現行各車款官方公告之當期優惠、試乘禮與分期專案，活動期間皆依台灣時間核對；期滿後將自動隱藏舊方案，避免顯示過期資訊。
+            先看適用車款及期限，再展開確認試乘、領牌和貸款條件。活動日期以台灣時間為準。
           </p>
         </header>
 
@@ -35,13 +35,13 @@ export default function PromotionsPage() {
         </section>
 
         <ArticleSection title="SUZUKI 台灣全車系建議售價總覽">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[440px] border-collapse text-left text-sm">
+          <div className="max-sm:-mx-3">
+            <table className="w-full border-collapse text-left text-[13px] sm:text-sm">
               <thead>
                 <tr className="border-y border-stroke bg-surface-muted">
-                  <th scope="col" className="px-3 py-3 font-bold text-ink">車款</th>
-                  <th scope="col" className="px-3 py-3 font-bold text-ink">定位</th>
-                  <th scope="col" className="px-3 py-3 text-right font-bold text-ink">台灣建議售價</th>
+                  <th scope="col" className="px-1 py-3 sm:px-3 font-bold text-ink">車款</th>
+                  <th scope="col" className="hidden px-3 py-3 font-bold text-ink sm:table-cell">定位</th>
+                  <th scope="col" className="px-1 py-3 sm:px-3 text-right font-bold text-ink">台灣建議售價</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stroke">
@@ -49,15 +49,16 @@ export default function PromotionsPage() {
                   const versions = carVersions(car.id);
                   return (
                     <tr key={car.id}>
-                      <th scope="row" className="px-3 py-3 font-bold text-ink">
-                        <Link href={`/cars/${car.id}`} className="text-brand underline underline-offset-4 hover:text-brand-hover">
-                          SUZUKI {car.name}
+                      <th scope="row" className="px-1 py-3 sm:px-3 font-bold text-ink">
+                        <Link prefetch={false} href={`/cars/${car.id}`} className="text-brand underline underline-offset-4 hover:text-brand-hover">
+                          <span className="max-sm:hidden">SUZUKI </span>{car.name}
                         </Link>
+                        <span className="block text-xs font-medium text-ink-muted sm:hidden">{car.subtitle}</span>
                       </th>
-                      <td className="px-3 py-3 text-ink-body">{car.subtitle}</td>
-                      <td className="px-3 py-3 text-right font-bold tabular-nums text-ink">
+                      <td className="hidden px-3 py-3 text-ink-body sm:table-cell">{car.subtitle}</td>
+                      <td className="px-1 py-3 sm:px-3 text-right font-bold tabular-nums text-ink">
                         {versions.length > 1
-                          ? versions.map((v) => `${v.name} ${(v.priceTwd / 10000).toLocaleString()} 萬`).join(" ／ ")
+                          ? versions.map(v => <span key={v.name} className="block whitespace-nowrap">{v.name} {v.priceTwd / 10000} 萬</span>)
                           : car.price}
                       </td>
                     </tr>

@@ -17,16 +17,36 @@ import {
 } from "@/components/car3d/configurations";
 import { carPosters } from "../car3d/posters";
 import { loadCarBuilder } from "../car3d/models";
-import type { mountCarScene } from "./scene";
+import type { CarSceneSession, mountCarScene } from "./scene";
 import { downloadCar3DShareCard } from "@/lib/share-card-3d";
-import { siteUrl } from "@/data/content";
+import { siteUrl } from "@/data/site";
 import styles from "./JimnyViewer.module.css";
 
 type ViewerStatus = "idle" | "loading" | "ready" | "failed";
 const emptyParts: ReadonlySet<string> = new Set();
 const zoomSteps = [minZoomPercent, 60, 75, 80, 100, 120, 140, 160, 180, maxZoomPercent];
 
+// Only sibling viewers on a single tool page share a WebGL context.
+export function useSceneSession() {
+  const session = useRef<CarSceneSession>({});
+  useEffect(() => {
+    const current = session.current;
+    return () => current.resources?.dispose();
+  }, []);
+  return session.current;
+}
+
+export interface Car3DPreset {
+  id: string;
+  label: string;
+  color: string;
+  parts: string[];
+  env: Car3DEnvironmentId;
+}
+
 export interface Car3DViewerProps {
+  presets?: readonly Car3DPreset[];
+  session?: CarSceneSession;
   carId: CarId;
   carName: string;
   colors: ColorOption[];
@@ -42,6 +62,8 @@ export interface Car3DViewerProps {
 }
 
 export default function Car3DViewer({
+  presets,
+  session,
   carId,
   carName,
   colors,
@@ -56,55 +78,65 @@ export default function Car3DViewer({
   hideTitle = false,
 }: Car3DViewerProps) {
   const t = createTranslate(labels ?? {});
-  const canvasLabel = t("{model} 3D 車身視角，可拖曳上下左右 360 度旋轉，滾輪或雙指縮放，支援方向鍵操作", { model: carName });
+  const canvasLabel = t("{model} 3D 車身視角，可拖曳上下左右 360 度旋轉，點選後用滾輪或雙指縮放，支援方向鍵操作", { model: carName });
   const config = car3DConfigs[carId];
   const sectionId = `${carId}-3d`;
   const titleId = `${carId}-3d-title`;
   const fallbackOfficialPaint: Car3DPaintOption =
     colors.find((c) => c.name === config.defaultColorName) ?? colors[0];
-  const resolvedInitialPaint: Car3DPaintOption = (() => {
-    if (!initialPaintName) return fallbackOfficialPaint;
-    if (carId === "jimny" && initialPaintName === jimnyCustomPaint.name) return jimnyCustomPaint;
-    return colors.find((c) => c.name === initialPaintName) ?? fallbackOfficialPaint;
-  })();
-  const resolvedInitialParts: ReadonlySet<string> = (() => {
-    if (!initialParts?.length) return emptyParts;
-    const allowed = new Map(config.accessories.map((item) => [item.id, item]));
+  function resolvePaint(name?: string) {
+    if (carId === "jimny" && name === jimnyCustomPaint.name) return jimnyCustomPaint;
+    return colors.find((color) => color.name === name) ?? fallbackOfficialPaint;
+  }
+
+  function resolveParts(ids?: string[]): ReadonlySet<string> {
+    if (!ids?.length) return emptyParts;
     const next = new Set<string>();
-    for (const id of initialParts) {
-      const acc = allowed.get(id);
-      if (!acc) continue;
-      if (acc.mount) {
-        for (const other of config.accessories) {
-          if (other.mount === acc.mount) next.delete(other.id);
-        }
-      }
-      next.add(acc.id);
+    for (const id of ids) {
+      // Older S-Cross links can include both. The roof box already has bars.
+      if (carId === "s-cross" && id === "crossBars" && next.has("roofBox")) continue;
+      const option = config.accessories.find(item => item.id === id);
+      if (option) addAccessory(next, option);
     }
     return next;
-  })();
-  const resolvedInitialEnv: Car3DEnvironmentId =
-    initialEnvironment === "urban" || initialEnvironment === "studio"
-      ? initialEnvironment
-      : defaultCarEnvironment;
+  }
+
+  function addAccessory(next: Set<string>, option: Car3DAccessoryOption) {
+    if (option.mount) {
+      for (const other of config.accessories) {
+        if (other.mount === option.mount) next.delete(other.id);
+      }
+    }
+    next.add(option.id);
+  }
 
   const host = useRef<HTMLDivElement>(null);
   const scene = useRef<ReturnType<typeof mountCarScene> | null>(null);
   const [status, setStatus] = useState<ViewerStatus>("idle");
   const [attempt, setAttempt] = useState(0);
-  const [paint, setPaint] = useState<Car3DPaintOption>(resolvedInitialPaint);
-  const [parts, setParts] = useState<ReadonlySet<string>>(resolvedInitialParts);
+  const [paint, setPaint] = useState<Car3DPaintOption>(() => resolvePaint(initialPaintName));
+  const [parts, setParts] = useState<ReadonlySet<string>>(() => resolveParts(initialParts));
   const [showStock, setShowStock] = useState(false);
-  const [environmentId, setEnvironmentId] = useState<Car3DEnvironmentId>(resolvedInitialEnv);
+  const [environmentId, setEnvironmentId] = useState<Car3DEnvironmentId>(initialEnvironment ?? defaultCarEnvironment);
   const [zoom, setZoom] = useState(1);
   const [panel, setPanel] = useState<"colors" | "parts">("colors");
+  const feedbackTimer = useRef<number | undefined>(undefined);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
 
   const ready = status === "ready";
+  const failed = status === "failed";
   const modCount = parts.size + (paint.custom ? 1 : 0);
   const original = showStock || modCount === 0;
   const zoomPercent = Math.round(zoom * 100);
   const effectivePaint: Car3DPaintOption = original && paint.custom ? fallbackOfficialPaint : paint;
+
+  useEffect(() => () => window.clearTimeout(feedbackTimer.current), []);
+
+  function feedback(message: string) {
+    window.clearTimeout(feedbackTimer.current);
+    setShareFeedback(message);
+    feedbackTimer.current = window.setTimeout(() => setShareFeedback(null), 3200);
+  }
 
   function stepZoom(dir: -1 | 1) {
     const target = dir > 0
@@ -129,9 +161,12 @@ export default function Car3DViewer({
         if (cancelled) return;
         scene.current = mountCarScene(element, {
           carId,
+          session,
           canvasLabel,
           createModel,
-          initialEnvironment: resolvedInitialEnv,
+          initialEnvironment: environmentId,
+          initialPaint: effectivePaint,
+          initialParts: original ? emptyParts : parts,
           capturePreview,
           onReady: () => {
             if (!cancelled) setStatus("ready");
@@ -147,21 +182,22 @@ export default function Car3DViewer({
       }
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        observer.disconnect();
+    const immediate = attempt > 0 || capturePreview || window.location.hash === `#${sectionId}` || !("IntersectionObserver" in window);
+    const observer = immediate ? null : new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && (syncUrl || entry.intersectionRatio >= 0.35)) {
+        observer?.disconnect();
         void start();
       }
-    });
-    if (attempt > 0 || capturePreview) void start();
-    else observer.observe(element);
+    }, { threshold: [0, 0.35] });
+    if (observer) observer.observe(element);
+    else void start();
     return () => {
       cancelled = true;
-      observer.disconnect();
+      observer?.disconnect();
       scene.current?.dispose();
       scene.current = null;
     };
-  }, [attempt, carId, canvasLabel]);
+  }, [attempt, carId, canvasLabel, sectionId, session, syncUrl]);
 
   useEffect(() => {
     if (ready) {
@@ -186,9 +222,10 @@ export default function Car3DViewer({
 
   useEffect(() => {
     if (!syncUrl || typeof window === "undefined") return;
-    const query = buildShareQuery();
-    const nextUrl = `${window.location.pathname}${query ? `?${query}` : ""}`;
-    window.history.replaceState(window.history.state, "", nextUrl);
+    const next = new URL(window.location.href);
+    for (const key of ["car", "color", "parts", "env"]) next.searchParams.delete(key);
+    for (const [key, value] of new URLSearchParams(buildShareQuery())) next.searchParams.set(key, value);
+    if (next.href !== window.location.href) window.history.replaceState(window.history.state, "", next);
   }, [syncUrl, carId, effectivePaint.name, environmentId, original, parts]);
 
   async function handleCopyShareLink() {
@@ -206,19 +243,21 @@ export default function Car3DViewer({
         textarea.style.opacity = "0";
         document.body.appendChild(textarea);
         textarea.select();
-        document.execCommand("copy");
-        textarea.remove();
+        try {
+          if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+        } finally {
+          textarea.remove();
+        }
       }
-      setShareFeedback("已複製配置連結");
+      feedback("已複製配置連結");
     } catch {
-      setShareFeedback("請手動複製網址列連結");
+      window.prompt("請複製這個配置連結", url);
     }
-    window.setTimeout(() => setShareFeedback(null), 2500);
   }
 
   function handleDownloadCard() {
     const snapshot = scene.current?.captureSnapshot();
-    if (!snapshot) return;
+    if (!snapshot) return feedback("無法產生圖卡，請重試或複製連結。");
     const accessoryLabels = config.accessories
       .filter((item) => !original && parts.has(item.id))
       .map((item) => item.label);
@@ -233,10 +272,7 @@ export default function Car3DViewer({
       accessoryLabels,
       environmentLabel: envLabel,
     });
-    if (ok) {
-      setShareFeedback("已下載配置圖卡");
-      window.setTimeout(() => setShareFeedback(null), 2500);
-    }
+    feedback(ok ? "已產生配置圖卡" : "無法下載圖卡，請重試或複製連結。");
   }
 
   function selectPaint(next: Car3DPaintOption) {
@@ -259,24 +295,37 @@ export default function Car3DViewer({
     if (!showStock && next.has(part.id)) {
       next.delete(part.id);
     } else {
-      if (part.mount) {
-        for (const other of config.accessories) {
-          if (other.mount === part.mount) next.delete(other.id);
-        }
-      }
-      next.add(part.id);
+      addAccessory(next, part);
       scene.current?.setView(part.view);
     }
     setParts(next);
     setShowStock(false);
   }
 
-  return (
-    <section id={sectionId} aria-labelledby={titleId} className={styles.viewer}>
-      <header className={styles.header}>
+  function applyPreset(preset: Car3DPreset) {
+    setPaint(resolvePaint(preset.color));
+    setParts(resolveParts(preset.parts));
+    setEnvironmentId(preset.env);
+    setShowStock(false);
+    scene.current?.resetView();
+  }
+
+  return <>
+    {presets && !failed && <div role="group" aria-label="熱門改裝範本" className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+      {presets.map(preset => (
+        <button key={preset.id} type="button" onClick={() => applyPreset(preset)}
+          aria-pressed={effectivePaint.name === preset.color && environmentId === preset.env &&
+            activePartIds.length === preset.parts.length && preset.parts.every(id => activePartIds.includes(id))}
+          className="min-h-11 cursor-pointer rounded-control border border-stroke-strong bg-surface px-1.5 py-1.5 text-sm font-bold text-ink-body hover:border-brand hover:text-brand aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white">
+          {preset.label}
+        </button>
+      ))}
+    </div>}
+    <section id={sectionId} aria-labelledby={titleId} className={styles.viewer} data-tool={hideTitle} data-failed={failed}>
+      <header id={hideTitle ? "vehicle-view" : undefined} className={styles.header}>
         <div className={styles.titleRow}>
           {hideTitle ? (
-            <p id={titleId} className={styles.titleText}>{t("{model} 3D 線上賞車", { model: carName })}</p>
+            <p id={titleId} className={styles.titleText}>{carName}</p>
           ) : (
             <h2 id={titleId}>{t("{model} 3D 線上賞車", { model: carName })}</h2>
           )}
@@ -292,19 +341,7 @@ export default function Car3DViewer({
             <span>{t(effectivePaint.name)}</span>
           </span>
         </div>
-        <div className={styles.headerActions}>
-          {enableShare && (
-            <div className={styles.shareGroup}>
-              <button type="button" className={styles.shareButton} onClick={handleCopyShareLink}>
-                複製分享連結
-              </button>
-              <button type="button" className={styles.shareButton} disabled={!ready} onClick={handleDownloadCard}>
-                下載配置圖卡
-              </button>
-              {shareFeedback && <span role="status" className={styles.shareFeedback}>{shareFeedback}</span>}
-            </div>
-          )}
-          <div role="group" aria-label={t("賞車場景")} className={styles.envPills}>
+        <div role="group" aria-label={t("賞車場景")} className={styles.envPills}>
           {config.environments.map((item) => (
             <button
               key={item.id}
@@ -317,52 +354,58 @@ export default function Car3DViewer({
             </button>
           ))}
         </div>
-        </div>
       </header>
 
       <div className={styles.columns}>
-        <div className={styles.stage}>
-          {!ready && (
-            <Image
-              src={carPosters[carId]}
-              alt={t("{model} 原車 3D 外觀預覽", { model: carName })}
-              fill
-              sizes="(max-width: 860px) 92vw, 760px"
-              className={styles.poster}
-            />
-          )}
-          <div ref={host} className={styles.surface} />
+        <div className={styles.preview}>
+          <div className={styles.stage}>
+            {!ready && (
+              <Image
+                src={carPosters[carId]}
+                loading={syncUrl ? "eager" : "lazy"}
+                alt={t("{model} 原車 3D 外觀預覽", { model: carName })}
+                fill
+                sizes="(max-width: 860px) 92vw, 760px"
+                className={styles.poster}
+              />
+            )}
+            <div ref={host} className={styles.surface} />
 
-          {ready && modCount > 0 && (
-            <div role="group" aria-label={t("原車與{modified}比較", { modified: t(config.compareModLabel) })} className={styles.compare}>
-              <button type="button" aria-pressed={original} onClick={() => setShowStock(true)}>
-                {t("原車")}
-              </button>
-              <button
-                type="button"
-                aria-label={t(config.compareModLabel)}
-                aria-pressed={!original}
-                onClick={() => setShowStock(false)}
-              >
-                {t(config.compareModLabel)} <span>{modCount}</span>
-              </button>
-            </div>
-          )}
+            {ready && modCount > 0 && (
+              <div role="group" aria-label={t("原車與{modified}比較", { modified: t(config.compareModLabel) })} className={styles.compare}>
+                <button type="button" aria-pressed={original} onClick={() => setShowStock(true)}>
+                  {t("原車")}
+                </button>
+                <button
+                  type="button"
+                  aria-label={t(config.compareModLabel)}
+                  aria-pressed={!original}
+                  onClick={() => setShowStock(false)}
+                >
+                  {t(config.compareModLabel)} <span>{modCount}</span>
+                </button>
+              </div>
+            )}
 
-          {!ready && (
-            <div className={styles.loadStatus} role="status">
-              {status === "failed" ? (
-                <>
-                  {t("3D 載入失敗")}
-                  <button type="button" onClick={() => setAttempt((value) => value + 1)}>
-                    {t("重試")}
-                  </button>
-                </>
-              ) : (
-                t("載入 3D 中…")
-              )}
-            </div>
-          )}
+            {!ready && (
+              <div className={styles.loadStatus} role="status">
+                {failed ? (
+                  <>
+                    {t("3D 載入失敗")}
+                    <button type="button" onClick={() => setAttempt((value) => value + 1)}>
+                      {t("重試")}
+                    </button>
+                  </>
+                ) : (
+                  t("載入 3D 中…")
+                )}
+              </div>
+            )}
+          </div>
+          <div role="group" aria-label={t("切換視角")} className={styles.angles}>
+            {([["front", "車頭"], ["side", "車側"], ["rear", "車尾"], ["roof", "俯視"]] as const).map(([view, label]) =>
+              <button key={view} type="button" disabled={!ready} onClick={() => scene.current?.setView(view)}>{t(label)}</button>)}
+          </div>
         </div>
 
         <aside aria-label={t("{model} 外觀設定", { model: carName })} className={styles.settings} data-panel={panel}>
@@ -523,6 +566,25 @@ export default function Car3DViewer({
           </div>
         </aside>
       </div>
+      <footer className={styles.viewerFooter}>
+        {failed ? <>
+          <p>{t("目前顯示原車示意圖，未套用選色或配件。")}</p>
+          <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.sourceLink}>
+            {t("官方車色")} ↗
+          </a>
+        </> : <p>{t("拖曳旋轉，雙指縮放。車色與配件為示意，請以實車為準。")}</p>}
+        {enableShare && !failed && (
+          <div className={styles.shareGroup}>
+            <button type="button" className={styles.shareButton} onClick={handleCopyShareLink}>
+              複製分享連結
+            </button>
+            <button type="button" className={styles.shareButton} disabled={!ready} onClick={handleDownloadCard}>
+              下載配置圖卡
+            </button>
+            {shareFeedback && <span role="status" className={styles.shareFeedback}>{shareFeedback}</span>}
+          </div>
+        )}
+      </footer>
     </section>
-  );
+  </>;
 }

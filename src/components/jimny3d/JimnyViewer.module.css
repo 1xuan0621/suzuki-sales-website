@@ -62,11 +62,21 @@
   margin: 0;
 }
 
-.headerActions {
+.viewer[data-tool="true"] {
+  margin-top: 12px;
+}
+
+.viewerFooter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
 }
 
 .shareGroup {
@@ -77,7 +87,7 @@
 }
 
 .shareButton {
-  min-height: 34px;
+  min-height: 40px;
   padding: 4px 11px;
   border-radius: 999px;
   border: 1px solid #d5d2ca;
@@ -140,7 +150,7 @@
 }
 
 .envPills button {
-  min-height: 30px;
+  min-height: 36px;
   padding: 3px 11px;
   border-radius: 999px;
   font-size: 0.76rem;
@@ -168,16 +178,43 @@
   grid-template-columns: minmax(0, 1fr) 296px;
 }
 
+.preview {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.angles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.angles button {
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.angles button + button { border-left: 1px solid var(--line); }
+.angles button:enabled:hover { background: #edf3ed; }
+.angles button:disabled { opacity: 0.5; }
+.angles button:focus-visible { outline-offset: -4px; }
+
 .stage {
+  flex: 1 0 auto;
   position: relative;
   isolation: isolate;
   min-width: 0;
-  min-height: clamp(400px, 38vw, 460px);
+  min-height: clamp(350px, 34vw, 420px);
   overflow: hidden;
   background: radial-gradient(circle at 50% 35%, #d6d9ce 0%, #9b998c 100%);
 }
 
 .poster {
+  z-index: 1;
+  pointer-events: none;
   object-fit: cover;
 }
 
@@ -212,7 +249,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 29px;
+  min-height: 36px;
   padding: 3px 10px;
   border-radius: 999px;
   color: #4f5851;
@@ -259,7 +296,9 @@
 }
 
 .loadStatus button {
-  margin-left: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: 4px;
   text-decoration: underline;
   font-weight: 800;
   color: var(--suzuki);
@@ -567,8 +606,20 @@
   transform: translateX(12px);
 }
 
+/* Leave room for the camera buttons on a short laptop display. */
+@media (min-width: 861px) and (min-height: 501px) and (max-height: 820px) {
+  .viewer[data-tool="true"] {
+    .header { padding-block: 6px; }
+    .stage { min-height: clamp(310px, calc(100svh - 370px), 420px); }
+    .settings { padding: 10px 14px; gap: 8px; }
+    .viewControls { padding-bottom: 8px; }
+    .partsSection { padding-top: 8px; }
+    .settingTitle { margin-bottom: 5px; }
+  }
+}
+
 /* Tablet & Mobile */
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
   .columns {
     display: block;
   }
@@ -662,16 +713,45 @@
   }
 
   .header {
-    padding: 10px 12px;
-    gap: 8px;
+    padding: 7px 10px;
+    gap: 4px;
+
   }
 
+  .titleRow { gap: 6px; }
+  .header h2, .titleText { font-size: 1rem; }
+  .activePaintPill { padding: 3px 6px; line-height: 1.35; }
   .envPills button {
-    padding: 3px 12px;
+    padding: 3px 8px;
     font-size: 0.74rem;
   }
 
   .stage {
-    height: clamp(248px, 74vw, 360px);
+    height: clamp(212px, min(71vw, 36svh), 340px);
   }
+}
+
+@media (pointer: coarse) {
+  .partPill, .shareButton, .mobileTabs button, .customColorPill { min-height: 44px; }
+  .sourceLink, .clearButton { display: inline-flex; align-items: center; min-height: 40px; }
+}
+
+/* Keep the model and controls together on short landscape screens. */
+@media (min-width: 540px) and (max-height: 500px) {
+  .viewer { scroll-margin-top: 4px; }
+  .header { padding: 5px 10px; scroll-margin-top: 4px; }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 270px; align-items: start; }
+  .stage { height: clamp(170px, calc(100svh - 112px), 365px); }
+  .settings { border-top: 0; border-left: 1px solid var(--line); align-content: start; padding: 6px; }
+}
+
+.viewer[data-failed="true"] :is(.angles, .settings, .envPills, .activePaintPill) { display: none; }
+.viewer[data-failed="true"] .columns { display: block; }
+.viewer[data-failed="true"] .stage { height: clamp(260px, 45vw, 430px); background: var(--surface-soft); }
+.viewer[data-failed="true"] .poster { object-fit: contain; }
+.viewer[data-failed="true"] .loadStatus { padding-block: 0; }
+.viewer[data-failed="true"] .sourceLink { display: inline-flex; min-height: 44px; align-items: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer button, .partPill, .switchTrack, .switchThumb { transition: none; }
 }

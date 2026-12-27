@@ -3,11 +3,11 @@ import { carFaqs } from "@/data/faq";
 import ContactLinks from "@/components/ContactLinks";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cars, getCar, eVitaraPriceSource } from "@/data/site";
-import { carPages, carTitle, carVersions } from "@/data/content";
+import { cars, getCar, eVitaraPriceSource, type CarId } from "@/data/site";
+import { carPages, carTitle } from "@/data/content";
 import { catalogPrices } from "@/data/catalog-prices";
 import { DEFAULT_LOAN } from "@/data/constants";
-import { DEFAULT_OWNERSHIP, estimateOwnershipCost } from "@/lib/ownership-cost";
+import { DEFAULT_OWNERSHIP } from "@/lib/ownership-cost";
 import { getGuide } from "@/data/guides";
 import { carSchema, pageMetadata, serializeJsonLd } from "@/data/seo";
 import ContentShell, { ArticleSection } from "@/components/ContentShell";
@@ -26,32 +26,45 @@ type Props = { params: Promise<{ slug: string }> };
 const formatAmount = new Intl.NumberFormat("zh-TW").format;
 const toolLink = "inline-flex min-h-10 items-center text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover";
 
-function JimnyBudget() {
-  const price = catalogPrices.find((row) => row.id === "jimny")!;
-  const cost = estimateOwnershipCost("jimny");
+function CarBudget({ id }: { id: CarId }) {
+  const prices = catalogPrices.filter(row => row.id === id);
   const { ratio, months, annualRate, fee, balloon } = DEFAULT_LOAN;
-  const { annualKm, fuelPrice, annualInsurance, annualMaintenance, monthlyParking } = DEFAULT_OWNERSHIP;
-  return <div className="rounded-control bg-brand-soft px-3 pt-3 pb-1">
-    <dl className="grid grid-cols-3 gap-1 text-center text-xs text-ink-body tabular-nums">
-      {([
-        ["頭期款", price.downPayment],
-        ["每月車貸", price.monthly],
-        ["一年養車費", cost.annualTotal],
-      ] as const).map(([label, value]) => <div key={label}>
-        <dt>{label}</dt>
-        <dd className="mt-1 font-bold text-ink min-[360px]:text-sm sm:text-base">{formatAmount(value)} 元</dd>
-      </div>)}
-    </dl>
-    <details className="mt-2 text-xs leading-5 text-ink-body">
-      <summary className="cursor-pointer py-1 font-bold">試算條件與明細（養車費不含車貸）</summary>
-      <p>頭期 {100 - ratio}%、年利率 {annualRate}%、{months} 期本息平均攤還，手續費 {fee} 元、尾款 {balloon} 元。實際條件依核貸結果。</p>
-      <p className="mt-1">假設年行駛 {formatAmount(annualKm)} 公里、油耗 {price.efficiency}、每公升 {fuelPrice} 元，年油費約 {formatAmount(cost.annualEnergy)} 元、稅費 {formatAmount(cost.annualTax)} 元。另估每年保險 {formatAmount(annualInsurance)} 元、保養 {formatAmount(annualMaintenance)} 元及每月停車 {formatAmount(monthlyParking)} 元。</p>
-    </details>
-    <div className="flex flex-wrap justify-between gap-x-2">
-      <Link href={`/tools/car-loan-calculator?price=${price.priceTwd}`} prefetch={false} className={toolLink}>調整車貸試算 →</Link>
-      <Link href="/tools/car-ownership-cost?car=jimny" prefetch={false} className={toolLink}>試算養車費 →</Link>
+  const { annualKm, fuelPrice, electricPrice, annualInsurance, annualMaintenance, monthlyParking } = DEFAULT_OWNERSHIP;
+  const electric = id === "e-vitara";
+  return <section aria-label="購車與養車預算範例" className="mt-4 rounded-card border border-brand-stroke bg-brand-soft px-3 pt-2 pb-1 sm:px-5">
+    <div className={electric ? "grid gap-2 sm:grid-cols-2 sm:gap-8" : ""}>
+      {prices.map(price => {
+        const ownership = `/tools/car-ownership-cost?car=${id}${price.version ? `&version=${price.version}` : ""}`;
+        return <div key={price.priceTwd} className={`border-b border-brand-stroke pt-1 ${electric ? "" : "md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:pb-3"}`}>
+          {price.version && <p className="mb-2 text-sm font-bold">{price.version} · {price.priceTwd / 10000} 萬</p>}
+          <dl className="grid grid-cols-3 gap-1 text-center text-xs text-ink-body tabular-nums">
+            {([
+              ["頭期款", price.downPayment],
+              ["每月車貸", price.monthly],
+              ["年養車費", price.annualTotal],
+            ] as const).map(([label, value]) => <div key={label}>
+              <dt>{label}</dt>
+              <dd className="mt-1 font-bold text-ink min-[360px]:text-sm sm:text-base">{formatAmount(value)} 元</dd>
+            </div>)}
+          </dl>
+          <div className="flex flex-wrap justify-between gap-x-2 md:gap-x-5">
+            <Link href={`/tools/car-loan-calculator?price=${price.priceTwd}`} prefetch={false} className={toolLink}>
+              {price.version && <span className="sr-only">{price.version} </span>}調整車貸試算 →
+            </Link>
+            <Link href={ownership} prefetch={false} className={toolLink}>
+              {price.version && <span className="sr-only">{price.version} </span>}試算養車費 →
+            </Link>
+          </div>
+        </div>;
+      })}
     </div>
-  </div>;
+    <details className="text-xs leading-5 text-ink-body sm:text-sm">
+      <summary className="min-h-10 cursor-pointer py-2.5 font-bold">試算範例與條件（養車費不含車貸）</summary>
+      <p>頭期 {100 - ratio}%、年利率 {annualRate}%、{months} 期本息平均攤還，手續費 {fee} 元、尾款 {balloon} 元。實際條件依核貸結果。</p>
+      <p className="mt-1">假設年行駛 {formatAmount(annualKm)} 公里，{electric ? `每度電 ${electricPrice}` : `每公升油 ${fuelPrice}`} 元，每年保險 {formatAmount(annualInsurance)} 元、保養 {formatAmount(annualMaintenance)} 元，每月停車 {formatAmount(monthlyParking)} 元。</p>
+      {prices.map(price => <p key={price.priceTwd} className="my-1">{price.version} {price.efficiency}，年{electric ? "電" : "油"}費約 {formatAmount(price.annualEnergy)} 元、年稅費 {formatAmount(price.annualTax)} 元{electric ? "（臺北市）" : ""}。</p>)}
+    </details>
+  </section>;
 }
 
 export const dynamicParams = false;
@@ -69,7 +82,6 @@ export default async function CarPage({ params }: Props) {
   const focus = content.buyingFocus;
   const usage = carUsage[car.id];
   const ownerExperience = ownerExperiences[car.id];
-  const versions = carVersions(car.id);
   const priorityFaqs = focus?.faqIds.map((id) => carFaqs[car.id].find((item) => item.id === id)!) || [];
   const remainingFaqs = carFaqs[car.id].filter((item) => !focus?.faqIds.includes(item.id));
   const relatedGuides = content.relatedGuides.map(getGuide).filter((guide) => guide !== undefined);
@@ -81,9 +93,9 @@ export default async function CarPage({ params }: Props) {
         <h1 className="text-4xl font-black leading-tight tracking-tight text-ink sm:text-5xl">
           SUZUKI {car.name}
         </h1>
-        {focus ? <p className="mt-3 text-xl font-black leading-8 text-ink-body sm:text-2xl">{focus.heading}</p>
-          : <p className="mt-3 text-xl font-bold text-ink-body">{car.detail.tagline}</p>}
-        <p className="mt-4 text-[15px] leading-8 text-ink-body">{content.introduction}</p>
+        {focus ? <p className="mt-1 text-xl font-black leading-8 text-ink-body sm:text-2xl">{focus.heading}</p>
+          : <p className="mt-1 text-xl font-bold text-ink-body">{car.detail.tagline}</p>}
+        <p className="mt-2 text-[15px] leading-7 text-ink-body">{content.introduction}</p>
       </div>
       <div className={styles.gallery}>
         <CarPageGallery car={car} />
@@ -97,18 +109,18 @@ export default async function CarPage({ params }: Props) {
             </p>
             {car.id === "jimny" && <a href="#jimny-five-door" className={toolLink}>五門版在台灣有賣嗎？</a>}
           </div>
-          <div className="w-fit max-w-full"><CarCompareButton car={car} locale="zh-TW" compact /></div>
+          <div className="w-fit max-w-full"><CarCompareButton car={car} locale="zh-TW" /></div>
         </div>
-        {car.id === "jimny" ? <JimnyBudget /> : <div className="flex flex-wrap gap-x-5">
-          {versions.map(({ name, priceTwd }) => (
-            <Link key={name} href={`/tools/car-loan-calculator?price=${priceTwd}`} prefetch={false} className={toolLink}>
-              {versions.length > 1 ? `${name} ${priceTwd / 10000} 萬` : car.name} 車貸試算 →
-            </Link>
-          ))}
-        </div>}
         <ContactLinks carId={car.id} entry="car-page" compact />
       </div>
     </div>
+    <CarBudget id={car.id} />
+    <nav aria-label={`${car.name} 車款資訊`} className="mt-4 flex flex-wrap justify-between gap-x-3 border-y border-stroke text-sm font-bold text-brand sm:justify-start sm:gap-x-8">
+      {[[`#${car.id}-3d`, "3D 賞車"], ["#specifications", "主要規格"], ["#test-drive", "試乘重點"], ["#faq", "常見問答"]].map(([href, label]) =>
+        <a key={href} href={href} className={toolLink}>{label}</a>)}
+      <Link href={`/tools/parking-check?car=${car.id}`} prefetch={false} className={toolLink}>車位檢測 →</Link>
+      <Link href={`/?car=${car.id}#contact`} prefetch={false} className={toolLink}>留言詢問 →</Link>
+    </nav>
     {!!car.detail.colors?.length &&
       <Car3DViewer carId={car.id} carName={car.name} colors={car.detail.colors} sourceUrl={car.detail.sourceUrl} enableShare sharePath={car.id === "jimny" ? "/tools/jimny-3d" : "/tools/3d-showroom"} />}
     {focus && <section aria-labelledby="buying-focus-heading" className="mt-8">
@@ -156,7 +168,7 @@ export default async function CarPage({ params }: Props) {
         {car.id === "swift" && <li><Link href="/guides/swift-vs-fit-mazda2" className="underline underline-offset-4 hover:text-brand-hover">Swift vs Honda FIT vs Mazda2 台灣小車比較</Link></li>}
         {car.id === "jimny" && <li><Link href="/tools/jimny-3d" className="underline underline-offset-4 hover:text-brand-hover">Jimny 3D 改裝模擬器（含分享圖卡下載）</Link></li>}
         <li><Link href={`/tools/car-ownership-cost?car=${car.id}`} prefetch={false} className="underline underline-offset-4 hover:text-brand-hover">試算 {car.name} 年度稅費與養車成本</Link></li>
-        <li><Link href="/tools/parking-check" className="underline underline-offset-4 hover:text-brand-hover">檢測家中機械車位停不停得下 {car.name}</Link></li>
+        <li><Link href={`/tools/parking-check?car=${car.id}`} prefetch={false} className="underline underline-offset-4 hover:text-brand-hover">檢查機械車位尺寸能否容納  {car.name}</Link></li>
         <li><Link href="/guides" className="underline underline-offset-4 hover:text-brand-hover">購車指南：從預算到交車</Link></li>
         {content.relatedCars.map((id) => <li key={id}><Link href={`/cars/${id}`} className="underline underline-offset-4 hover:text-brand-hover">了解 SUZUKI {getCar(id)!.name}</Link></li>)}
         <li><Link href="/visit/beitou" className="underline underline-offset-4 hover:text-brand-hover">北投所交通與預約資訊</Link></li>
