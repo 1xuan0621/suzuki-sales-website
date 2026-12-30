@@ -138,7 +138,7 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
               <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dealer.location.replace("｜", " "))}`}
                 target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">查看地圖 ↗</a>
               <Link prefetch={false} href="/visit/beitou" className="inline-flex min-h-11 items-center underline underline-offset-4">交通與試乘</Link>
-              <a href="#contact" className="inline-flex min-h-11 items-center underline underline-offset-4">留言諮詢</a>
+              <a href="#contact" data-track-event="consultation_click" className="inline-flex min-h-11 items-center underline underline-offset-4">留言諮詢</a>
             </div>
             <div className="flex gap-2">
               <a
