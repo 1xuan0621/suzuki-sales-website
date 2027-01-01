@@ -108,19 +108,10 @@ export default function HomePageClient({ introduction, mobileIntroduction, jimny
           </section>
 
           <section id="cars" aria-labelledby="home-cars-heading" className="mx-auto mt-5 w-[calc(100%-28px)] scroll-mt-4 sm:mt-7 sm:w-[calc(100%-88px)]">
-            <div className="flex flex-wrap items-center justify-between gap-x-2">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2 sm:mb-4">
               <h2 id="home-cars-heading" className="text-xl font-bold text-ink sm:text-[28px]">找到適合你的 Suzuki</h2>
               <Link prefetch={false} href="/cars" className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-hover">車款比較 <span aria-hidden="true">→</span></Link>
             </div>
-            <nav aria-label="快速選車" className="mb-3 mt-1 grid grid-cols-4 divide-x divide-stroke overflow-hidden rounded-control border border-stroke bg-surface text-[13px] font-bold sm:my-4 sm:text-base">
-              {[
-                ["/cars#prices", "價格表"],
-                ["/tools/3d-showroom", "3D 賞車"],
-                ["/tools/parking-check", "車位檢測"],
-                ["#loan-calculator", "車貸試算"],
-              ].map(([href, label]) => <Link key={href} prefetch={false} href={href}
-                className="flex min-h-11 items-center justify-center text-ink-body hover:bg-brand-soft hover:text-brand focus-visible:-outline-offset-4">{label}</Link>)}
-            </nav>
             {carCards}
             <div className="mt-2 flex flex-wrap justify-between gap-x-3 text-sm font-bold text-brand">
               <Link prefetch={false} href="/promotions" className="inline-flex min-h-11 items-center underline underline-offset-4">當月購車優惠 →</Link>
