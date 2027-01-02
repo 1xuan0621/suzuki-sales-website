@@ -219,7 +219,7 @@ AI 多模態本期可見頁面為 CARRY 2、SWIFT 2、e VITARA 1、Jimny 1 次�
 
 網站以單一 Google tag 安裝，沒有 GTM 或第二套追蹤。`NEXT_PUBLIC_GA_MEASUREMENT_ID` 留空時不載入分析；僅正式 production build、hostname 精確為 `suzuki-taipei.com` 且 ID 格式有效時啟用。本機／預覽即使有 ID 也不啟用。
 
-正式啟用順序（需取得正式設定及部署授權）：
+變更 GA4 正式設定前須取得授權。啟用步驟如下。
 
 1. 唯讀核對是否已有本站 GA4 property／Web data stream；沿用適合的既有資料串流，不重複裝標籤。若尚無資料串流，由管理者建立並提供 Measurement ID；不需要提供私人 API 金鑰。
 2. 資料串流關閉 Enhanced measurement 的自動頁面變更、表單、外連等蒐集；本站自行送事件。程式已設定 `send_page_view: false`，並關閉 Google signals／廣告個人化訊號。
@@ -317,7 +317,7 @@ AI 報表用來觀察哪些頁面被呈現，業務成效仍由既有 Organic Se
 - 按實際變更核對官方售價、規格、優惠及來源；不要隨部署改動未重新核對的日期。
 - 顧問核對選車建議與交車作業；北投免費停車依業主確認，試乘車與日期仍需預約確認，不虛構體驗。
 - 圖片來源、顧問合照及備用素材依 [素材紀錄](IMAGE_ASSETS.md) 維護。
-- 依 [最小驗證](TESTING.md) 選受影響範圍；正式設定與 push／部署須另有明確授權，Vercel 商用資格仍待確認。
+- 依 [最小驗證](TESTING.md) 選受影響範圍，授權原則見 [AGENTS.md](../AGENTS.md)。Vercel 商用資格仍待確認。
 - 發布後核對此次變動頁面及首頁／robots／sitemap；路由清單取現行輸出，不沿用歷史頁數。GSC 收錄與本機路由成功分開判讀。
 - 實際收件與通知依私人紀錄核對；主動全鏈路表單測試須另行授權。
 

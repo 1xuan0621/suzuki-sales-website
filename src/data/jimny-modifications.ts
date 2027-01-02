@@ -8,7 +8,7 @@ export const jimnyModificationsGuide: Guide = {
   description: "Jimny 通勤一定要換 AT 胎嗎？升高兩吋能合法上路嗎？整理輪胎、避震、車頂架、2026 感知器與保固確認清單，先弄懂用途再決定改裝。",
   introduction: "通勤與偶爾露營可先用原廠配置。AT 胎偏向兼顧非鋪裝路，車頂架增加載物位置；升高則涉及車高變更規定。按路況與行李需求挑項目，比一次買齊套件更實際。",
   publishedAt: "2026-10-07",
-  updatedAt: "2026-12-12",
+  updatedAt: "2027-01-02",
   reviewedAt: "2026-10-07",
   image: "/images/jimny.jpg",
   sourceIds: ["jimny", "allTerrainTyres", "vehicleEquipment", "vehicleModificationRules", "roofRackRules", "service"],
@@ -57,7 +57,11 @@ export const jimnyModificationsGuide: Guide = {
         { title: "非固定式置放架", answer: "可徒手拆裝", facts: [{ label: "監理程序", text: "免辦變更登記檢驗；仍須固定妥當，符合裝載與尺寸規定。" }] },
       ],
       points: [
-        { label: "架體與行李重量要相加", text: "車頂架本身加上行李的總重量，不能超過車頂與架體標示的行駛承重上限。裝好並放上裝備後記得量總高，再核對住家、商場入口與車位限高。" },
+        {
+          label: "架體與行李重量要相加",
+          text: "車頂架本身加上行李的總重量，不能超過車頂與架體標示的行駛承重上限。裝好並放上裝備後記得量總高，再核對住家、商場入口與車位限高。",
+          link: { href: "/tools/jimny-3d?parts=rack", label: "用 3D 比較 Jimny 加裝車頂架前後的外觀" },
+        },
         {
           label: "保桿、輪拱與感知器",
           text: "看到「Jimny 三門適用」時，先請店家確認料號對應 JB64 還是 JB74，再核對年式。施工前列明雷達、攝影機位置與校正需求，完工後檢查警示及功能，有異常就回廠處理。",

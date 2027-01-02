@@ -25,7 +25,7 @@ export const toolPages: Record<
 > = {
   jimny3d: {
     path: "/tools/jimny-3d",
-    updatedAt: "2026-12-28",
+    updatedAt: "2027-01-02",
     shortTitle: "Jimny 3D 改裝模擬器",
     title: `Jimny 3D 改裝模擬器與配色預覽｜車色、舉升兩吋、車頂架一鍵分享｜${dealer.fullName}`,
     description: "線上 360 度試配 SUZUKI Jimny 8 種官方車色與櫻花嫩粉特製漆，自由切換舉升兩吋、車頂架、側踏板、燻黑頭燈與後尾門樓梯，支援一鍵複製分享連結與下載 16:9 配置圖卡。",

@@ -8,7 +8,7 @@ export const jimnyHistoryGuide: Guide = {
   description: "圖解 Suzuki Jimny 從 1970 年至今的四代演進。台灣三門 Jimny 對應哪一款？從輪拱、車寬看懂 JB64 和 JB74 的差別，再比較三門 Sierra 與五門 Nomade 的車長、軸距和行李空間。",
   introduction: "Jimny 從 1970 年至今共有四代。台灣三門 Jimny 對應第四代的 JB74，日本稱為 Jimny Sierra。五門 Jimny Nomade 也屬於第四代，多了兩扇後車門，日規仍是四人座。",
   publishedAt: "2026-10-07",
-  updatedAt: "2026-12-12",
+  updatedAt: "2027-01-02",
   reviewedAt: "2026-10-07",
   image: "/images/jimny.jpg",
   sourceIds: ["jimnyHistory", "jimnyJb64Specs", "jimnyJb74Specs", "jimnyHistoryCatalog", "jimnyGlobal", "jimnyFiveDoor", "jimnyNomade", "jimnyNomadeSpecs", "jimnyNomadeInterior", "jimnyNomadeSpace", "jimnyDrive", "jimny", "jimnySpecs", "jimny2026"],
@@ -52,7 +52,11 @@ export const jimnyHistoryGuide: Guide = {
       },
       points: [
         { label: "JB64｜日本 Jimny", text: "日本輕型車，車寬 1,475 mm，搭載 658 c.c. 三缸渦輪引擎。" },
-        { label: "JB74｜日本 Jimny Sierra", text: "車寬 1,645 mm，搭載 1.5 升四缸引擎。和 JB64 一樣，軸距都是 2,250 mm。" },
+        {
+          label: "JB74｜日本 Jimny Sierra",
+          text: "車寬 1,645 mm，搭載 1.5 升四缸引擎。和 JB64 一樣，軸距都是 2,250 mm。",
+          link: { href: "/guides/jimny-modifications#accessories", label: "替 JB74 挑保桿和輪拱，要確認什麼？" },
+        },
       ],
       note: "替台灣三門 Jimny 挑保桿或輪拱時，除了確認配件適用 JB74，也要核對年式與感知器位置。",
       link: { href: "#three-vs-five-door", label: "對照三門 JB74 與五門 JC74 的車身尺寸" },
@@ -71,8 +75,16 @@ export const jimnyHistoryGuide: Guide = {
         caption: "日規車長對照，上方是三門 Sierra，下方是五門 Nomade。",
       },
       points: [
-        { label: "三門 Sierra｜JB74", text: "日規車長 3,550 mm，軸距 2,250 mm。依原廠公布的兩車差距推算，保留四個座位時，行李廂地板長約 24 公分。" },
-        { label: "五門 Nomade｜JC74", text: "日規車長 3,890 mm，軸距 2,590 mm。保留四個座位時，行李廂地板長 59 公分，比三門多 35 公分。" },
+        {
+          label: "三門 Sierra｜JB74",
+          text: "日規車長 3,550 mm，軸距 2,250 mm。依原廠公布的兩車差距推算，保留四個座位時，行李廂地板長約 24 公分。",
+          link: { href: "/cars/jimny#pricing", label: "看台灣三門售價，試算頭期款與月付" },
+        },
+        {
+          label: "五門 Nomade｜JC74",
+          text: "日規車長 3,890 mm，軸距 2,590 mm。保留四個座位時，行李廂地板長 59 公分，比三門多 35 公分。",
+          link: { href: "/cars/jimny#jimny-five-door", label: "台灣買得到五門 Jimny 嗎？售價怎麼看？" },
+        },
         { label: "為什麼有 2023 和 2025 兩個年份？", text: "五門 Jimny 於 2023 年在印度首度發表，2025 年才以 Jimny Nomade（日文「ノマド」，也常見 Nomad 寫法）在日本上市。" },
       ],
       note: "在台灣估車位長度，請用台灣 Suzuki 規配表列的三門車長 3,650 mm，並預留側開尾門的空間。",
@@ -113,7 +125,7 @@ export const jimnyHistoryGuide: Guide = {
           facts: [{ label: "型次意思", text: "日本官方歷史資料把 JB74 的「1 型～5 型」列在同一車型下，用來區分推出後的更新。" }],
         },
       ],
-      link: { href: "/cars/jimny#pricing", label: "查看台灣現售三門 Jimny 的版本與建議售價" },
+      link: { href: "/cars/jimny#jimny-model-update", label: "對照台灣三門 Jimny 改款前後的配備" },
     },
     {
       id: "before-test-drive",

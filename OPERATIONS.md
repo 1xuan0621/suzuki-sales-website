@@ -50,7 +50,7 @@
 </details>
 
 ## 部署
-- 推送、部署、正式設定及自動化變更須取得本次任務的明確授權；歷史發布授權不代表持續授權。
+- 發布與正式設定的授權原則見 [AGENTS.md](AGENTS.md)。
 - **平台**：Vercel。2026-11-18 以 CLI 核對時，團隊方案為 Hobby，專案 Node.js 設定為 24.x。
 - 既有紀錄顯示推送至 GitHub 可觸發 Vercel 自動部署。推送前須核對目標分支與設定。
 - **網域**: `suzuki-taipei.com` → Cloudflare DNS → Vercel SSL

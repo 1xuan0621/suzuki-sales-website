@@ -41,8 +41,13 @@ export default function Jimny3DToolPage() {
               </Link>
             </li>
             <li>
-              <Link href="/cars/jimny" className="font-bold underline underline-offset-4 hover:text-brand-hover">
-                SUZUKI Jimny 2026 改款 84.9 萬規格、配備與台北試乘 →
+              <Link href="/cars/jimny#pricing" className="font-bold underline underline-offset-4 hover:text-brand-hover">
+                看 Jimny 售價與月付，詢問車色和交期 →
+              </Link>
+            </li>
+            <li>
+              <Link href="/cars/jimny#test-drive" className="font-bold underline underline-offset-4 hover:text-brand-hover">
+                看 Jimny 試乘重點與北投預約方式 →
               </Link>
             </li>
             <li>

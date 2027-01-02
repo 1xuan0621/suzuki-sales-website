@@ -34,4 +34,4 @@ Node.js 需求見已安裝 Next.js 的 `engines`，正式建置版本另核對 V
 
 ## 部署
 
-依既有設定，推送至 GitHub 可能觸發 Vercel 自動部署。推送、部署、Cloudflare/Vercel 設定及正式自動化變更均需明確授權。一般整理與本機驗證不會自動上線。
+推送至 GitHub 的 `main` 分支會觸發 Vercel 正式部署。發布前核對分支與變更範圍，授權原則見 [AGENTS.md](AGENTS.md)。
